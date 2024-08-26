@@ -1,10 +1,11 @@
 import { Component, ViewChild, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController, IonList, IonRouterOutlet, LoadingController, ModalController, ToastController, Config } from '@ionic/angular';
-
 import { ScheduleFilterPage } from '../schedule-filter/schedule-filter';
 import { ConferenceData } from '../../providers/conference-data';
 import { UserData } from '../../providers/user-data';
+import { Opportunity } from '../../interfaces/opportunity';
+import { OpportunityService } from '../../services/opportunity.service';
 
 @Component({
   selector: 'page-schedule',
@@ -24,6 +25,7 @@ export class SchedulePage implements OnInit {
   groups: any = [];
   confDate: string;
   showSearchbar: boolean;
+  opportunity: Opportunity[] = [];
 
   constructor(
     public alertCtrl: AlertController,
@@ -34,13 +36,24 @@ export class SchedulePage implements OnInit {
     public routerOutlet: IonRouterOutlet,
     public toastCtrl: ToastController,
     public user: UserData,
-    public config: Config
+    public config: Config,
+    private opportunityService: OpportunityService
   ) { }
 
   ngOnInit() {
     this.updateSchedule();
-
     this.ios = this.config.get('mode') === 'ios';
+    this.opportunityService.getUsers().subscribe(
+      (response) => {
+        // Handle the response here
+        console.log('Professional response1:', response);
+        console.log('Professional response2:', response);
+      },
+      (error) => {
+        // Handle errors
+        console.error('Login error:', error);
+      }
+    );
   }
 
   updateSchedule() {
