@@ -10,6 +10,7 @@ export class OpportunityService {
   constructor(private http: HttpClient) { }
   public getUsers(): Observable<any> {
     
+    /*
     const body = {
       jsonrpc: '2.0',
       method: 'call',
@@ -27,6 +28,25 @@ export class OpportunityService {
         ]
       },
       id: 1
+    };
+    */
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+              "violeta",
+              2,
+              "LAfacil123-.-",
+              "product.product",
+              "search_read",
+              [[], ["name", "default_code", "list_price", "qty_available"]],
+              {}
+          ]
+      },
+      "id": 1
     };
     return this.http.post<any>('/jsonrpc', body);
   }
