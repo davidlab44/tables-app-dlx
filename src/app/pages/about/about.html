@@ -21,26 +21,26 @@
   </div>
 
   <div class="about-info">
-    <h3 class="ion-padding-top ion-padding-start">About</h3>
+    <h3 class="ion-padding-top ion-padding-start">Que es impulso violeta?</h3>
 
     <p class="ion-padding-start ion-padding-end">
-      The Ionic Conference is a one-day conference on {{ conferenceDate | date: 'mediumDate' }} featuring talks from the Ionic team. It is focused on Ionic applications being built with Ionic Framework. This includes migrating apps to the latest version of the framework, Angular concepts, Webpack, Sass, and many other technologies used in Ionic 2. Tickets are completely sold out, and we’re expecting more than 1000 developers – making this the largest Ionic conference ever!
+      <b>Impulso Violeta</b> es una innovadora iniciativa de la Alcaldía Mayor de Cartagena y ACD Consultores, destinada a empoderar a las mujeres de la ciudad. A través de esta iniciativa, ofrecemos capacitación integral, herramientas tecnológicas y visibilidad en áreas clave como gastronomía y belleza. Nuestro objetivo es potenciar el talento femenino, brindando recursos esenciales para el desarrollo de habilidades y el crecimiento de negocios. Únete a <b>Impulso Violeta</b> y transforma tus ideas en oportunidades.
     </p>
 
-    <h3 class="ion-padding-top ion-padding-start">Details</h3>
+    <h3 class="ion-padding-top ion-padding-start">Estadisticas</h3>
 
     <ion-list lines="none">
       <ion-item>
         <ion-select label="Location" [(ngModel)]="location" [interfaceOptions]="selectOptions">
-          <ion-select-option value="madison">Madison, WI</ion-select-option>
-          <ion-select-option value="austin">Austin, TX</ion-select-option>
+          <ion-select-option value="madison">Cartagena de Indias, CO</ion-select-option>
+          <!-- <ion-select-option value="austin">Austin, TX</ion-select-option>
           <ion-select-option value="chicago">Chicago, IL</ion-select-option>
-          <ion-select-option value="seattle">Seattle, WA</ion-select-option>
+          <ion-select-option value="seattle">Seattle, WA</ion-select-option> -->
         </ion-select>
       </ion-item>
       <ion-item button="true" id="open-date-input">
         <ion-label>
-          Date
+          Fecha
         </ion-label>
         <ion-text slot="end">{{ conferenceDate | date: 'mediumDate' }}</ion-text>
         <ion-popover id="date-input-popover" trigger="open-date-input" [showBackdrop]="false" side="top" alignment="end">
@@ -51,23 +51,26 @@
       </ion-item>
     </ion-list>
 
-    <h3 class="ion-padding-top ion-padding-start">Internet</h3>
+    <h3 class="ion-padding-top ion-padding-start">Impacto</h3>
 
     <ion-list lines="none">
       <ion-item>
         <ion-label>
-          Wifi network
+          Mujeres participantes
         </ion-label>
-        <ion-label class="ion-text-end">
+        <!-- <ion-label class="ion-text-end">
           ica{{conferenceDate | date: 'y'}}
-        </ion-label>
+        </ion-label> -->
+        <ion-label class="ion-text-end">
+          20
+        </ion-label> 
       </ion-item>
       <ion-item>
         <ion-label>
-          Password
+          Soluciones atendidas
         </ion-label>
         <ion-label class="ion-text-end">
-          makegoodthings
+          110
         </ion-label>
       </ion-item>
     </ion-list>

@@ -26,6 +26,7 @@ export class SchedulePage implements OnInit {
   confDate: string;
   showSearchbar: boolean;
   opportunities: Opportunity[] = [];
+  im_rh:boolean = false;
 
   constructor(
     public alertCtrl: AlertController,
