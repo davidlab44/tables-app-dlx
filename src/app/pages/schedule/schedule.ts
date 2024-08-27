@@ -25,7 +25,7 @@ export class SchedulePage implements OnInit {
   groups: any = [];
   confDate: string;
   showSearchbar: boolean;
-  opportunity: Opportunity[] = [];
+  opportunities: Opportunity[] = [];
 
   constructor(
     public alertCtrl: AlertController,
@@ -44,16 +44,27 @@ export class SchedulePage implements OnInit {
     this.updateSchedule();
     this.ios = this.config.get('mode') === 'ios';
     this.opportunityService.getUsers().subscribe(
-      (response) => {
+      (response:any) => {
         // Handle the response here
         console.log('Professional response1:', response);
         console.log('Professional response2:', response);
+        this.opportunities=response.result;
+        console.log('Opportunity', this.opportunities);
       },
       (error) => {
         // Handle errors
         console.error('Login error:', error);
       }
     );
+  }
+
+
+  // getCreateUID(idCreaterUID: number): number{
+  //   return `data:image/jpeg;base64,${base64Image}`;
+  // }
+
+  getImageUrl(base64Image: string): string {
+    return `data:image/jpeg;base64,${base64Image}`;
   }
 
   updateSchedule() {

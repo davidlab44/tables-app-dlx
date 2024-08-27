@@ -28,26 +28,37 @@
   <ion-toolbar *ngIf="!ios">
     <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
       <ion-segment-button value="all">
-        All
+        Allxx
       </ion-segment-button>
       <ion-segment-button value="favorites">
-        Favorites
+        Favoritesxx
       </ion-segment-button>
+
     </ion-segment>
   </ion-toolbar>
 </ion-header>
 
+
+
 <ion-content fullscreen="true">
+  <!-- <ion-item *ngFor="let opportunity of opportunities">
+    <hr>
+    <h2>inicio</h2>
+    <h2>{{opportunity.id}}</h2>
+    <h2>{{opportunity.name}}</h2>
+    <h2>fin</h2>
+    <hr>
+  </ion-item> -->
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Schedule</ion-title>
+      <ion-title size="large">Schedulexxx</ion-title>
     </ion-toolbar>
     <ion-toolbar>
       <ion-searchbar [(ngModel)]="queryText" (ionInput)="updateSchedule()" placeholder="Search"></ion-searchbar>
     </ion-toolbar>
   </ion-header>
 
-  <ion-list #scheduleList [hidden]="shownSessions === 0">
+  <!-- <ion-list #scheduleList [hidden]="shownSessions === 0">
     <ion-item-group *ngFor="let group of groups" [hidden]="group.hide">
       <ion-item-divider sticky>
         <ion-label>
@@ -75,10 +86,46 @@
           </ion-item-option>
         </ion-item-options>
       </ion-item-sliding>
+      
+    </ion-item-group>
+  </ion-list> -->
+
+  <ion-list #scheduleList [hidden]="shownSessions === 0">
+    <ion-item-group>
+      <ion-item-divider sticky>
+        <ion-label>
+          time
+        </ion-label>
+      </ion-item-divider>
+
+      <ion-item-sliding *ngFor="let opportunity of opportunities" #slidingItem>
+        <ion-item>
+          <ion-thumbnail slot="start">
+            <img [src]="getImageUrl(opportunity.image_1920)" *ngIf="opportunity.image_1920">
+          </ion-thumbnail>
+          <ion-label>
+            <h3>{{opportunity.name}}</h3>
+            <h3>{{opportunity.create_uid[1]}}</h3>
+            
+            <p>
+              {{opportunity.id}} &mdash; {{opportunity.list_price}}: {{opportunity.list_price}}
+            </p>
+          </ion-label>
+        </ion-item>
+        <ion-item-options>
+          <ion-item-option color="favorite">
+            Favorite
+          </ion-item-option>
+          <ion-item-option color="danger">
+            Remove
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+      
     </ion-item-group>
   </ion-list>
 
-  <ion-list-header [hidden]="shownSessions > 0">
+  <ion-list-header>
     No Sessions Found
   </ion-list-header>
 
