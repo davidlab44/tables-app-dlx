@@ -11,7 +11,7 @@
         Favorites
       </ion-segment-button>
     </ion-segment>
-    <ion-title *ngIf="!ios && !showSearchbar">Impulso Violeta | Cartagena</ion-title>
+    <ion-title *ngIf="!ios && !showSearchbar">Violet App</ion-title>
     <ion-searchbar *ngIf="showSearchbar" showCancelButton="always" [(ngModel)]="queryText" (ionInput)="updateSchedule()" (ionCancel)="showSearchbar = false" placeholder="Search"></ion-searchbar>
     <ion-buttons slot="end">
       <ion-button *ngIf="!ios && !showSearchbar" (click)="showSearchbar = true">
@@ -51,7 +51,7 @@
   </ion-item> -->
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Schedule</ion-title>
+      <ion-title size="large">Schedule1</ion-title>
     </ion-toolbar>
     <ion-toolbar>
       <ion-searchbar [(ngModel)]="queryText" (ionInput)="updateSchedule()" placeholder="Search"></ion-searchbar>
@@ -96,9 +96,8 @@
   <ion-list #scheduleList [hidden]="im_rh === false">
     <ion-item-group>
       <ion-item-divider sticky>
-        <ion-label>
-          time
-        </ion-label>
+        <!-- <ion-label>time</ion-label> -->
+        <ion-label>Ahora mismo</ion-label>
       </ion-item-divider>
 
       <ion-item-sliding *ngFor="let opportunity of opportunities" #slidingItem>
@@ -128,7 +127,7 @@
     </ion-item-group>
   </ion-list>
 
-  <ion-list-header>
+  <ion-list-header [hidden]="im_rh === true">
     No Sessions Found
   </ion-list-header>
 
