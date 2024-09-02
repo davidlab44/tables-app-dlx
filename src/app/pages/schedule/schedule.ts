@@ -72,6 +72,22 @@ export class SchedulePage implements OnInit {
     //     console.error('Login error:', error);
     //   }
     // );
+
+    //this.updateSchedule();
+    //this.ios = this.config.get('mode') === 'ios';
+    this.opportunityService.getUsers().subscribe(
+      (response:any) => {
+        // Handle the response here
+        console.log('Professional response1:', response);
+        console.log('Professional response2:', response);
+        this.opportunities=response.result;
+        console.log('Opportunity', this.opportunities);
+      },
+      (error) => {
+        // Handle errors
+        console.error('Login error:', error);
+      }
+    );
   }
 
 
