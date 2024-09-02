@@ -5,17 +5,17 @@ import { PopoverController } from '@ionic/angular';
 @Component({
   template: `
     <ion-list>
-      <ion-item button (click)="close('https://ionicframework.com/getting-started')">
+      <ion-item button (click)="close('#')">
         <ion-label>Violeta app</ion-label>
       </ion-item>
-      <ion-item button (click)="close('https://ionicframework.com/docs/')">
-        <ion-label>Documentacion</ion-label>
+      <ion-item button (click)="close('https://acdesarrollo.org/')">
+        <ion-label>ACD consultores</ion-label>
       </ion-item>
-      <ion-item button (click)="close('https://showcase.ionicframework.com')">
-        <ion-label>Imagenes</ion-label>
+      <ion-item button (click)="close('https://acdesarrollo.org/nuestros-proyectos/')">
+        <ion-label>Otros proyectos</ion-label>
       </ion-item>
-      <ion-item button (click)="close('https://github.com/ionic-team/ionic')">
-        <ion-label>Repositorios</ion-label>
+      <ion-item button (click)="close('https://acdesarrollo.org/noticias/')">
+        <ion-label>Noticias</ion-label>
       </ion-item>
       <ion-item button (click)="support()">
         <ion-label>Soporte</ion-label>
