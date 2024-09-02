@@ -41,6 +41,10 @@
 
 
 <ion-content fullscreen="true">
+  <div>
+    <ion-button (click)="takePicture()">Tomar Foto</ion-button>
+    <img *ngIf="capturedImage" [src]="capturedImage" />
+  </div>
   <!-- <ion-item *ngFor="let opportunity of opportunities">
     <hr>
     <h2>inicio</h2>

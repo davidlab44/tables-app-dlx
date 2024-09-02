@@ -6,6 +6,7 @@ import { ConferenceData } from '../../providers/conference-data';
 import { UserData } from '../../providers/user-data';
 import { Opportunity } from '../../interfaces/opportunity';
 import { OpportunityService } from '../../services/opportunity.service';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 
 @Component({
   selector: 'page-schedule',
@@ -28,6 +29,8 @@ export class SchedulePage implements OnInit {
   opportunities: Opportunity[] = [];
   im_rh:boolean = true;
 
+  capturedImage: string | undefined;
+
   constructor(
     public alertCtrl: AlertController,
     public confData: ConferenceData,
@@ -40,6 +43,18 @@ export class SchedulePage implements OnInit {
     public config: Config,
     private opportunityService: OpportunityService
   ) { }
+
+  async takePicture() {
+    const image = await Camera.getPhoto({
+      quality: 90,
+      allowEditing: false,
+      resultType: CameraResultType.Uri,
+      source: CameraSource.Camera
+    });
+
+    // La imagen capturada se puede mostrar en la interfaz
+    this.capturedImage = image.webPath;
+  }
 
   ngOnInit() {
     this.updateSchedule();
@@ -58,6 +73,9 @@ export class SchedulePage implements OnInit {
       }
     );
   }
+
+
+
 
 
   // getCreateUID(idCreaterUID: number): number{
