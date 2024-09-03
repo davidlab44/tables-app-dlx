@@ -186,7 +186,17 @@ export class SchedulePage implements OnInit {
     await alert.present();
   }
 
-  async openSocial(network: string, fab: HTMLIonFabElement) {
+  // async openSocial(network: string, fab: HTMLIonFabElement) {
+  //   const loading = await this.loadingCtrl.create({
+  //     message: `Posting to ${network}`,
+  //     duration: (Math.random() * 1000) + 500
+  //   });
+  //   await loading.present();
+  //   await loading.onWillDismiss();
+  //   fab.close();
+  // }
+
+  async openSocial(network: string, fab: HTMLIonFabElement, url: string) {
     const loading = await this.loadingCtrl.create({
       message: `Posting to ${network}`,
       duration: (Math.random() * 1000) + 500
@@ -194,5 +204,9 @@ export class SchedulePage implements OnInit {
     await loading.present();
     await loading.onWillDismiss();
     fab.close();
+    
+    // Abre la URL en una nueva pestaña
+    window.open(url, '_blank');
   }
+  
 }
