@@ -20,7 +20,7 @@ import { UserData } from './providers/user-data';
 export class AppComponent implements OnInit {
   appPages = [
     {
-      title: 'Oportunidades',
+      title: 'Inicio1',
       url: '/app/tabs/schedule',
       icon: 'calendar'
     },
@@ -30,12 +30,12 @@ export class AppComponent implements OnInit {
       icon: 'people'
     },
     {
-      title: 'Mas',
+      title: 'Pagos',
       url: '/app/tabs/map',
-      icon: 'map'
+      icon: 'cash'
     },
     {
-      title: 'About',
+      title: 'Mas',
       url: '/app/tabs/about',
       icon: 'information-circle'
     }

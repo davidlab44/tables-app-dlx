@@ -11,7 +11,7 @@
               "timeStart": "8:00 am",
               "timeEnd": "9:00 am",
               "location": "Cll 42 No 25-65",
-              "tracks": ["Food"],
+              "tracks": ["Gastronomia"],
               "id": "1"
             }
           ]
@@ -36,7 +36,7 @@
               "speakerNames": ["Raquel Lettau"],
               "timeStart": "9:45 am",
               "timeEnd": "10:00 am",
-              "tracks": ["Tooling"],
+              "tracks": ["Gastronomia"],
               "id": "3"
             },
             {
@@ -81,7 +81,7 @@
               "speakerNames": ["Isabel Lafaurie"],
               "timeStart": "10:15 am",
               "timeEnd": "10:30 am",
-              "tracks": ["Design"],
+              "tracks": ["Hosteleria"],
               "id": "7"
             },
             {
@@ -91,7 +91,7 @@
               "speakerNames": ["Laura Quinones"],
               "timeStart": "10:45 am",
               "timeEnd": "11:00 am",
-              "tracks": ["Services"],
+              "tracks": ["Manicure"],
               "id": "8"
             }
           ]
@@ -106,7 +106,7 @@
               "speakerNames": ["Carla Moreno"],
               "timeStart": "11:00 am",
               "timeEnd": "11:45 am",
-              "tracks": ["Workshop"],
+              "tracks": ["Pedicure"],
               "id": "9"
             },
             {
@@ -116,7 +116,7 @@
               "speakerNames": ["Petrona Bello"],
               "timeStart": "11:30 am",
               "timeEnd": "11:50 am",
-              "tracks": ["Communication"],
+              "tracks": ["Mesa"],
               "id": "10"
             },
             {
@@ -126,7 +126,7 @@
               "speakerNames": ["Alma Sofia Buritica"],
               "timeStart": "11:30 am",
               "timeEnd": "12:00 pm",
-              "tracks": ["Navigation"],
+              "tracks": ["Peinados"],
               "id": "11"
             }
           ]
@@ -140,7 +140,7 @@
               "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
               "timeStart": "12:00 pm",
               "timeEnd": "1:00 pm",
-              "tracks": ["Food"],
+              "tracks": ["Maquillaje"],
               "id": "12"
             }
           ]
@@ -155,7 +155,7 @@
               "speakerNames": ["Yorsaris Miranda"],
               "timeStart": "1:00 pm",
               "timeEnd": "1:15 pm",
-              "tracks": ["Communication"],
+              "tracks": ["Gastronomia"],
               "id": "13"
             },
             {
@@ -165,7 +165,7 @@
               "speakerNames": ["Yulieth Monroy"],
               "timeStart": "1:15 pm",
               "timeEnd": "1:30 pm",
-              "tracks": ["Communication"],
+              "tracks": ["Belleza"],
               "id": "14"
             },
             {
@@ -175,7 +175,7 @@
               "speakerNames": ["Evelyn Castillo"],
               "timeStart": "1:30 pm",
               "timeEnd": "2:00 pm",
-              "tracks": ["Services"],
+              "tracks": ["Manicure"],
               "id": "15"
             }
           ]
@@ -190,7 +190,7 @@
               "speakerNames": ["Karina Bustos Molina"],
               "timeStart": "2:00 pm",
               "timeEnd": "2:30 pm",
-              "tracks": ["Services"],
+              "tracks": ["Pedicure"],
               "id": "16"
             },
             {
@@ -200,7 +200,7 @@
               "speakerNames": ["Yohana Cueto"],
               "timeStart": "2:30 pm",
               "timeEnd": "2:45 pm",
-              "tracks": ["Documentation"],
+              "tracks": ["Bar"],
               "id": "17"
             },
             {
@@ -210,7 +210,7 @@
               "speakerNames": ["Silvia Araugo"],
               "timeStart": "2:45 pm",
               "timeEnd": "3:00 pm",
-              "tracks": ["Design"],
+              "tracks": ["Hosteleria"],
               "id": "18"
             }
           ]
@@ -235,7 +235,7 @@
               "speakerNames": ["Raquel Pereira"],
               "timeStart": "3:30 pm",
               "timeEnd": "3:45 pm",
-              "tracks": ["Navigation"],
+              "tracks": ["Mesa"],
               "id": "20"
             }
           ]
@@ -424,43 +424,43 @@
 
   "tracks": [
     {
-      "name": "Violet",
+      "name": "Gastronomía",
       "icon": "logo-Violet"
     },
     {
-      "name": "Documentation",
+      "name": "Belleza",
       "icon": "document"
     },
     {
-      "name": "Food",
+      "name": "Maquillaje",
       "icon": "restaurant"
     },
     {
-      "name": "Violet",
+      "name": "Peinados",
       "icon": "logo-Violet"
     },
     {
-      "name": "Tooling",
+      "name": "Manicure",
       "icon": "hammer"
     },
     {
-      "name": "Design",
+      "name": "Pedicure",
       "icon": "color-palette"
     },
     {
-      "name": "Services",
+      "name": "Mesa",
       "icon": "cog"
     },
     {
-      "name": "Workshop",
+      "name": "Bar",
       "icon": "construct"
     },
     {
-      "name": "Communication",
+      "name": "Componente Afro",
       "icon": "call"
     },
     {
-      "name": "Navigation",
+      "name": "Hostelería",
       "icon": "compass"
     }
   ]

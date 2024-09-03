@@ -5,7 +5,7 @@
     </ion-buttons>
     <ion-segment *ngIf="ios" [(ngModel)]="segment" (ionChange)="updateSchedule()">
       <ion-segment-button value="all">
-        Marketplace
+        Oportunidades
       </ion-segment-button>
       <ion-segment-button value="favorites">
         Favoritos
@@ -28,7 +28,7 @@
   <ion-toolbar *ngIf="!ios">
     <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
       <ion-segment-button value="all">
-        Marketplace
+        Oportunidades
       </ion-segment-button>
       <ion-segment-button value="favorites">
         Favoritos
