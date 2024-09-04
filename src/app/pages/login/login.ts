@@ -5,6 +5,7 @@ import { UserData } from '../../providers/user-data';
 import { UserOptions } from '../../interfaces/user-options';
 import { LoginService } from '../../services/login.service';
 import { UserService } from '../../services/user.service';
+import { ResUser } from '../../interfaces/res-user';
 
 @Component({
   selector: 'page-login',
@@ -59,17 +60,22 @@ export class LoginPage {
   //result
   fetchUserData(id:number){
     this.userService.fetchUserData(id,this.login.password).subscribe(
-      (userDataresponse:any) => {
+      (userDataresponse:ResUser) => {
         // Handle the response here
         console.log('User data response:', userDataresponse);
+        localStorage.setItem('login', JSON.stringify(userDataresponse.login));
+        localStorage.setItem('email', JSON.stringify(userDataresponse.email));
+        localStorage.setItem('name', JSON.stringify(userDataresponse.name));
+        localStorage.setItem('im_hr', JSON.stringify(userDataresponse.im_hr));
+        localStorage.setItem('have_a_workspace', JSON.stringify(userDataresponse.have_a_workspace));
         //if(userDataresponse.result){
-          //     // Store a text value in localStorage
+          // Store a text value in localStorage
           // localStorage.setItem('key1', 'This is some text data.');
           // // Store a text value in localStorage
           // localStorage.setItem('Key2', 'This is some text data.');
           // // Store a text value in localStorage
           // localStorage.setItem('Key3', 'This is some text data.');
-          //this.router.navigateByUrl('/app/tabs/schedule');
+        this.router.navigateByUrl('/app/tabs/schedule');
         //}
       },
       (error) => {
