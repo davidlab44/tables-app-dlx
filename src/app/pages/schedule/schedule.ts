@@ -27,7 +27,12 @@ export class SchedulePage implements OnInit {
   confDate: string;
   showSearchbar: boolean;
   opportunities: Opportunity[] = [];
-  im_rh:boolean = true;
+  login:string = '';
+  email:string = '';
+  name:string = '';
+  soy_hr:boolean = false;
+  im_hr:boolean = false;
+  have_a_workspace:boolean = false;
 
   capturedImage: string | undefined;
 
@@ -75,6 +80,21 @@ export class SchedulePage implements OnInit {
 
     //this.updateSchedule();
     //this.ios = this.config.get('mode') === 'ios';
+    // Retrieve the item and convert it back to boolean
+    this.login = localStorage.getItem('login');
+    this.email = localStorage.getItem('email');
+    this.name = localStorage.getItem('name');
+    //this.im_hr = JSON.parse(localStorage.getItem('im_hr') || 'false');
+    //this.have_a_workspace = JSON.parse(localStorage.getItem('have_a_workspace') || 'false');
+
+    console.log("login ", this.login);
+    console.log("email ", this.email);
+    console.log("name ", this.name);
+    console.log("soy_hr ", this.soy_hr);
+    console.log("im_hr ", this.im_hr);
+    console.log("have_a_workspace ", this.have_a_workspace);
+
+
     this.opportunityService.getUsers().subscribe(
       (response:any) => {
         // Handle the response here
@@ -88,6 +108,7 @@ export class SchedulePage implements OnInit {
         console.error('Login error:', error);
       }
     );
+
   }
 
 
@@ -101,6 +122,8 @@ export class SchedulePage implements OnInit {
   getImageUrl(base64Image: string): string {
     return `data:image/jpeg;base64,${base64Image}`;
   }
+
+
 
   updateSchedule() {
     // Close any open sliding items when the schedule updates
@@ -207,6 +230,21 @@ export class SchedulePage implements OnInit {
     
     // Abre la URL en una nueva pestaña
     window.open(url, '_blank');
+  }
+
+  categoriaOptions: string[] = ['Categoría 1', 'Categoría 2', 'Categoría 3', 'Categoría 4', 'Categoría 5'];
+  
+  oportunidad = {
+    categoria: '',
+    servicioDomicilio: false,
+    horaServicio: 'ahora mismo',
+    observaciones: ''
+  };
+
+  // Método para publicar la oportunidad (puedes personalizar la lógica aquí)
+  publicarOportunidad() {
+    console.log('Oportunidad publicada:', this.oportunidad);
+    // Aquí puedes agregar la lógica para manejar el envío de datos
   }
   
 }
