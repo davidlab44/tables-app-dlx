@@ -119,9 +119,10 @@ export class SchedulePage implements OnInit {
   //   return `data:image/jpeg;base64,${base64Image}`;
   // }
 
-  getImageUrl(base64Image: string): string {
-    return `data:image/jpeg;base64,${base64Image}`;
-  }
+  //este era el que funciono like a charm
+  // getImageUrl(base64Image: string): string {
+  //   return `data:image/jpeg;base64,${base64Image}`;
+  // }
 
 
 
@@ -240,6 +241,31 @@ export class SchedulePage implements OnInit {
     horaServicio: 'ahora mismo',
     observaciones: ''
   };
+
+
+
+
+
+  base64Image: string = ''; // Almacena la imagen en base64
+  imageCharCount: number = 0; // Almacena la longitud de la cadena base64
+
+  getImageUrl(base64Image: string): string {
+    return `data:image/jpeg;base64,${base64Image}`;
+  }
+
+  onImageSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.base64Image = e.target.result.split(',')[1]; // Extrae la parte Base64
+        this.imageCharCount = this.base64Image.length; // Calcula la longitud de la cadena
+      };
+      reader.readAsDataURL(file); // Convierte la imagen a base64
+    }
+  }
+
+  
 
   // Método para publicar la oportunidad (puedes personalizar la lógica aquí)
   publicarOportunidad() {

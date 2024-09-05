@@ -182,6 +182,35 @@
         <ion-button expand="block" type="submit">Publicar Oportunidad</ion-button>
       </form>
     </ion-item>
+
+    <br>
+    <hr>
+    <br>
+    <ion-item>
+      <form (ngSubmit)="publicarOportunidad()">
+        
+        <!-- Otros campos del formulario... -->
+    
+        <!-- Input para cargar la imagen -->
+        <ion-item>
+          <ion-label>Subir Imagen</ion-label>
+          <input type="file" (change)="onImageSelected($event)" accept="image/jpeg" />
+        </ion-item>
+    
+        <!-- Mostrar la imagen y el número de caracteres de la cadena Base64 -->
+        <ion-item *ngIf="base64Image">
+          <ion-thumbnail slot="start">
+            <img [src]="getImageUrl(base64Image)" />
+          </ion-thumbnail>
+          <ion-label>
+            Longitud de la cadena Base64: {{ imageCharCount }} caracteres
+          </ion-label>
+        </ion-item>
+    
+        <!-- Botón para publicar la oportunidad -->
+        <ion-button expand="block" type="submit">Publicar Oportunidad</ion-button>
+      </form>
+    </ion-item>
   </ng-template>
 
 
