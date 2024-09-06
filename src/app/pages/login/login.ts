@@ -71,7 +71,7 @@ export class LoginPage {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violeta",
+          "violet",
           13,
           'password',
           "res.users",
@@ -89,10 +89,19 @@ export class LoginPage {
         console.log('User Response:', response);
         console.log('User Response:', response.result[0].name);
         if (response && response.result[0].name) {
-          localStorage.setItem('userName', response.result[0].name);
-          console.log('User name retrieved from localStorage:', localStorage.getItem('userName'));
+          localStorage.setItem('name', response.result[0].name);
+          localStorage.setItem('login', response.result[0].login);
+          localStorage.setItem('email', response.result[0].email);
+          if(response.result[0].im_hr){
+            localStorage.setItem('im_hr', 'true');
+          }
+          if(response.result[0].have_a_workspace){
+            localStorage.setItem('have_a_workspace', 'true');
+          }
+          console.log('User name retrieved from localStorage:', localStorage.getItem('name'));
+          console.log('Im_hr boolean value retrieved from localStorage:', localStorage.getItem('im_hr'));
         } else {
-          console.log('No name found in response');
+          console.log('nothing to save in local storage in this response');
         }
       })
       .catch((error) => {
