@@ -34,6 +34,14 @@ export class SchedulePage implements OnInit {
   im_hr:boolean = false;
   have_a_workspace:boolean = false;
   storedNumber:number =0
+  highlightedOpportunity:Opportunity = {
+    id: 0,
+    name: '',
+    default_code: false,
+    list_price: 0,
+    qty_available: 0,
+    image_1920:false
+  }
 
   capturedImage: string | undefined;
   imagenCapturada:string = ''; 
@@ -216,6 +224,7 @@ export class SchedulePage implements OnInit {
       alert("sesion iniciada exitosamente")
     }else{
       alert("no se pudo iniciar sesion")
+      this.router.navigateByUrl('/app/tabs/login');
     }
     //this.im_hr = JSON.parse(localStorage.getItem('im_hr') || 'false');
     //this.have_a_workspace = JSON.parse(localStorage.getItem('have_a_workspace') || 'false');
@@ -240,6 +249,10 @@ export class SchedulePage implements OnInit {
       }
     );
 
+  }
+
+  highlightThisOpportunity(opportunity:Opportunity){
+    this.highlightedOpportunity =opportunity;
   }
 
   // getCreateUID(idCreaterUID: number): number{

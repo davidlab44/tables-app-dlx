@@ -4,6 +4,7 @@ export interface Opportunity {
     default_code: boolean;
     list_price: number;
     qty_available: number;
+    image_1920: boolean | string;
 }
 
 export interface ProductData {
