@@ -8,7 +8,6 @@ import { Opportunity, ProductData } from '../../interfaces/opportunity';
 import { OpportunityService } from '../../services/opportunity.service';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 
-
 @Component({
   selector: 'page-schedule',
   templateUrl: 'schedule.html',
@@ -64,9 +63,6 @@ export class SchedulePage implements OnInit {
   //   this.imagenCapturada = this.capturedImage 
 
   // }
-
-
-
 
   async takePicture(imageName: string) {
     // Capture the image using the Capacitor Camera plugin
@@ -129,9 +125,6 @@ export class SchedulePage implements OnInit {
     //this.capturedImage = image.webPath;
     //this.imagenCapturada = this.capturedImage;
   }
-
-
-
 
   // async takePicture(imageName: string) {
   //   // Capture the image using the Capacitor Camera plugin
@@ -221,7 +214,6 @@ export class SchedulePage implements OnInit {
     console.log("im_hr ", this.im_hr);
     console.log("have_a_workspace ", this.have_a_workspace);
 
-
     this.opportunityService.getUsers().subscribe(
       (response:any) => {
         // Handle the response here
@@ -238,10 +230,6 @@ export class SchedulePage implements OnInit {
 
   }
 
-
-
-
-
   // getCreateUID(idCreaterUID: number): number{
   //   return `data:image/jpeg;base64,${base64Image}`;
   // }
@@ -250,8 +238,6 @@ export class SchedulePage implements OnInit {
   // getImageUrl(base64Image: string): string {
   //   return `data:image/jpeg;base64,${base64Image}`;
   // }
-
-
 
   updateSchedule() {
     // Close any open sliding items when the schedule updates
@@ -406,7 +392,6 @@ export class SchedulePage implements OnInit {
       console.log('Oportunidad publicada:', this.oportunidad);
       this.opportunityService.createProduct(oportunidad).subscribe(
         (response:any) => {
-
           alert('OPortunidad creada:'+ JSON.stringify(response));
           this.mensaje=JSON.stringify(response)
         },
