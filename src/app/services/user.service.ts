@@ -20,7 +20,7 @@ export class UserService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-              "violeta",
+              "violet",
               id,
               p,
               "res.users",

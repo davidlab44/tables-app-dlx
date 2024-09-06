@@ -328,16 +328,16 @@ export class SchedulePage implements OnInit {
   // Método para publicar la oportunidad (puedes personalizar la lógica aquí)
   publicarOportunidad() {
     if(this.resizedImage && this.resizedImage.length>5){
-      console.log('Oportunidad publicada:', this.oportunidad);
+      const extractedBase64 = this.resizedImage.split(',')[1];
       const oportunidad: ProductData = {
         "name": "Name",     // Hardcoded product name
         "list_price": 99.99,            // Hardcoded price
         "type": "consu",                // Product type (e.g., 'consu' for consumable, 'service' for services)
         "categ_id": 1,                  // Example category ID
         "description": "description", // Example description (optional)
-        "resizedImage": this.resizedImage
+        "resizedImage": extractedBase64
       }
-      
+      console.log('Oportunidad publicada:', this.oportunidad);
       this.opportunityService.createProduct(oportunidad).subscribe(
         (response:any) => {
 
