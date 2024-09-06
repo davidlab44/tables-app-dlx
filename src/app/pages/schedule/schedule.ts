@@ -33,6 +33,7 @@ export class SchedulePage implements OnInit {
   soy_hr:boolean = false;
   im_hr:boolean = false;
   have_a_workspace:boolean = false;
+  storedNumber:number =0
 
   capturedImage: string | undefined;
   imagenCapturada:string = ''; 
@@ -201,12 +202,23 @@ export class SchedulePage implements OnInit {
     //this.updateSchedule();
     //this.ios = this.config.get('mode') === 'ios';
     // Retrieve the item and convert it back to boolean
-    this.login = localStorage.getItem('login');
-    this.email = localStorage.getItem('email');
-    this.name = localStorage.getItem('name');
+    if(parseInt(localStorage.getItem('storedNumber'), 0)>0){
+      this.storedNumber = parseInt(localStorage.getItem('storedNumber'), 0);
+      this.login = localStorage.getItem('login');
+      this.email = localStorage.getItem('email');
+      this.name = localStorage.getItem('name');
+      if(localStorage.getItem('im_hr') && localStorage.getItem('im_hr')=='true'){
+        this.im_hr = true;
+      }
+      if(localStorage.getItem('have_a_workspace') && localStorage.getItem('have_a_workspace')=='true'){
+        this.have_a_workspace = true;
+      }
+      alert("sesion iniciada exitosamente")
+    }else{
+      alert("no se pudo iniciar sesion")
+    }
     //this.im_hr = JSON.parse(localStorage.getItem('im_hr') || 'false');
     //this.have_a_workspace = JSON.parse(localStorage.getItem('have_a_workspace') || 'false');
-
     console.log("login ", this.login);
     console.log("email ", this.email);
     console.log("name ", this.name);

@@ -72,11 +72,11 @@ export class LoginPage {
         "method": "execute_kw",
         "args": [
           "violet",
-          13,
+          6,
           'password',
           "res.users",
           "search_read",
-          [[["id", "=", 13]], ["login", "email", "name", "im_hr", "have_a_workspace"]],
+          [[["id", "=", 6]], ["login", "email", "name", "im_hr", "have_a_workspace"]],
           {}
         ]
       },
@@ -89,6 +89,7 @@ export class LoginPage {
         console.log('User Response:', response);
         console.log('User Response:', response.result[0].name);
         if (response && response.result[0].name) {
+          localStorage.setItem('storedNumber', response.result[0].id.toString());
           localStorage.setItem('name', response.result[0].name);
           localStorage.setItem('login', response.result[0].login);
           localStorage.setItem('email', response.result[0].email);
@@ -100,6 +101,7 @@ export class LoginPage {
           }
           console.log('User name retrieved from localStorage:', localStorage.getItem('name'));
           console.log('Im_hr boolean value retrieved from localStorage:', localStorage.getItem('im_hr'));
+          this.router.navigateByUrl('/app/tabs/schedule');
         } else {
           console.log('nothing to save in local storage in this response');
         }

@@ -47,7 +47,7 @@ export class OpportunityService {
           "create",          // Odoo method to create a new record
           [
             {
-              "name": "Name2",     // Hardcoded product name
+              "name": "Name4",     // Hardcoded product name
               "list_price": 2,            // Hardcoded price
               "type": "service",                // Product type (e.g., 'consu' for consumable, 'service' for services)
               "categ_id": 1,                  // Example category ID
