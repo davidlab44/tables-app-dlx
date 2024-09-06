@@ -38,11 +38,8 @@
   </ion-toolbar>
 </ion-header>
 
-
-
-
 <ion-content fullscreen="true">
-  <ion-item *ngIf="soy_hr; else loggedOut">
+  <ion-item *ngIf="im_hr; else loggedOut">
     <ion-header collapse="condense">
       <ion-toolbar>
         <ion-title size="large">Schedule1</ion-title>
@@ -87,7 +84,7 @@
   
   
   
-    <ion-list #scheduleList [hidden]="soy_hr === false">
+    <ion-list #scheduleList>
       <ion-item-group>
         <ion-item-divider sticky>
           <!-- <ion-label>time</ion-label> -->
@@ -121,7 +118,7 @@
       </ion-item-group>
     </ion-list>
   
-    <ion-list-header [hidden]="soy_hr === false">
+    <ion-list-header [hidden]="opportunities">
       No Sessions Found
     </ion-list-header>
   </ion-item>
