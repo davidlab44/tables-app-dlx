@@ -4,7 +4,7 @@ import { AlertController, IonList, IonRouterOutlet, LoadingController, ModalCont
 import { ScheduleFilterPage } from '../schedule-filter/schedule-filter';
 import { ConferenceData } from '../../providers/conference-data';
 import { UserData } from '../../providers/user-data';
-import { Opportunity } from '../../interfaces/opportunity';
+import { Opportunity, ProductData } from '../../interfaces/opportunity';
 import { OpportunityService } from '../../services/opportunity.service';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 
@@ -324,11 +324,25 @@ export class SchedulePage implements OnInit {
     }
   }
 
-  
-
   // Método para publicar la oportunidad (puedes personalizar la lógica aquí)
   publicarOportunidad() {
     console.log('Oportunidad publicada:', this.oportunidad);
+    const oportunidad: ProductData = {
+      "name": "Name",     // Hardcoded product name
+      "list_price": 99.99,            // Hardcoded price
+      "type": "consu",                // Product type (e.g., 'consu' for consumable, 'service' for services)
+      "categ_id": 1,                  // Example category ID
+      "description": "description" // Example description (optional)
+    }
+    
+    this.opportunityService.createProduct(oportunidad).subscribe(
+      (response:any) => {
+        console.log('OPortunidad creada:', response);
+      },
+      (error) => {
+        console.error('Login error:', error);
+      }
+    );
     // Aquí puedes agregar la lógica para manejar el envío de datos
   }
   

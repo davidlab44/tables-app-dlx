@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { ProductData } from '../interfaces/opportunity';
 
 @Injectable({
   providedIn: 'root'
@@ -8,28 +9,8 @@ import { Observable } from 'rxjs';
 export class OpportunityService {
 
   constructor(private http: HttpClient) { }
+
   public getUsers(): Observable<any> {
-    
-    /*
-    const body = {
-      jsonrpc: '2.0',
-      method: 'call',
-      params: {
-        service: 'object',
-        method: 'execute_kw',
-        args: [
-          'violeta',       
-          2,
-          'LAfacil123-.-',
-          'res.partner',
-          'search_read',
-          [[], ['name', 'email']],
-          {}
-        ]
-      },
-      id: 1
-    };
-    */
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
@@ -42,33 +23,45 @@ export class OpportunityService {
               "LAfacil123-.-",
               "product.product",
               "search_read",
-              [[], ["name", "default_code", "list_price", "qty_available", "image_1920", "create_uid"]],
+              [[], ["name", "default_code", "list_price", "qty_available", "image_1920", "categ_id", "create_uid"]],
               {}
           ]
       },
       "id": 1
     };
-
-  //   const body = {
-  //     "jsonrpc": "2.0",
-  //     "method": "call",
-  //     "params": {
-  //         "service": "object",
-  //         "method": "execute_kw",
-  //         "args": [
-  //             "violeta",
-  //             2,
-  //             "LAfacil123-.-",
-  //             "product.product",
-  //             "search_read",
-  //             [[], ["name", "default_code", "list_price", "qty_available", "image_1920", "create_uid", "create_uid.name", "create_uid.image_1920"]],
-  //             {}
-  //         ]
-  //     },
-  //     "id": 1
-  // };
-  
-
     return this.http.post<any>('/jsonrpc', body);
   }
+
+  public createProduct(productData: ProductData): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violeta",   // Replace with your database name
+          2,
+          "LAfacil123-.-", // Password (replace with your password)
+          "product.product", // Odoo model
+          "create",          // Odoo method to create a new record
+          [
+            {
+              "name": "Name",     // Hardcoded product name
+              "list_price": 55000,            // Hardcoded price
+              "type": "service",                // Product type (e.g., 'consu' for consumable, 'service' for services)
+              "categ_id": 1,                  // Example category ID
+              "description": "description" // Example description (optional)
+            }
+          ]
+        ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post('/jsonrpc', body, { headers });
+  }
+
+  
+
 }
