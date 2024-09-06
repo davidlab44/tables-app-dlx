@@ -12,4 +12,5 @@ export interface ProductData {
     type: string;
     categ_id: number;
     description: string;
+    resizedImage:string;
 }

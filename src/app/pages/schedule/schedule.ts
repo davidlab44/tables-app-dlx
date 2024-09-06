@@ -94,7 +94,7 @@ export class SchedulePage implements OnInit {
       ctx.drawImage(img, 0, 0, 1920, 1920);
   
       // Convert the resized image back to a base64 string or blob if needed
-      const resizedImage = canvas.toDataURL('image/jpeg', 0.9); // Adjust quality if needed (0.0 to 1.0)
+      const resizedImage = canvas.toDataURL('image/jpeg', 0.5); // Adjust quality if needed (0.0 to 1.0)
   
       // Pass the image name and the resized image as parameters
       this.saveImage(resizedImage, imageName);
@@ -324,25 +324,33 @@ export class SchedulePage implements OnInit {
     }
   }
 
+  mensaje:string =''
   // Método para publicar la oportunidad (puedes personalizar la lógica aquí)
   publicarOportunidad() {
-    console.log('Oportunidad publicada:', this.oportunidad);
-    const oportunidad: ProductData = {
-      "name": "Name",     // Hardcoded product name
-      "list_price": 99.99,            // Hardcoded price
-      "type": "consu",                // Product type (e.g., 'consu' for consumable, 'service' for services)
-      "categ_id": 1,                  // Example category ID
-      "description": "description" // Example description (optional)
-    }
-    
-    this.opportunityService.createProduct(oportunidad).subscribe(
-      (response:any) => {
-        console.log('OPortunidad creada:', response);
-      },
-      (error) => {
-        console.error('Login error:', error);
+    if(this.resizedImage && this.resizedImage.length>5){
+      console.log('Oportunidad publicada:', this.oportunidad);
+      const oportunidad: ProductData = {
+        "name": "Name",     // Hardcoded product name
+        "list_price": 99.99,            // Hardcoded price
+        "type": "consu",                // Product type (e.g., 'consu' for consumable, 'service' for services)
+        "categ_id": 1,                  // Example category ID
+        "description": "description", // Example description (optional)
+        "resizedImage": this.resizedImage
       }
-    );
+      
+      this.opportunityService.createProduct(oportunidad).subscribe(
+        (response:any) => {
+
+          alert('OPortunidad creada:'+ JSON.stringify(response));
+          this.mensaje=JSON.stringify(response)
+        },
+        (error) => {
+          alert('Error:'+ error);
+        }
+      );
+    }else{
+      alert("no se ha encontrado ninguna foto")
+    }
     // Aquí puedes agregar la lógica para manejar el envío de datos
   }
   
