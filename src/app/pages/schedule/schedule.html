@@ -151,24 +151,29 @@
         <ion-item>
           <ion-label>¿Servicio a domicilio?</ion-label>
           <ion-checkbox [(ngModel)]="oportunidad.servicioDomicilio" name="servicioDomicilio"></ion-checkbox>
-          <div>imagen capturada name : {{imageName}}</div>
-          <div>imagen capturada: {{resizedImage}}</div>
         </ion-item>
   
         <!-- 3. Hora del servicio (select de horas 4 pm, 5 pm, 6 pm) -->
         <ion-item>
           <ion-label>Hora del servicio</ion-label>
           <ion-select [(ngModel)]="oportunidad.horaServicio" name="horaServicio" placeholder="Seleccionar hora">
-            <ion-select-option value="4 pm">4 pm</ion-select-option>
-            <ion-select-option value="5 pm">5 pm</ion-select-option>
-            <ion-select-option value="6 pm">6 pm</ion-select-option>
+            <ion-select-option value="10">8 am</ion-select-option>
+            <ion-select-option value="10">9 am</ion-select-option>
+            <ion-select-option value="10">10 am</ion-select-option>
+            <ion-select-option value="10">11 am</ion-select-option>
+            <ion-select-option value="10">12 mediodia</ion-select-option>
+            <ion-select-option value="10">1 pm</ion-select-option>
+            <ion-select-option value="14">2 pm</ion-select-option>
+            <ion-select-option value="15">3 pm</ion-select-option>
+            <ion-select-option value="16">4 pm</ion-select-option>
+            <ion-select-option value="17">5 pm</ion-select-option>
+            <ion-select-option value="18">6 pm</ion-select-option>
             <ion-select-option value="ahora mismo">Ahora mismo</ion-select-option>
           </ion-select>
         </ion-item>
   
         <!-- 4. Tomar Foto (conservando el código original) -->
         <ion-item>
-          <h6>img captured size= {{imageCapturadaSize}}</h6>
           <div>
             <ion-button (click)="takePicture()">Tomar Foto</ion-button>
             <img *ngIf="capturedImage" [src]="capturedImage" />
@@ -193,7 +198,6 @@
         <ion-item>
           <ion-label position="floating">Observaciones (max 140 caracteres)</ion-label>
           <ion-textarea [(ngModel)]="oportunidad.observaciones" name="observaciones" maxlength="140"></ion-textarea>
-          <h6>mensaje {{mensaje}}</h6>
         </ion-item>
   
         <!-- 6. Botón "Publicar Oportunidad" -->

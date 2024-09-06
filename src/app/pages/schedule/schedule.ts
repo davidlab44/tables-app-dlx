@@ -67,6 +67,7 @@ export class SchedulePage implements OnInit {
 
 
 
+
   async takePicture(imageName: string) {
     // Capture the image using the Capacitor Camera plugin
     const image = await Camera.getPhoto({
@@ -75,35 +76,100 @@ export class SchedulePage implements OnInit {
       resultType: CameraResultType.Uri,
       source: CameraSource.Camera
     });
-  
+
     // Create a new image element to load the captured image
     const img = new Image();
     img.src = image.webPath;
-  
+
     // Wait for the image to load
-    img.onload = () => {
+    img.onload = async () => {
       // Create an HTML canvas to resize the image
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
-      
-      // Set the canvas dimensions to 1920x1920
-      canvas.width = 1920;
-      canvas.height = 1920;
-  
-      // Draw the image on the canvas, scaling it to fit 1920x1920
-      ctx.drawImage(img, 0, 0, 1920, 1920);
-  
-      // Convert the resized image back to a base64 string or blob if needed
-      const resizedImage = canvas.toDataURL('image/jpeg', 0.5); // Adjust quality if needed (0.0 to 1.0)
-  
-      // Pass the image name and the resized image as parameters
+
+      // Set the maximum dimensions for resizing (1920x1920)
+      const MAX_DIMENSION = 1920;
+      let width = img.width;
+      let height = img.height;
+
+      // Calculate the new dimensions while keeping the aspect ratio
+      if (width > height) {
+        if (width > MAX_DIMENSION) {
+          height *= MAX_DIMENSION / width;
+          width = MAX_DIMENSION;
+        }
+      } else {
+        if (height > MAX_DIMENSION) {
+          width *= MAX_DIMENSION / height;
+          height = MAX_DIMENSION;
+        }
+      }
+
+      // Set canvas dimensions based on calculated values
+      canvas.width = width;
+      canvas.height = height;
+
+      // Draw the image on the canvas with the new dimensions
+      ctx.drawImage(img, 0, 0, width, height);
+
+      // Convert the resized image to a base64 string with decreasing quality until the length is under 5000 characters
+      let resizedImage = canvas.toDataURL('image/jpeg', 0.9); // Start with high quality
+      let quality = 0.9;
+
+      while (resizedImage.length > 5000 && quality > 0.1) {
+        quality -= 0.1;
+        resizedImage = canvas.toDataURL('image/jpeg', quality);
+      }
+
+      // Save the resized image with the desired image name
       this.saveImage(resizedImage, imageName);
     };
-  
-    // You can still display the original captured image if needed
-    this.capturedImage = image.webPath;
-    this.imagenCapturada = this.capturedImage;
+
+    // Display the original captured image if needed
+    //this.capturedImage = image.webPath;
+    //this.imagenCapturada = this.capturedImage;
   }
+
+
+
+
+  // async takePicture(imageName: string) {
+  //   // Capture the image using the Capacitor Camera plugin
+  //   const image = await Camera.getPhoto({
+  //     quality: 90,
+  //     allowEditing: false,
+  //     resultType: CameraResultType.Uri,
+  //     source: CameraSource.Camera
+  //   });
+  
+  //   // Create a new image element to load the captured image
+  //   const img = new Image();
+  //   img.src = image.webPath;
+  
+  //   // Wait for the image to load
+  //   img.onload = () => {
+  //     // Create an HTML canvas to resize the image
+  //     const canvas = document.createElement('canvas');
+  //     const ctx = canvas.getContext('2d');
+      
+  //     // Set the canvas dimensions to 1920x1920
+  //     canvas.width = 1920;
+  //     canvas.height = 1920;
+  
+  //     // Draw the image on the canvas, scaling it to fit 1920x1920
+  //     ctx.drawImage(img, 0, 0, 1920, 1920);
+  
+  //     // Convert the resized image back to a base64 string or blob if needed
+  //     const resizedImage = canvas.toDataURL('image/jpeg', 0.5); // Adjust quality if needed (0.0 to 1.0)
+  
+  //     // Pass the image name and the resized image as parameters
+  //     this.saveImage(resizedImage, imageName);
+  //   };
+  
+  //   // You can still display the original captured image if needed
+  //   this.capturedImage = image.webPath;
+  //   this.imagenCapturada = this.capturedImage;
+  // }
 
   resizedImage: string=''
   imageName: string =''
@@ -244,7 +310,7 @@ export class SchedulePage implements OnInit {
   async removeFavorite(slidingItem: HTMLIonItemSlidingElement, sessionData: any, title: string) {
     const alert = await this.alertCtrl.create({
       header: title,
-      message: 'Would you like to remove this session from your favorites?',
+      message: 'Would you like to remove this opportunity from your favorites?',
       buttons: [
         {
           text: 'Cancel',
