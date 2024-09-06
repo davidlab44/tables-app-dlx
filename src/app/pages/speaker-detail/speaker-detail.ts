@@ -62,10 +62,10 @@ export class SpeakerDetailPage {
           }
         },
         {
-          text: 'Share via ...'
+          text: 'Compartir via ...'
         },
         {
-          text: 'Cancel',
+          text: 'Cancelar',
           role: 'cancel'
         }
       ]
@@ -88,14 +88,14 @@ export class SpeakerDetailPage {
           }
         },
         {
-          text: `Call ( ${speaker.phone} )`,
+          text: `Llamar ( ${speaker.phone} )`,
           icon: mode !== 'ios' ? 'call' : null,
           handler: () => {
             window.open('tel:' + speaker.phone);
           }
         },
         {
-          text: 'Cancel',
+          text: 'Cancelar',
           role: 'cancel'
         }
       ]
