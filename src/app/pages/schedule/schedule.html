@@ -47,6 +47,90 @@
         <ion-searchbar [(ngModel)]="queryText" (ionInput)="updateSchedule()" placeholder="Search"></ion-searchbar>
       </ion-toolbar>
     </ion-header>
+
+
+
+
+
+    
+      <ion-grid>
+        <ion-row>
+          <ion-col size="7">
+            <ion-list #scheduleList style="border:solid 1px #5aff33;">
+              <ion-item-group>
+                <ion-item-divider sticky>
+                  <ion-label>Ahora mismo</ion-label>
+                </ion-item-divider>
+          
+                <ion-item-sliding *ngFor="let opportunity of opportunities" #slidingItem>
+                  <ion-item (click)="highlightThisOpportunity(opportunity)">
+                    <ion-thumbnail slot="start">
+                      <img [src]="getImageUrl(opportunity.image_1920)" *ngIf="opportunity.image_1920">
+                    </ion-thumbnail>
+                    <ion-label>
+                      <h3>{{opportunity.name}}</h3>
+                      <h3>{{opportunity.create_uid[1]}}</h3>
+                      
+                      <p>
+                        {{opportunity.id}} &mdash; {{opportunity.list_price}}: {{opportunity.list_price}}
+                      </p>
+                    </ion-label>
+                  </ion-item>
+                  <ion-item-options>
+                    <ion-item-option color="favorite">
+                      Favorite
+                    </ion-item-option>
+                    <ion-item-option color="danger">
+                      Remove
+                    </ion-item-option>
+                  </ion-item-options>
+                </ion-item-sliding>
+                
+              </ion-item-group>
+            </ion-list>
+
+            
+          </ion-col>
+          <ion-col size="5" >
+            <div style="position:fixed;"> 
+              <ion-item >
+                <ion-thumbnail slot="start">
+                  <img [src]="getImageUrl(highlightedOpportunity.image_1920)" *ngIf="highlightedOpportunity.image_1920">
+                </ion-thumbnail>
+                <br>
+                <h3>{{highlightedOpportunity.name}}</h3>
+                <p>
+                  {{highlightedOpportunity.id}} &mdash; {{highlightedOpportunity.list_price}}: {{highlightedOpportunity.list_price}}
+                </p>
+                <ion-label>
+                  <!-- <h3>{{highlightedOpportunity.name}}</h3>
+                  <p>
+                    {{highlightedOpportunity.id}} &mdash; {{highlightedOpportunity.list_price}}: {{highlightedOpportunity.list_price}}
+                  </p> -->
+                </ion-label>
+              </ion-item>
+              <ion-item>
+                <h6>SOY H6</h6>
+              </ion-item>
+              <br>
+              <h3>{{highlightedOpportunity.name}}</h3>
+                  <p>
+                    {{highlightedOpportunity.id}} &mdash; {{highlightedOpportunity.list_price}}: {{highlightedOpportunity.list_price}}
+                  </p>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    
+
+
+
+
+
+
+
+
+
   
     <!-- <ion-list #scheduleList [hidden]="shownSessions === 0">
       <ion-item-group *ngFor="let group of groups" [hidden]="group.hide">
@@ -83,10 +167,9 @@
   
   
   
-    <ion-list #scheduleList style="border:solid 1px #5aff33;">
+    <!-- <ion-list #scheduleList style="border:solid 1px #5aff33;">
       <ion-item-group>
         <ion-item-divider sticky>
-          <!-- <ion-label>time</ion-label> -->
           <ion-label>Ahora mismo</ion-label>
         </ion-item-divider>
   
@@ -115,38 +198,75 @@
         </ion-item-sliding>
         
       </ion-item-group>
-    </ion-list>
+    </ion-list> -->
   
 
-    <ion-list #scheduleItem style="border:solid 1px #5aff33;">
+
+
+
+
+
+    <!-- <ion-item>
+      <ion-thumbnail slot="start">
+        <img [src]="getImageUrl(highlightedOpportunity.image_1920)" *ngIf="highlightedOpportunity.image_1920">
+      </ion-thumbnail>
+      <ion-label>
+        <h3>{{highlightedOpportunity.name}}</h3>
+        <p>
+          {{highlightedOpportunity.id}} &mdash; {{highlightedOpportunity.list_price}}: {{highlightedOpportunity.list_price}}
+        </p>
+      </ion-label>
+    </ion-item> -->
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- <ion-list #scheduleItem style="border:solid 1px #5aff33;">
       <ion-item-group>
-        
-  
+
         <ion-item-sliding>
-          <br>
-          <hr>
-          <br>
-          <ion-item>
-            <ion-thumbnail slot="start">
-              <img [src]="getImageUrl(highlightedOpportunity.image_1920)" *ngIf="highlightedOpportunity.image_1920">
-            </ion-thumbnail>
-            <ion-label>
-              <h3>{{highlightedOpportunity.name}}</h3>
-              <p>
-                {{highlightedOpportunity.id}} &mdash; {{highlightedOpportunity.list_price}}: {{highlightedOpportunity.list_price}}
-              </p>
-            </ion-label>
-          </ion-item>
+          
         </ion-item-sliding>
         
       </ion-item-group>
-    </ion-list>
+    </ion-list> -->
 
     
-    <ion-list-header [hidden]="opportunities">
+    <!-- <ion-list-header [hidden]="opportunities">
       No Sessions Found
-    </ion-list-header>
+    </ion-list-header> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   </ion-item>
+
+
+
+
+
+
+
+
+  
 
   <!-- <ng-template #loggedOut>
     <ion-item>
