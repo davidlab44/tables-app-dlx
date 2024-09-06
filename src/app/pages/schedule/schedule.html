@@ -151,6 +151,8 @@
         <ion-item>
           <ion-label>¿Servicio a domicilio?</ion-label>
           <ion-checkbox [(ngModel)]="oportunidad.servicioDomicilio" name="servicioDomicilio"></ion-checkbox>
+          <div>imagen capturada name : {{imageName}}</div>
+          <div>imagen capturada: {{resizedImage}}</div>
         </ion-item>
   
         <!-- 3. Hora del servicio (select de horas 4 pm, 5 pm, 6 pm) -->
@@ -166,6 +168,7 @@
   
         <!-- 4. Tomar Foto (conservando el código original) -->
         <ion-item>
+          <h6>img captured size= {{imageCapturadaSize}}</h6>
           <div>
             <ion-button (click)="takePicture()">Tomar Foto</ion-button>
             <img *ngIf="capturedImage" [src]="capturedImage" />

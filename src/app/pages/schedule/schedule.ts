@@ -8,6 +8,7 @@ import { Opportunity } from '../../interfaces/opportunity';
 import { OpportunityService } from '../../services/opportunity.service';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 
+
 @Component({
   selector: 'page-schedule',
   templateUrl: 'schedule.html',
@@ -35,6 +36,7 @@ export class SchedulePage implements OnInit {
   have_a_workspace:boolean = false;
 
   capturedImage: string | undefined;
+  imagenCapturada:string = ''; 
 
   constructor(
     public alertCtrl: AlertController,
@@ -49,17 +51,76 @@ export class SchedulePage implements OnInit {
     private opportunityService: OpportunityService
   ) { }
 
-  async takePicture() {
+  // async takePicture() {
+  //   const image = await Camera.getPhoto({
+  //     quality: 90,
+  //     allowEditing: false,
+  //     resultType: CameraResultType.Uri,
+  //     source: CameraSource.Camera
+  //   });
+
+  //   // La imagen capturada se puede mostrar en la interfaz
+  //   this.capturedImage = image.webPath;
+  //   this.imagenCapturada = this.capturedImage 
+
+  // }
+
+
+
+  async takePicture(imageName: string) {
+    // Capture the image using the Capacitor Camera plugin
     const image = await Camera.getPhoto({
       quality: 90,
       allowEditing: false,
       resultType: CameraResultType.Uri,
       source: CameraSource.Camera
     });
-
-    // La imagen capturada se puede mostrar en la interfaz
+  
+    // Create a new image element to load the captured image
+    const img = new Image();
+    img.src = image.webPath;
+  
+    // Wait for the image to load
+    img.onload = () => {
+      // Create an HTML canvas to resize the image
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      
+      // Set the canvas dimensions to 1920x1920
+      canvas.width = 1920;
+      canvas.height = 1920;
+  
+      // Draw the image on the canvas, scaling it to fit 1920x1920
+      ctx.drawImage(img, 0, 0, 1920, 1920);
+  
+      // Convert the resized image back to a base64 string or blob if needed
+      const resizedImage = canvas.toDataURL('image/jpeg', 0.9); // Adjust quality if needed (0.0 to 1.0)
+  
+      // Pass the image name and the resized image as parameters
+      this.saveImage(resizedImage, imageName);
+    };
+  
+    // You can still display the original captured image if needed
     this.capturedImage = image.webPath;
+    this.imagenCapturada = this.capturedImage;
   }
+
+  resizedImage: string=''
+  imageName: string =''
+  
+  // Method to save or process the image and its name
+  saveImage(resizedImage: string, imageName: string) {
+
+    console.log('Image name:', imageName);
+    console.log('Resized Image:', resizedImage);
+    this.resizedImage=resizedImage
+    this.imageName=imageName
+    console.log('This Image name:', this.imageName);
+    console.log('This Resized Image:', this.resizedImage);
+  
+    // You can now send the image and name to a backend service, save it locally, etc.
+  }
+
 
   ngOnInit() {
     // this.updateSchedule();
@@ -242,14 +303,12 @@ export class SchedulePage implements OnInit {
     observaciones: ''
   };
 
-
-
-
-
   base64Image: string = ''; // Almacena la imagen en base64
   imageCharCount: number = 0; // Almacena la longitud de la cadena base64
+  imageCapturadaSize: number = 0;
 
   getImageUrl(base64Image: string): string {
+    this.imageCapturadaSize = base64Image.length; 
     return `data:image/jpeg;base64,${base64Image}`;
   }
 
