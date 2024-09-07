@@ -46,7 +46,7 @@ export class SpeakerDetailPage {
       header: 'Share ' + speaker.name,
       buttons: [
         {
-          text: 'Copy Link',
+          text: 'Copiar elemento',
           handler: () => {
             console.log(
               'Copy link clicked on https://twitter.com/' + speaker.twitter

@@ -224,7 +224,7 @@ export class SchedulePage implements OnInit {
       alert("sesion iniciada exitosamente")
     }else{
       alert("no se pudo iniciar sesion")
-      this.router.navigateByUrl('/app/tabs/login');
+      this.router.navigateByUrl('/login');
     }
     //this.im_hr = JSON.parse(localStorage.getItem('im_hr') || 'false');
     //this.have_a_workspace = JSON.parse(localStorage.getItem('have_a_workspace') || 'false');
@@ -371,7 +371,7 @@ export class SchedulePage implements OnInit {
     window.open(url, '_blank');
   }
 
-  categoriaOptions: string[] = ['Categoría 1', 'Categoría 2', 'Categoría 3', 'Categoría 4', 'Categoría 5'];
+  categoriaOptions: string[] = ['1', '2', '3', '4', '5'];
   
   oportunidad = {
     categoria: '',
