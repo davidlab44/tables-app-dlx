@@ -1,6 +1,8 @@
 export interface Opportunity {
     id: number;
     name: string;
+    create_uid:[number,string];
+    categ_id:[number,string];
     default_code: boolean;
     list_price: number;
     qty_available: number;

@@ -38,7 +38,8 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   highlightedOpportunity:Opportunity = {
     id: 0,
     name: '',
-   
+    create_uid:[0,''],
+    categ_id:[0,''],
     default_code: false,
     list_price: 0,
     qty_available: 0,
@@ -278,6 +279,8 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     this.highlightedOpportunity = {
       id: 0,
       name: '',
+      create_uid:[0,''],
+      categ_id:[0,''],
       default_code: false,
       list_price: 0,
       qty_available: 0,
