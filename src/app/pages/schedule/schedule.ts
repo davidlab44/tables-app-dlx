@@ -271,6 +271,10 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     }
   }
 
+  aplicar(){
+    alert("su solicitud ha sido enviada")
+  }
+
   // // ngDoCheck(): void {
   // //   console.log('ngDoCheck');
   // //   //this.setSesion()
