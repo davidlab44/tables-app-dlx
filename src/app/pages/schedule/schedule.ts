@@ -43,6 +43,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     qty_available: 0,
     image_1920:false
   }
+  solicitudesEnviadas:number=0
 
   capturedImage: string | undefined;
   imagenCapturada:string = ''; 
@@ -272,7 +273,16 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   }
 
   aplicar(){
-    alert("su solicitud ha sido enviada")
+    alert("su solicitud ha sido enviada");
+    this.highlightedOpportunity = {
+      id: 0,
+      name: '',
+      default_code: false,
+      list_price: 0,
+      qty_available: 0,
+      image_1920:false
+    }
+    this.solicitudesEnviadas++
   }
 
   // // ngDoCheck(): void {
