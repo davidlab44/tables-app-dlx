@@ -38,6 +38,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   highlightedOpportunity:Opportunity = {
     id: 0,
     name: '',
+   
     default_code: false,
     list_price: 0,
     qty_available: 0,

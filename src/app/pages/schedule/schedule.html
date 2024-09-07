@@ -65,12 +65,10 @@
                       <img [src]="getImageUrl(opportunity.image_1920)" *ngIf="opportunity.image_1920">
                     </ion-thumbnail>
                     <ion-label>
-                      <h3>{{opportunity.name}}</h3>
-                      <h3>{{opportunity.create_uid[1]}}</h3>
-                      
-                      <p>
-                        {{opportunity.id}} &mdash; {{opportunity.list_price}}: {{opportunity.list_price}}
-                      </p>
+                      <h6>{{opportunity.categ_id[1]}}</h6>
+                      <span class="opportunity-labeled">Hora: ahora mismo</span><br>
+                      <!-- <span class="opportunity-labeled">precio: {{opportunity.list_price}}</span><br> -->
+                      <span class="opportunity-labeled">{{opportunity.create_uid[1]}} (4.6)</span>
                     </ion-label>
                   </ion-item>
                   <ion-item-options>
