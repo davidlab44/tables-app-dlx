@@ -82,9 +82,13 @@ export class LoginPage {
       },
       "id": 2
     };
-  
+
     this.http.post<any>('/jsonrpc', body).toPromise()
       .then((response) => {
+        setTimeout(() => {
+          this.message = 'Message updated after 2 seconds!';
+          console.log('Execution resumed after 2 seconds');
+        }, 5000); 
         // Asegúrate de que la respuesta tiene una propiedad 'name'
         console.log('User Response:', response);
         console.log('User Response:', response.result[0].name);
@@ -112,7 +116,7 @@ export class LoginPage {
       });
   }
 
-  
+  message:string=''
 
   // fetchUserData(id: number, password: string): Promise<ResUser> {
   //   const body = {

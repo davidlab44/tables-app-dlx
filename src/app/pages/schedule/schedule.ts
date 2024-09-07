@@ -210,22 +210,7 @@ export class SchedulePage implements OnInit {
     //this.updateSchedule();
     //this.ios = this.config.get('mode') === 'ios';
     // Retrieve the item and convert it back to boolean
-    if(parseInt(localStorage.getItem('storedNumber'), 0)>0){
-      this.storedNumber = parseInt(localStorage.getItem('storedNumber'), 0);
-      this.login = localStorage.getItem('login');
-      this.email = localStorage.getItem('email');
-      this.name = localStorage.getItem('name');
-      if(localStorage.getItem('im_hr') && localStorage.getItem('im_hr')=='true'){
-        this.im_hr = true;
-      }
-      if(localStorage.getItem('have_a_workspace') && localStorage.getItem('have_a_workspace')=='true'){
-        this.have_a_workspace = true;
-      }
-      alert("sesion iniciada exitosamente")
-    }else{
-      alert("no se pudo iniciar sesion")
-      this.router.navigateByUrl('/login');
-    }
+    this.setSesion()
     //this.im_hr = JSON.parse(localStorage.getItem('im_hr') || 'false');
     //this.have_a_workspace = JSON.parse(localStorage.getItem('have_a_workspace') || 'false');
     console.log("login ", this.login);
@@ -250,6 +235,46 @@ export class SchedulePage implements OnInit {
     );
 
   }
+
+  ionViewWillEnter() {
+    console.log('HomePage: ionViewWillEnter');
+    this.setSesion()
+  }
+
+
+  setSesion(){
+    console.log('this.im_hr antes del if',localStorage.getItem('storedNumber'), 0)
+    if(parseInt(localStorage.getItem('storedNumber'), 0)>0){
+      this.storedNumber = parseInt(localStorage.getItem('storedNumber'), 0);
+      this.login = localStorage.getItem('login');
+      this.email = localStorage.getItem('email');
+      this.name = localStorage.getItem('name');
+      if(localStorage.getItem('im_hr') && localStorage.getItem('im_hr')=='true'){
+        this.im_hr = true;
+        console.log('this.im_hr',this.im_hr)
+      }
+      if(localStorage.getItem('have_a_workspace') && localStorage.getItem('have_a_workspace')=='true'){
+        this.have_a_workspace = true;
+      }
+      alert("sesion iniciada exitosamente")
+    }else{
+      alert("no se pudo iniciar sesion")
+      this.im_hr=false
+      this.have_a_workspace=false
+      this.clearLocalStorage()
+      this.router.navigateByUrl('/login');
+    }
+  }
+
+
+
+
+
+
+
+
+
+
 
   highlightThisOpportunity(opportunity:Opportunity){
     this.highlightedOpportunity =opportunity;
@@ -428,6 +453,11 @@ export class SchedulePage implements OnInit {
       alert("no se ha encontrado ninguna foto")
     }
     // Aquí puedes agregar la lógica para manejar el envío de datos
+  }
+
+  clearLocalStorage(): void {
+    localStorage.clear();
+    console.log('LocalStorage has been cleared.');
   }
   
 }
