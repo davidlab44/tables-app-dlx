@@ -56,13 +56,6 @@ export class LoginPage {
     );
   }
 
-  //TODO: pendiente tipar la "Login response"
-  //id
-  //jsonrpc
-  //result
-
-
-
   fetchUserData(id: number, password: string): void {
     const body = {
       "jsonrpc": "2.0",
@@ -82,16 +75,15 @@ export class LoginPage {
       },
       "id": 2
     };
+    const response: any = this.fetchUserData2(body);
+  }
 
-    this.http.post<any>('/jsonrpc', body).toPromise()
-      .then((response) => {
-        setTimeout(() => {
-          this.message = 'Message updated after 2 seconds!';
-          console.log('Execution resumed after 2 seconds');
-        }, 5000); 
-        // Asegúrate de que la respuesta tiene una propiedad 'name'
-        console.log('User Response:', response);
-        console.log('User Response:', response.result[0].name);
+  async fetchUserData2(body: any): Promise<any> {
+    try {
+      const response = await this.http.post<any>('/jsonrpc', body).toPromise();
+      console.log('User Response:', response);
+      console.log('User Response:', response);
+      console.log('User Response:', response.result[0].name);
         if (response && response.result[0].name) {
           localStorage.setItem('storedNumber', response.result[0].id.toString());
           localStorage.setItem('name', response.result[0].name);
@@ -104,121 +96,22 @@ export class LoginPage {
             localStorage.setItem('have_a_workspace', 'true');
           }
           console.log('User name retrieved from localStorage:', localStorage.getItem('name'));
-          console.log('Im_hr boolean value retrieved from localStorage:', localStorage.getItem('im_hr'));
+          console.log('Im_hr boolean value retrieved from localStorage1:', localStorage.getItem('im_hr'));
           this.router.navigateByUrl('/app/tabs/schedule');
         } else {
           console.log('nothing to save in local storage in this response');
+          //this.router.navigateByUrl('/app/tabs/schedule');
         }
-      })
-      .catch((error) => {
-        // Manejo de errores
-        console.error('Error fetching user data:', error);
-      });
+      return response; // Devuelve la respuesta
+    } catch (error) {
+      // Manejo de errores
+      console.error('Error fetching user data:', error);
+      throw error; // Lanza el error para que el llamador pueda manejarlo
+    }
   }
-
-  message:string=''
-
-  // fetchUserData(id: number, password: string): Promise<ResUser> {
-  //   const body = {
-  //     "jsonrpc": "2.0",
-  //     "method": "call",
-  //     "params": {
-  //         "service": "object",
-  //         "method": "execute_kw",
-  //         "args": [
-  //             "violeta",
-  //             id,
-  //             password,
-  //             "res.users",
-  //             "search_read",
-  //             [[["id", "=", id]], ["login", "email", "name", "im_hr", "have_a_workspace"]],
-  //             {}
-  //         ]
-  //     },
-  //     "id": 2
-  //   }
-  //   return this.http.post<ResUser>('/jsonrpc', body).toPromise();
-  // }
-  
-  // fetchUserData(id: number) {
-  //   this.userService.fetchUserData(id, this.login.password).subscribe(
-  //     (userDataresponse: ResUser) => {
-  //       console.log('User data response received:', userDataresponse);
-  
-  //       // Ensure the response is valid
-  //       if (userDataresponse && userDataresponse.name) {
-  //         console.log('Storing userName in localStorage:', userDataresponse.name);
-  //         localStorage.setItem('userName', userDataresponse.name);
-  //       } else {
-  //         console.log('Invalid response or name is missing');
-  //       }
-  
-  //       // Retrieve and log immediately
-  //       const userName = localStorage.getItem('userName');
-  //       console.log('Retrieved userName from localStorage:', userName ? userName : 'No userName found');
-  //     },
-  //     (error) => {
-  //       console.error('User Data error:', error);
-  //     }
-  //   );
-  // }
-  
-
-
-  // fetchUserData(id:number){
-  //   this.userService.fetchUserData(id,this.login.password).subscribe(
-  //     (userDataresponse:ResUser) => {
-  //       console.log('User data response:', userDataresponse);
-  //       // Store userDataresponse.name in local storage
-  //       if (userDataresponse && userDataresponse.name) {
-  //         localStorage.setItem('userName', userDataresponse.name);
-  //         console.log('User name stored in local storage');
-  //       }
-  //       const userName = localStorage.getItem('userName');
-  //       if (userName) {
-  //         console.log('Retrieved userName:', userName);
-  //       } else {
-  //         console.log('No userName found in local storage.');
-  //       }
-  //       // In browser console
-  //       localStorage.setItem('testKey', 'testValue');
-  //       console.log(localStorage.getItem('testKey')); // Should output 'testValue'
-  //       //this.router.navigateByUrl('/app/tabs/schedule');
-  //     },
-  //     (error) => {
-  //       // Handle errors
-  //       console.error('User Data error:', error);
-  //     }
-  //   );
-  // }
 
   onSignup() {
     this.router.navigateByUrl('/signup');
   }
-
-
-
-
-
-  // fetchUserData(id:number){
-  //   this.userService.fetchUserData(id,this.login.password).subscribe(
-  //     (userDataresponse:ResUser) => {
-  //       console.log('User data response:', userDataresponse);
-  //       if (userDataresponse && userDataresponse.name) {
-  //         localStorage.setItem('userName', userDataresponse.name);
-  //         console.log('User name stored in local storage');
-  //       }
-  //       const userName = localStorage.getItem('userName');
-  //       if (userName) {
-  //         console.log('Retrieved userName:', userName);
-  //       } else {
-  //         console.log('No userName found in local storage.');
-  //       }
-  //     },
-  //     (error) => {
-  //       console.error('User Data error:', error);
-  //     }
-  //   );
-  // }
 
 }

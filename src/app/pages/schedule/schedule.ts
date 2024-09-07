@@ -7,13 +7,14 @@ import { UserData } from '../../providers/user-data';
 import { Opportunity, ProductData } from '../../interfaces/opportunity';
 import { OpportunityService } from '../../services/opportunity.service';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { ViewWillEnter, ViewDidEnter, ViewWillLeave } from '@ionic/angular';
 
 @Component({
   selector: 'page-schedule',
   templateUrl: 'schedule.html',
   styleUrls: ['./schedule.scss'],
 })
-export class SchedulePage implements OnInit {
+export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave {
   // Gets a reference to the list element
   @ViewChild('scheduleList', { static: true }) scheduleList: IonList;
 
@@ -191,6 +192,7 @@ export class SchedulePage implements OnInit {
 
 
   ngOnInit() {
+    console.log('lifecycle','ngOnInit')
     // this.updateSchedule();
     // this.ios = this.config.get('mode') === 'ios';
     // this.opportunityService.getUsers().subscribe(
@@ -236,11 +238,65 @@ export class SchedulePage implements OnInit {
 
   }
 
+
+
   ionViewWillEnter() {
-    console.log('HomePage: ionViewWillEnter');
-    this.setSesion()
+    console.log('ionViewWillEnter');
   }
 
+  ionViewDidEnter() {
+    console.log('ionViewDidEnter');
+    // setTimeout(() => {
+    //   this.setSesion();
+    // }, 5000);
+  }
+
+  ionViewWillLeave() {
+    console.log('ionViewWillLeave');
+  }
+
+  // ionViewDidLeave() {
+  //   console.log('ionViewDidLeave');
+  // }
+
+  // ngOnChanges(changes: any): void {
+  //   console.log('ngOnChanges', changes);
+  // }
+
+  ngDoCheck(): void {
+    console.log('ngDoCheck');
+    console.log('this im_hr value' , localStorage.getItem('im_hr'));
+    if(localStorage.getItem('im_hr') && localStorage.getItem('im_hr')=='true'){
+      this.im_hr = true;
+    }
+  }
+
+  // // ngDoCheck(): void {
+  // //   console.log('ngDoCheck');
+  // //   //this.setSesion()
+  // // }
+
+  // ngAfterContentInit(): void {
+  //   console.log('ngAfterContentInit');
+  // }
+  // ngAfterContentChecked(): void {
+  //   console.log('ngAfterContentChecked');
+  //   setTimeout(() => {
+  //     this.setSesion();
+  //   }, 3000);
+  // }
+
+  // ngAfterViewChecked(): void {
+  //   console.log('ngAfterViewChecked');
+  // }
+
+  // ngAfterViewInit(): void {
+  //   console.log('ngAfterViewInit');
+  // }
+
+  // ngOnDestroy(): void {
+  //   console.log('ngOnDestroy');
+  // }
 
   setSesion(){
     console.log('this.im_hr antes del if',localStorage.getItem('storedNumber'), 0)
@@ -257,11 +313,12 @@ export class SchedulePage implements OnInit {
         this.have_a_workspace = true;
       }
       alert("sesion iniciada exitosamente")
+      return
     }else{
       alert("no se pudo iniciar sesion")
       this.im_hr=false
       this.have_a_workspace=false
-      this.clearLocalStorage()
+      //this.clearLocalStorage()
       this.router.navigateByUrl('/login');
     }
   }
