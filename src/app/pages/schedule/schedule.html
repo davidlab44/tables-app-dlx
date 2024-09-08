@@ -49,7 +49,6 @@
       </ion-toolbar>
     </ion-header>
 
-
       <ion-grid>
         <ion-row>
           <ion-col size="8">
@@ -107,14 +106,12 @@
               <!-- <ion-item>
                 <h6>SOY H6</h6>
               </ion-item> -->
-              <br>
-              <h3>size: {{highlightedOpportunity.name}}</h3>
-              <h6>{{highlightedOpportunity.categ_id[1]}}</h6>
-              <span class="opportunity-labeled">Hora: ahora mismo</span><br>
-              <span class="opportunity-labeled">{{highlightedOpportunity.create_uid[1]}} (4.6)</span>
-              <p>
-                {{highlightedOpportunity.id}} &mdash; {{highlightedOpportunity.list_price}}: {{highlightedOpportunity.list_price}}
-              </p>
+              <h4>{{highlightedOpportunity.categ_id[1]}}</h4>
+              <div style="font-size:10px;margin-top:-10px;" [innerHTML]="highlightedOpportunity.description"></div>
+              <span style="font-size:10px;margin-top:0px;">Hora del servicio: ahora mismo</span><br>
+              <span class="opportunity-labeled">Publicado por: {{highlightedOpportunity.create_uid[1]}}</span><br>
+              <span class="opportunity-labeled">Reputación (4.6)</span><br>
+              <span class="opportunity-labeled">Es domicilio: si</span><br>
               <br>
               <ion-button expand="block" (click)="aplicar()">Aplicar</ion-button>
             </div>
@@ -122,13 +119,6 @@
         </ion-row>
       </ion-grid>
     
-
-
-
-
-
-
-
 
 
   

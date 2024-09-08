@@ -23,7 +23,7 @@ export class OpportunityService {
               "LAfacil123-.-",
               "product.product",
               "search_read",
-              [[], ["name", "default_code", "list_price", "qty_available", "image_1920", "categ_id", "create_uid"]],
+              [[], ["name", "description","default_code", "list_price", "qty_available", "image_1920", "categ_id", "create_uid"]],
               {}
           ]
       },

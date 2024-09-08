@@ -38,6 +38,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   highlightedOpportunity:Opportunity = {
     id: 0,
     name: '',
+    description: '',
     create_uid:[0,''],
     categ_id:[0,''],
     default_code: false,
@@ -279,6 +280,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     this.highlightedOpportunity = {
       id: 0,
       name: '',
+      description: '',
       create_uid:[0,''],
       categ_id:[0,''],
       default_code: false,
@@ -330,7 +332,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
       if(localStorage.getItem('have_a_workspace') && localStorage.getItem('have_a_workspace')=='true'){
         this.have_a_workspace = true;
       }
-      alert("sesion iniciada exitosamente")
+      //alert("sesion iniciada exitosamente")
       return
     }else{
       alert("no se pudo iniciar sesion")

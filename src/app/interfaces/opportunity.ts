@@ -1,6 +1,7 @@
 export interface Opportunity {
     id: number;
     name: string;
+    description:string;
     create_uid:[number,string];
     categ_id:[number,string];
     default_code: boolean;
