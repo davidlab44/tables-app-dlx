@@ -14,8 +14,9 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./login.scss'],
 })
 export class LoginPage {
-  login: UserOptions = { username: 'edibmxx@gmail.com', password: 'password' };
+  login: UserOptions = { username: 'cliente-1@gmail.com', password: 'password' };
   submitted = false;
+  cleared:boolean=false
 
   constructor(
     public userData: UserData,
@@ -33,6 +34,17 @@ export class LoginPage {
   //     this.router.navigateByUrl('/app/tabs/schedule');
   //   }
   // }
+
+  ngOnInit(){
+    localStorage.clear
+    console.log('ngOnInit del login')
+  }
+
+  ngAfterViewChecked() {
+    localStorage.clear
+    //localStorage.clear();
+    //console.log('local storage cleared',localStorage.getItem('im_hr'));
+  }
 
   onLogin(form: NgForm){
     this.loginService.login(this.login.username,this.login.password).subscribe(
@@ -56,7 +68,7 @@ export class LoginPage {
     );
   }
 
-  fetchUserData(id: number, password: string): void {
+  fetchUserData(id: number, p : string): void {
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
@@ -65,11 +77,11 @@ export class LoginPage {
         "method": "execute_kw",
         "args": [
           "violet",
-          6,
-          'password',
+          id,
+          p,
           "res.users",
           "search_read",
-          [[["id", "=", 6]], ["login", "email", "name", "im_hr", "have_a_workspace"]],
+          [[["id", "=", id]], ["login", "email", "name", "im_hr", "have_a_workspace"]],
           {}
         ]
       },
@@ -89,12 +101,25 @@ export class LoginPage {
           localStorage.setItem('name', response.result[0].name);
           localStorage.setItem('login', response.result[0].login);
           localStorage.setItem('email', response.result[0].email);
-          if(response.result[0].im_hr){
-            localStorage.setItem('im_hr', 'true');
-          }
-          if(response.result[0].have_a_workspace){
-            localStorage.setItem('have_a_workspace', 'true');
-          }
+          const hr:boolean=response.result[0].im_hr
+          //console.log('hr hr hr',response.result[0].im_hr)
+          //console.log('hr hr hr 2',hr)
+            if(hr==true){
+              localStorage.setItem('im_hr', 'true');
+              //console.log('if hr true',localStorage.getItem('im_hr'))
+            }else{
+              localStorage.setItem('im_hr', 'false');
+              //console.log('if hr false',localStorage.getItem('im_hr'))
+
+            }
+            if(response.result[0].have_a_workspace){
+              localStorage.setItem('have_a_workspace', 'true');
+              //console.log('if have_a_workspace true',localStorage.getItem('have_a_workspace'))
+
+            }else{
+              localStorage.setItem('have_a_workspace', 'false');
+              //console.log('if have_a_workspace false',localStorage.getItem('have_a_workspace'))
+            }
           console.log('User name retrieved from localStorage:', localStorage.getItem('name'));
           console.log('Im_hr boolean value retrieved from localStorage1:', localStorage.getItem('im_hr'));
           this.router.navigateByUrl('/app/tabs/schedule');

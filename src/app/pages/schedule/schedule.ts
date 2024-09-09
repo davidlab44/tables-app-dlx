@@ -33,6 +33,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   name:string = '';
   soy_hr:boolean = false;
   im_hr:boolean = false;
+  s:boolean = false;
   have_a_workspace:boolean = false;
   storedNumber:number =0
   highlightedOpportunity:Opportunity = {
@@ -196,7 +197,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
 
 
   ngOnInit() {
-    console.log('lifecycle','ngOnInit')
+    console.log('lifecycle','ngOnInit schedule')
     // this.updateSchedule();
     // this.ios = this.config.get('mode') === 'ios';
     // this.opportunityService.getUsers().subscribe(
@@ -226,7 +227,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     console.log("im_hr ", this.im_hr);
     console.log("have_a_workspace ", this.have_a_workspace);
 
-    this.opportunityService.getUsers().subscribe(
+    this.opportunityService.getProducts().subscribe(
       (response:any) => {
         // Handle the response here
         console.log('Professional response1:', response);
@@ -242,8 +243,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
 
   }
 
-
-
   ionViewWillEnter() {
     console.log('ionViewWillEnter');
   }
@@ -253,10 +252,19 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     // setTimeout(() => {
     //   this.setSesion();
     // }, 5000);
+    if(this.s == false){
+      this.router.navigateByUrl('/login');
+    }
   }
 
   ionViewWillLeave() {
     console.log('ionViewWillLeave');
+    this.s=false
+    this.im_hr=false
+    this.have_a_workspace=false
+    localStorage.clear
+    console.log('local storage cleared',localStorage.getItem('im_hr'));
+
   }
 
   // ionViewDidLeave() {
@@ -267,13 +275,42 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   //   console.log('ngOnChanges', changes);
   // }
 
-  ngDoCheck(): void {
-    console.log('ngDoCheck');
-    console.log('this im_hr value' , localStorage.getItem('im_hr'));
-    if(localStorage.getItem('im_hr') && localStorage.getItem('im_hr')=='true'){
-      this.im_hr = true;
-    }
+  // ngOnChanges(changes: any) {
+  //   console.log('ngOnChanges: Cambios en las propiedades de entrada:', changes);
+  // }
+
+  ngDoCheck() {
+    //console.log('ngDoCheck: Detección de cambios personalizada');
+    this.setSesion();
   }
+
+  // ngAfterContentInit() {
+  //   console.log('ngAfterContentInit: El contenido proyectado ha sido inicializado');
+  // }
+
+  // ngAfterContentChecked() {
+  //   console.log('ngAfterContentChecked: El contenido proyectado ha sido comprobado');
+  // }
+
+  // ngAfterViewInit() {
+  //   console.log('ngAfterViewInit: Las vistas del componente y las vistas secundarias han sido inicializadas');
+  // }
+
+  // ngAfterViewChecked() {
+  //   //puede ser
+  //   console.log('ngAfterViewChecked: Las vistas del componente y las vistas secundarias han sido comprobadas');
+  // }
+
+  // ngOnDestroy() {
+  //   console.log('ngOnDestroy: El componente está siendo destruido');
+  // }
+
+
+
+
+
+
+
 
   aplicar(){
     alert("su solicitud ha sido enviada");
@@ -291,55 +328,31 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     this.solicitudesEnviadas++
   }
 
-  // // ngDoCheck(): void {
-  // //   console.log('ngDoCheck');
-  // //   //this.setSesion()
-  // // }
-
-  // ngAfterContentInit(): void {
-  //   console.log('ngAfterContentInit');
-  // }
-  // ngAfterContentChecked(): void {
-  //   console.log('ngAfterContentChecked');
-  //   setTimeout(() => {
-  //     this.setSesion();
-  //   }, 3000);
-  // }
-
-  // ngAfterViewChecked(): void {
-  //   console.log('ngAfterViewChecked');
-  // }
-
-  // ngAfterViewInit(): void {
-  //   console.log('ngAfterViewInit');
-  // }
-
-  // ngOnDestroy(): void {
-  //   console.log('ngOnDestroy');
-  // }
-
   setSesion(){
-    console.log('this.im_hr antes del if',localStorage.getItem('storedNumber'), 0)
-    if(parseInt(localStorage.getItem('storedNumber'), 0)>0){
+    //console.log('this.im_hr antes del if',localStorage.getItem('storedNumber'))
+    //console.log('this.im_hr antes del if',localStorage.getItem('im_hr'))
+    if(parseInt(localStorage.getItem('storedNumber'), 0)>0 && localStorage.getItem('im_hr')){
       this.storedNumber = parseInt(localStorage.getItem('storedNumber'), 0);
       this.login = localStorage.getItem('login');
       this.email = localStorage.getItem('email');
       this.name = localStorage.getItem('name');
-      if(localStorage.getItem('im_hr') && localStorage.getItem('im_hr')=='true'){
+      if(localStorage.getItem('im_hr')=='true'){
         this.im_hr = true;
-        console.log('this.im_hr',this.im_hr)
+      }else{
+        this.im_hr = false;
       }
       if(localStorage.getItem('have_a_workspace') && localStorage.getItem('have_a_workspace')=='true'){
         this.have_a_workspace = true;
+      }else{
+        this.have_a_workspace = false;
       }
+      this.s=true;
       //alert("sesion iniciada exitosamente")
-      return
     }else{
-      alert("no se pudo iniciar sesion")
-      this.im_hr=false
-      this.have_a_workspace=false
+      //console.log("no se pudo iniciar sesion")
+      this.s=false
       //this.clearLocalStorage()
-      this.router.navigateByUrl('/login');
+      //this.router.navigateByUrl('/login');
     }
   }
 

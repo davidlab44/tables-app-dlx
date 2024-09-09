@@ -20,7 +20,7 @@ import { UserData } from './providers/user-data';
 export class AppComponent implements OnInit {
   appPages = [
     {
-      title: 'Inicio1',
+      title: 'Inicio',
       url: '/app/tabs/schedule',
       icon: 'calendar'
     },

@@ -10,7 +10,7 @@ export class OpportunityService {
 
   constructor(private http: HttpClient) { }
 
-  public getUsers(): Observable<any> {
+  public getProducts(): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
