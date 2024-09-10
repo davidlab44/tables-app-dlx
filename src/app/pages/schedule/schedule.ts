@@ -486,7 +486,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     window.open(url, '_blank');
   }
 
-  categoriaOptions: string[] = ['1', '2', '3', '4', '5'];
+  categoriaOptions: string[] = ['Gastronomía', 'Belleza', 'Maquillaje', 'Peinados', 'Manicure', 'Pedicure', 'Mesa', 'Bar', 'Componente Afro','Hostelería'];
   
   oportunidad = {
     categoria: '',
@@ -525,15 +525,18 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         "name": "Name",     // Hardcoded product name
         "list_price": 99.99,            // Hardcoded price
         "type": "consu",                // Product type (e.g., 'consu' for consumable, 'service' for services)
-        "categ_id": 1,                  // Example category ID
+        "categ_id": [19, 'Manicure'],                  // Example category ID
         "description": "description", // Example description (optional)
         "resizedImage": extractedBase64
       }
-      console.log('Oportunidad publicada:', this.oportunidad);
+      console.log('object to send:', this.oportunidad);
       this.opportunityService.createProduct(oportunidad).subscribe(
         (response:any) => {
           alert('OPortunidad creada:'+ JSON.stringify(response));
           this.mensaje=JSON.stringify(response)
+          this.oportunidad.observaciones=''
+          this.oportunidad.servicioDomicilio=false
+          this.oportunidad.categoria='Seleccionar categoria'
         },
         (error) => {
           alert('Error:'+ error);

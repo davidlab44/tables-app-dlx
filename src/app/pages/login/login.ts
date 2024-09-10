@@ -14,7 +14,7 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./login.scss'],
 })
 export class LoginPage {
-  login: UserOptions = { username: 'cliente-1@gmail.com', password: 'password' };
+  login: UserOptions = { username: 'mujer-violeta@gmail.com', password: 'password' };
   submitted = false;
   cleared:boolean=false
 

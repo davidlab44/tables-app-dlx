@@ -14,7 +14,7 @@ export interface ProductData {
     name: string;
     list_price: number;
     type: string;
-    categ_id: number;
+    categ_id:[number | boolean,string];
     description: string;
     resizedImage:string;
 }

@@ -25,7 +25,7 @@
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
-  <ion-toolbar *ngIf="!ios">
+  <ion-toolbar *ngIf="!ios && im_hr">
     <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
       <ion-segment-button value="all">
         Oportunidades
@@ -33,6 +33,13 @@
       <ion-segment-button value="favorites" >
         <span [hidden]="solicitudesEnviadas != 0" style="font-size:10px;">Favoritos</span>
         <span [hidden]="solicitudesEnviadas == 0" style="font-size:15px;font-weight: bold;"><b>Favoritos({{solicitudesEnviadas}})</b></span>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+  <ion-toolbar *ngIf="!ios && !im_hr">
+    <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
+      <ion-segment-button>
+        Publicar oportunidad
       </ion-segment-button>
     </ion-segment>
   </ion-toolbar>
@@ -54,9 +61,9 @@
           <ion-col size="8">
             <ion-list #scheduleList >
               <ion-item-group>
-                <ion-item-divider sticky>
+                <!-- <ion-item-divider sticky>
                   <ion-label>Ahora mismo</ion-label>
-                </ion-item-divider>
+                </ion-item-divider> -->
           
                 <ion-item-sliding *ngFor="let op of opportunities" #slidingItem>
                   <ion-item (click)="highlightThisOpportunity(op)">
@@ -333,7 +340,9 @@
         </ion-item>
   
         <!-- 6. Botón "Publicar Oportunidad" -->
-        <ion-button expand="block" type="submit">Publicar Oportunidad</ion-button>
+        <br>
+        <br>
+        <ion-button expand="block" type="submit">Publicar</ion-button>
       </form>
     </ion-item>
 
