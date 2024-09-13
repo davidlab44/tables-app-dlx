@@ -14,7 +14,7 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./login.scss'],
 })
 export class LoginPage {
-  login: UserOptions = { username: 'facturaelectronicaintouch@gmail.com', password: 'LAfacil123-.-' };
+  login: UserOptions = { username: 'clienteinterno@support.io', password: 'password' };
   submitted = false;
   cleared:boolean=false
 
@@ -94,21 +94,21 @@ export class LoginPage {
     try {
       const response = await this.http.post<any>('/jsonrpc', body).toPromise();
       console.log('User Response:', response);
-      //console.log('User Response:', response.result[0].name);
-        // if (response && response.result[0].name) {
-        //   localStorage.setItem('storedNumber', response.result[0].id.toString());
-        //   localStorage.setItem('name', response.result[0].name);
-        //   localStorage.setItem('login', response.result[0].login);
-        //   localStorage.setItem('email', response.result[0].email);
-        //   localStorage.setItem('company_id', response.result[0].company_id);
-        //   if(localStorage.getItem('email').length> 4){
-        //     this.router.navigateByUrl('/app/tabs/schedule');
-        //   }else{
-        //     alert('no se pudo iniciar sesión');
-        //   }
-        // } else {
-        //   console.log('nothing to save in local storage in this response');
-        // }
+      if (response && response.result[0].name) {
+        localStorage.setItem('storedNumber', response.result[0].id.toString());
+        localStorage.setItem('name', response.result[0].name);
+        localStorage.setItem('login', response.result[0].login);
+        localStorage.setItem('email', response.result[0].email);
+        localStorage.setItem('company_id', response.result[0].company_id[0]);
+        localStorage.setItem('company_name', response.result[0].company_id[1]);
+        if(localStorage.getItem('email').length> 4){
+        this.router.navigateByUrl('/app/tabs/schedule');
+        }else{
+          alert('no se pudo iniciar sesión');
+      }
+      } else {
+        console.log('nothing to save in local storage in this response');
+      }
       return response; // Devuelve la respuesta
     } catch (error) {
       // Manejo de errores

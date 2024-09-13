@@ -15,10 +15,10 @@ import { ViewWillEnter, ViewDidEnter, ViewWillLeave } from '@ionic/angular';
   styleUrls: ['./schedule.scss'],
 })
 export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave {
-  // Gets a reference to the list element
   @ViewChild('scheduleList', { static: true }) scheduleList: IonList;
 
   ios: boolean;
+  patientData: boolean =false;
   dayIndex = 0;
   queryText = '';
   segment = 'all';
@@ -65,22 +65,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     private opportunityService: OpportunityService
   ) { }
 
-  // async takePicture() {
-  //   const image = await Camera.getPhoto({
-  //     quality: 90,
-  //     allowEditing: false,
-  //     resultType: CameraResultType.Uri,
-  //     source: CameraSource.Camera
-  //   });
-
-  //   // La imagen capturada se puede mostrar en la interfaz
-  //   this.capturedImage = image.webPath;
-  //   this.imagenCapturada = this.capturedImage 
-
-  // }
-
   async takePicture(imageName: string) {
-    // Capture the image using the Capacitor Camera plugin
     const image = await Camera.getPhoto({
       quality: 90,
       allowEditing: false,
@@ -88,22 +73,17 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
       source: CameraSource.Camera
     });
 
-    // Create a new image element to load the captured image
     const img = new Image();
     img.src = image.webPath;
 
-    // Wait for the image to load
     img.onload = async () => {
-      // Create an HTML canvas to resize the image
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
 
-      // Set the maximum dimensions for resizing (1920x1920)
       const MAX_DIMENSION = 1920;
       let width = img.width;
       let height = img.height;
 
-      // Calculate the new dimensions while keeping the aspect ratio
       if (width > height) {
         if (width > MAX_DIMENSION) {
           height *= MAX_DIMENSION / width;
@@ -116,73 +96,25 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         }
       }
 
-      // Set canvas dimensions based on calculated values
       canvas.width = width;
       canvas.height = height;
 
-      // Draw the image on the canvas with the new dimensions
       ctx.drawImage(img, 0, 0, width, height);
 
-      // Convert the resized image to a base64 string with decreasing quality until the length is under 5000 characters
-      let resizedImage = canvas.toDataURL('image/jpeg', 0.9); // Start with high quality
+      let resizedImage = canvas.toDataURL('image/jpeg', 0.9);
       let quality = 0.9;
 
       while (resizedImage.length > 5000 && quality > 0.1) {
         quality -= 0.1;
         resizedImage = canvas.toDataURL('image/jpeg', quality);
       }
-
-      // Save the resized image with the desired image name
       this.saveImage(resizedImage, imageName);
     };
-
-    // Display the original captured image if needed
-    //this.capturedImage = image.webPath;
-    //this.imagenCapturada = this.capturedImage;
   }
-
-  // async takePicture(imageName: string) {
-  //   // Capture the image using the Capacitor Camera plugin
-  //   const image = await Camera.getPhoto({
-  //     quality: 90,
-  //     allowEditing: false,
-  //     resultType: CameraResultType.Uri,
-  //     source: CameraSource.Camera
-  //   });
-  
-  //   // Create a new image element to load the captured image
-  //   const img = new Image();
-  //   img.src = image.webPath;
-  
-  //   // Wait for the image to load
-  //   img.onload = () => {
-  //     // Create an HTML canvas to resize the image
-  //     const canvas = document.createElement('canvas');
-  //     const ctx = canvas.getContext('2d');
-      
-  //     // Set the canvas dimensions to 1920x1920
-  //     canvas.width = 1920;
-  //     canvas.height = 1920;
-  
-  //     // Draw the image on the canvas, scaling it to fit 1920x1920
-  //     ctx.drawImage(img, 0, 0, 1920, 1920);
-  
-  //     // Convert the resized image back to a base64 string or blob if needed
-  //     const resizedImage = canvas.toDataURL('image/jpeg', 0.5); // Adjust quality if needed (0.0 to 1.0)
-  
-  //     // Pass the image name and the resized image as parameters
-  //     this.saveImage(resizedImage, imageName);
-  //   };
-  
-  //   // You can still display the original captured image if needed
-  //   this.capturedImage = image.webPath;
-  //   this.imagenCapturada = this.capturedImage;
-  // }
 
   resizedImage: string=''
   imageName: string =''
   
-  // Method to save or process the image and its name
   saveImage(resizedImage: string, imageName: string) {
 
     console.log('Image name:', imageName);
@@ -191,52 +123,24 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     this.imageName=imageName
     console.log('This Image name:', this.imageName);
     console.log('This Resized Image:', this.resizedImage);
-  
-    // You can now send the image and name to a backend service, save it locally, etc.
   }
 
 
   ngOnInit() {
     console.log('lifecycle','ngOnInit schedule')
-    // this.updateSchedule();
-    // this.ios = this.config.get('mode') === 'ios';
-    // this.opportunityService.getUsers().subscribe(
-    //   (response:any) => {
-    //     // Handle the response here
-    //     console.log('Professional response1:', response);
-    //     console.log('Professional response2:', response);
-    //     this.opportunities=response.result;
-    //     console.log('Opportunity', this.opportunities);
-    //   },
-    //   (error) => {
-    //     // Handle errors
-    //     console.error('Login error:', error);
-    //   }
-    // );
-
-    //this.updateSchedule();
-    //this.ios = this.config.get('mode') === 'ios';
-    // Retrieve the item and convert it back to boolean
     this.setSesion()
-    //this.im_hr = JSON.parse(localStorage.getItem('im_hr') || 'false');
-    //this.have_a_workspace = JSON.parse(localStorage.getItem('have_a_workspace') || 'false');
+
     console.log("login ", this.login);
     console.log("email ", this.email);
     console.log("name ", this.name);
-    console.log("soy_hr ", this.soy_hr);
-    console.log("im_hr ", this.im_hr);
-    console.log("have_a_workspace ", this.have_a_workspace);
 
-    this.opportunityService.getProducts().subscribe(
+    this.opportunityService.getProducts(2,'LAfacil123-.-').subscribe(
       (response:any) => {
-        // Handle the response here
-        console.log('Professional response1:', response);
-        console.log('Professional response2:', response);
+        console.log('productos response:', response);
         this.opportunities=response.result;
-        console.log('Opportunity', this.opportunities);
+        console.log('productos', this.opportunities);
       },
       (error) => {
-        // Handle errors
         console.error('Login error:', error);
       }
     );
@@ -249,11 +153,9 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
 
   ionViewDidEnter() {
     console.log('ionViewDidEnter');
-    // setTimeout(() => {
-    //   this.setSesion();
-    // }, 5000);
     if(this.s == false){
-      this.router.navigateByUrl('/login');
+      alert('fuera!')
+      //this.router.navigateByUrl('/login');
     }
   }
 
@@ -267,50 +169,9 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
 
   }
 
-  // ionViewDidLeave() {
-  //   console.log('ionViewDidLeave');
-  // }
-
-  // ngOnChanges(changes: any): void {
-  //   console.log('ngOnChanges', changes);
-  // }
-
-  // ngOnChanges(changes: any) {
-  //   console.log('ngOnChanges: Cambios en las propiedades de entrada:', changes);
-  // }
-
   ngDoCheck() {
-    //console.log('ngDoCheck: Detección de cambios personalizada');
     this.setSesion();
   }
-
-  // ngAfterContentInit() {
-  //   console.log('ngAfterContentInit: El contenido proyectado ha sido inicializado');
-  // }
-
-  // ngAfterContentChecked() {
-  //   console.log('ngAfterContentChecked: El contenido proyectado ha sido comprobado');
-  // }
-
-  // ngAfterViewInit() {
-  //   console.log('ngAfterViewInit: Las vistas del componente y las vistas secundarias han sido inicializadas');
-  // }
-
-  // ngAfterViewChecked() {
-  //   //puede ser
-  //   console.log('ngAfterViewChecked: Las vistas del componente y las vistas secundarias han sido comprobadas');
-  // }
-
-  // ngOnDestroy() {
-  //   console.log('ngOnDestroy: El componente está siendo destruido');
-  // }
-
-
-
-
-
-
-
 
   aplicar(){
     alert("su solicitud ha sido enviada");
@@ -329,58 +190,23 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   }
 
   setSesion(){
-    //console.log('this.im_hr antes del if',localStorage.getItem('storedNumber'))
-    //console.log('this.im_hr antes del if',localStorage.getItem('im_hr'))
-    if(parseInt(localStorage.getItem('storedNumber'), 0)>0 && localStorage.getItem('im_hr')){
+    if(parseInt(localStorage.getItem('storedNumber'), 0)>0){
       this.storedNumber = parseInt(localStorage.getItem('storedNumber'), 0);
       this.login = localStorage.getItem('login');
       this.email = localStorage.getItem('email');
       this.name = localStorage.getItem('name');
-      if(localStorage.getItem('im_hr')=='true'){
-        this.im_hr = true;
-      }else{
-        this.im_hr = false;
-      }
-      if(localStorage.getItem('have_a_workspace') && localStorage.getItem('have_a_workspace')=='true'){
-        this.have_a_workspace = true;
-      }else{
-        this.have_a_workspace = false;
-      }
       this.s=true;
-      //alert("sesion iniciada exitosamente")
     }else{
-      //console.log("no se pudo iniciar sesion")
       this.s=false
-      //this.clearLocalStorage()
-      //this.router.navigateByUrl('/login');
     }
   }
-
-
-
-
-
-
-
-
-
 
 
   highlightThisOpportunity(opportunity:Opportunity){
     this.highlightedOpportunity =opportunity;
   }
 
-  // getCreateUID(idCreaterUID: number): number{
-  //   return `data:image/jpeg;base64,${base64Image}`;
-  // }
-
-  //este era el que funciono like a charm
-  // getImageUrl(base64Image: string): string {
-  //   return `data:image/jpeg;base64,${base64Image}`;
-  // }
-
   updateSchedule() {
-    // Close any open sliding items when the schedule updates
     if (this.scheduleList) {
       this.scheduleList.closeSlidingItems();
     }
@@ -408,18 +234,14 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
 
   async addFavorite(slidingItem: HTMLIonItemSlidingElement, sessionData: any) {
     if (this.user.hasFavorite(sessionData.name)) {
-      // Prompt to remove favorite
-      this.removeFavorite(slidingItem, sessionData, 'Favorite already added');
+      this.removeFavorite(slidingItem, sessionData, 'already added');
     } else {
-      // Add as a favorite
       this.user.addFavorite(sessionData.name);
 
-      // Close the open item
       slidingItem.close();
 
-      // Create a toast
       const toast = await this.toastCtrl.create({
-        header: `${sessionData.name} was successfully added as a favorite.`,
+        header: `${sessionData.name} was successfully added.`,
         duration: 3000,
         buttons: [{
           text: 'Close',
@@ -427,7 +249,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         }]
       });
 
-      // Present the toast at the bottom of the page
       await toast.present();
     }
 
@@ -436,42 +257,27 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   async removeFavorite(slidingItem: HTMLIonItemSlidingElement, sessionData: any, title: string) {
     const alert = await this.alertCtrl.create({
       header: title,
-      message: 'Would you like to remove this opportunity from your favorites?',
+      message: 'Would you like to remove this product from your favorites?',
       buttons: [
         {
           text: 'Cancel',
           handler: () => {
-            // they clicked the cancel button, do not remove the session
-            // close the sliding item and hide the option buttons
             slidingItem.close();
           }
         },
         {
           text: 'Remove',
           handler: () => {
-            // they want to remove this session from their favorites
             this.user.removeFavorite(sessionData.name);
             this.updateSchedule();
 
-            // close the sliding item and hide the option buttons
             slidingItem.close();
           }
         }
       ]
     });
-    // now present the alert on top of all other content
     await alert.present();
   }
-
-  // async openSocial(network: string, fab: HTMLIonFabElement) {
-  //   const loading = await this.loadingCtrl.create({
-  //     message: `Posting to ${network}`,
-  //     duration: (Math.random() * 1000) + 500
-  //   });
-  //   await loading.present();
-  //   await loading.onWillDismiss();
-  //   fab.close();
-  // }
 
   async openSocial(network: string, fab: HTMLIonFabElement, url: string) {
     const loading = await this.loadingCtrl.create({
@@ -482,7 +288,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     await loading.onWillDismiss();
     fab.close();
     
-    // Abre la URL en una nueva pestaña
     window.open(url, '_blank');
   }
 
@@ -495,8 +300,8 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     observaciones: ''
   };
 
-  base64Image: string = ''; // Almacena la imagen en base64
-  imageCharCount: number = 0; // Almacena la longitud de la cadena base64
+  base64Image: string = ''; 
+  imageCharCount: number = 0; 
   imageCapturadaSize: number = 0;
 
   getImageUrl(base64Image: string): string {
@@ -509,24 +314,23 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     if (file) {
       const reader = new FileReader();
       reader.onload = (e: any) => {
-        this.base64Image = e.target.result.split(',')[1]; // Extrae la parte Base64
-        this.imageCharCount = this.base64Image.length; // Calcula la longitud de la cadena
+        this.base64Image = e.target.result.split(',')[1];
+        this.imageCharCount = this.base64Image.length;
       };
-      reader.readAsDataURL(file); // Convierte la imagen a base64
+      reader.readAsDataURL(file);
     }
   }
 
   mensaje:string =''
-  // Método para publicar la oportunidad (puedes personalizar la lógica aquí)
   publicarOportunidad() {
     if(this.resizedImage && this.resizedImage.length>5){
       const extractedBase64 = this.resizedImage.split(',')[1];
       const oportunidad: ProductData = {
-        "name": "Name",     // Hardcoded product name
-        "list_price": 99.99,            // Hardcoded price
+        "name": "Name",
+        "list_price": 99.99,
         "type": "consu",                // Product type (e.g., 'consu' for consumable, 'service' for services)
-        "categ_id": [19, 'Manicure'],                  // Example category ID
-        "description": "description", // Example description (optional)
+        "categ_id": [19, 'Manicure'],  
+        "description": "description",
         "resizedImage": extractedBase64
       }
       console.log('object to send:', this.oportunidad);
@@ -545,7 +349,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     }else{
       alert("no se ha encontrado ninguna foto")
     }
-    // Aquí puedes agregar la lógica para manejar el envío de datos
   }
 
   clearLocalStorage(): void {
