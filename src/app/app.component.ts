@@ -1,14 +1,10 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { Router } from '@angular/router';
 import { SwUpdate } from '@angular/service-worker';
-
 import { MenuController, Platform, ToastController } from '@ionic/angular';
-
 import { StatusBar } from '@capacitor/status-bar';
 import { SplashScreen } from '@capacitor/splash-screen';
-
 import { Storage } from '@ionic/storage-angular';
-
 import { UserData } from './providers/user-data';
 
 @Component({
@@ -22,6 +18,11 @@ export class AppComponent implements OnInit {
     {
       title: 'Inicio',
       url: '/app/tabs/schedule',
+      icon: 'home'
+    },
+    {
+      title: 'Nuevo pedido',
+      url: '/app/tabs/speakers',
       icon: 'calendar'
     }
   ];
