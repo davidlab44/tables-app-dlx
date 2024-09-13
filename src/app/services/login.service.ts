@@ -17,7 +17,7 @@ export class LoginService {
           "service": "common",
           "method": "authenticate",
           "args": [
-              "violet",     
+              "vic",     
               email, 
               pass,
               {}

@@ -18,7 +18,7 @@ export class OpportunityService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-              "violet",
+              "vic",
               2,
               "LAfacil123-.-",
               "product.product",

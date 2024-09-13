@@ -20,12 +20,12 @@ export class UserService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-              "violet",
+              "vic",
               id,
               p,
               "res.users",
               "search_read",
-              [[["id", "=", id]], ["login", "email", "name", "im_hr", "have_a_workspace"]],
+              [[["id", "=", id]], ["login", "email", "name"]],
               {}
           ]
       },
