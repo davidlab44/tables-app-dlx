@@ -1,6 +1,6 @@
 {
     "/jsonrpc":{
-        "target":"http://localhost:55774",
+        "target":"http://localhost:56772",
         "secure":false,
         "logLevel":"debug"
     }

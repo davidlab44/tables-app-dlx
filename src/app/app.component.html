@@ -4,7 +4,7 @@
     <ion-menu contentId="main-content">
       <ion-content>
         <ion-list lines="none">
-          <ion-list-header>violet app</ion-list-header>
+          <ion-list-header>Gpharma</ion-list-header>
           <ion-menu-toggle autoHide="false" *ngFor="let p of appPages; let i = index">
             <ion-item [routerLink]="p.url" routerLinkActive="selected" routerDirection="root" detail="false">
               <ion-icon slot="start" [name]="p.icon + '-outline'"></ion-icon>
@@ -41,21 +41,18 @@
         </ion-list>
 
         <ion-list *ngIf="!loggedIn" lines="none">
-          <!-- <ion-list-header>Account</ion-list-header> -->
           <ion-list-header>Cuenta</ion-list-header>
 
           <ion-menu-toggle autoHide="false">
             <ion-item routerLink="/login" routerLinkActive="active" routerDirection="root" detail="false">
               <ion-icon slot="start" name="log-in"></ion-icon>
-              <!-- <ion-label>Login</ion-label> -->
-              <ion-label>Iniciar sesión</ion-label>
+              <ion-label>Autenticacarse</ion-label>
             </ion-item>
           </ion-menu-toggle>
 
-          <ion-menu-toggle autoHide="false">
+          <!-- <ion-menu-toggle autoHide="false">
             <ion-item routerLink="/support" routerLinkActive="active" routerDirection="root" detail="false">
               <ion-icon slot="start" name="help"></ion-icon>
-              <!-- <ion-label>Support</ion-label> -->
               <ion-label>Soporte</ion-label>
             </ion-item>
           </ion-menu-toggle>
@@ -63,19 +60,17 @@
           <ion-menu-toggle autoHide="false">
             <ion-item routerLink="/signup" routerLinkActive="active" routerDirection="root" detail="false">
               <ion-icon slot="start" name="person-add"></ion-icon>
-              <!-- <ion-label>Signup</ion-label> -->
               <ion-label>Registro</ion-label>
             </ion-item>
           </ion-menu-toggle>
 
           <ion-item>
             <ion-icon slot="start" name="moon-outline"></ion-icon>
-            <!-- <ion-toggle [(ngModel)]="dark">Dark Mode</ion-toggle> -->
             <ion-toggle [(ngModel)]="dark">Modo Oscuro</ion-toggle>
-          </ion-item>
+          </ion-item> -->
         </ion-list>
 
-        <ion-list lines="none">
+        <!-- <ion-list lines="none">
           <ion-list-header>
             Tutorial
           </ion-list-header>
@@ -85,7 +80,7 @@
               <ion-label>Tutorial</ion-label>
             </ion-item>
           </ion-menu-toggle>
-        </ion-list>
+        </ion-list> -->
       </ion-content>
     </ion-menu>
 

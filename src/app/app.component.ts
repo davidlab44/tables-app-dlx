@@ -23,21 +23,6 @@ export class AppComponent implements OnInit {
       title: 'Inicio',
       url: '/app/tabs/schedule',
       icon: 'calendar'
-    },
-    {
-      title: 'Perfiles',
-      url: '/app/tabs/speakers',
-      icon: 'people'
-    },
-    {
-      title: 'Pagos',
-      url: '/app/tabs/map',
-      icon: 'cash'
-    },
-    {
-      title: 'Mas',
-      url: '/app/tabs/about',
-      icon: 'information-circle'
     }
   ];
   // appPages = [
@@ -63,7 +48,7 @@ export class AppComponent implements OnInit {
   //   }
   // ];
   loggedIn = false;
-  dark = true;
+  dark = false;
 
   constructor(
     private menu: MenuController,
