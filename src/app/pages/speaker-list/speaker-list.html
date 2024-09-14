@@ -155,19 +155,6 @@
 
   <ion-grid fixed>
     <ion-row>
-      <ion-col size="6" size-md="6" style="height:150px;border:solid 1px #BB52ce;overflow:hidden;">
-        <div *ngFor="let mix of filteredMixes">
-          
-            <span style="font-size:10px;z-index:999;cursor:pointer;" (click)="setMixAtributes(mix)">{{mix.name}}</span>
-          
-          <!-- <ion-card>
-            <ion-card-content>
-              
-            </ion-card-content>
-          </ion-card> -->
-          <!-- <ion-title>nombre producto</ion-title> -->
-        </div>
-      </ion-col>
       <ion-col size="6" size-md="6">
         <ion-item>
           <ion-title>Solicitar</ion-title>
@@ -185,47 +172,122 @@
           </ion-buttons>
         </ion-item>
       </ion-col>
-      
+      <ion-col size="6" size-md="6" style="height:150px;border:solid 1px #BB52ce;overflow:hidden;">
+        <div *ngFor="let mix of filteredMixes">
+            <span style="font-size:10px;z-index:999;cursor:pointer;" (click)="agregarelementoalpedido2(mix)">{{mix.name}}</span>
+          <!-- <ion-card>
+            <ion-card-content>
+              
+            </ion-card-content>
+          </ion-card> -->
+          <!-- <ion-title>nombre producto</ion-title> -->
+        </div>
+      </ion-col>
     </ion-row>
-    <ion-row style="margin-top:-20px;">
+    <ion-row style="margin-top:-20px;font-size:8px;">
       <ion-col size="6" size-md="6">
-              <h6>{{mix.name}}</h6>
-              <form (ngSubmit)="setPedido()" style="width:100%;border:solid 1px #5fDD0d;">
-                <ion-item>
-                  <ion-label>select no borrar</ion-label>
-                  <!-- <ion-select [(ngModel)]="oportunidad.categoria" name="categoria" placeholder="Seleccionar categoría">
-                    <ion-select-option [value]="1">opcion 1</ion-select-option>
-                  </ion-select> -->
-                </ion-item>
-                <!-- <ion-item>
-                  <ion-label>boolean no borrar</ion-label>
-                  <ion-checkbox [(ngModel)]="oportunidad.servicioDomicilio" name="servicioDomicilio"></ion-checkbox>
-                </ion-item> -->
+              <form (ngSubmit)="agregarElementoAlPedido()" style="width:100%;border:solid 1px #5fDD0d;">
+                <ion-row>
+                  <ion-col size="6" size-md="6">
+                    
+                    <!-- <ion-item>
+                      <ion-label>boolean no borrar</ion-label>
+                      <ion-checkbox [(ngModel)]="oportunidad.servicioDomicilio" name="servicioDomicilio"></ion-checkbox>
+                    </ion-item> -->
+                    <!-- <ion-item size="6" size-md="6" style="font-size:10px;">
+                      <ion-label>Vehiculo</ion-label>
+                      <ion-select [(ngModel)]="selectedValue" placeholder="Vehiculo">
+                        <ion-select-option *ngFor="let vehiculo of vehiculos" [value]="vehiculo.id">
+                          {{ vehiculo.name }}
+                        </ion-select-option>
+                      </ion-select>
+                    </ion-item> -->
+                  </ion-col>
+                  <ion-col size="6" size-md="6">
+                    <ion-item style="font-size:8px;">
+                      <ion-label>{{mix.name}}</ion-label>
+                      <!-- <ion-select [(ngModel)]="oportunidad.categoria" name="categoria" placeholder="Seleccionar categoría">
+                        <ion-select-option [value]="1">opcion 1</ion-select-option>
+                      </ion-select> -->
+                    </ion-item>
+                    <!-- <ion-item>
+                      <ion-label>boolean no borrar</ion-label>
+                      <ion-checkbox [(ngModel)]="oportunidad.servicioDomicilio" name="servicioDomicilio"></ion-checkbox>
+                    </ion-item> -->
+
+
+
+
+
+
+                    <!-- <ion-item size="6" size-md="6" style="font-size:10px;">
+                      <ion-label>Vehiculo</ion-label>
+                      <ion-select [(ngModel)]="vehiculos" placeholder="Vehiculo">
+                        <ion-select-option *ngFor="let vehiculo of vehiculos" [value]="vehiculo.id">
+                          {{ vehiculo.name }}
+                        </ion-select-option>
+                      </ion-select>
+                    </ion-item> -->
+
+
+
+                    <!-- <ion-item size="6" size-md="6" style="font-size:10px;">
+                      <ion-label>Vehiculo</ion-label>
+                      <ion-select [(ngModel)]="vehiculos" name="vehiculo" placeholder="Vehiculo">
+                        <ion-select-option *ngFor="let vehiculo of vehiculos" [value]="vehiculo.id">
+                          {{ vehiculo.name }}
+                        </ion-select-option>
+                      </ion-select>
+                    </ion-item> -->
+
+                    <ion-item size="6" size-md="6" style="font-size:10px;">
+                      <ion-label>Vehiculo</ion-label>
+                      <ion-select name="vehiculo" placeholder="Vehiculo">
+                        <ion-select-option *ngFor="let vehiculo of vehiculos" [value]="vehiculo.id" (click)="setVehiculo(vehiculo.id)">
+                          {{ vehiculo.name }}
+                        </ion-select-option>
+                      </ion-select>
+                    </ion-item>
+                    
+
+                    
+                  </ion-col>
+                </ion-row> 
+                
+                
                 <!-- <ion-item>
                   <ion-label>Cama </ion-label>
-                  <ion-select [(ngModel)]="mix.name" name="horaServicio" placeholder="Seleccionar hora">
-                    <ion-select-option value="10">8 am</ion-select-option>
-                    <ion-select-option value="10">9 am</ion-select-option>
-                    <ion-select-option value="10">10 am</ion-select-option>
-                    <ion-select-option value="10">11 am</ion-select-option>
-                    <ion-select-option value="10">12 mediodia</ion-select-option>
-                    <ion-select-option value="10">1 pm</ion-select-option>
-                    <ion-select-option value="14">2 pm</ion-select-option>
-                    <ion-select-option value="15">3 pm</ion-select-option>
-                    <ion-select-option value="16">4 pm</ion-select-option>
-                    <ion-select-option value="17">5 pm</ion-select-option>
-                    <ion-select-option value="18">6 pm</ion-select-option>
-                    <ion-select-option value="ahora mismo">Ahora mismo</ion-select-option>
+                  <ion-select *ngFor="let vehiculo of vehiculos"name="vehiculo" placeholder="Vehiculo">
+                    <ion-select-option value="10">{{vehiculo.name}}</ion-select-option>
+                    <ion-select-option value="0">seleccionar</ion-select-option>
                   </ion-select>
                 </ion-item> -->
-                <ion-item>
+                <ion-item style="font-size:8px;">
                   <ion-label position="floating">Observaciones (max 140 caracteres)</ion-label>
                   <ion-textarea  name="observaciones" maxlength="140"></ion-textarea>
                 </ion-item>
                 <br>
                 <br>
-                <ion-button expand="block" type="submit">Agregar al pedido</ion-button>
+                <ion-button expand="block" type="submit" style="font-size:8px;">Guardar</ion-button>
               </form>
+      </ion-col>
+      <ion-col size="6" size-md="6">
+        <h6>pedido</h6>
+        <div *ngFor="let m of elementosDelPedido">
+          <h6>{{m.name}}</h6>
+          <h6>pedido2</h6>
+        </div>
+        
+        
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <ion-button expand="block" style="font-size:8px;">Enviar pedido</ion-button>
       </ion-col>
     </ion-row>
   </ion-grid>

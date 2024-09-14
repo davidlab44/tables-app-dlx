@@ -200,7 +200,7 @@ export class OpportunityService {
 
 
 
-  public getWomRelatedToACategory(id:number,password:string): Observable<any> {
+  public getWomRelatedToACategory(id:number,password:string,wom:number): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
@@ -215,7 +215,7 @@ export class OpportunityService {
           "search_read",
           [
             [
-              ["category_id", "=", 10]
+              ["category_id", "=", wom]
             ],
             ["id", "name"]
           ],

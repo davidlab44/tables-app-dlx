@@ -1,4 +1,4 @@
-import { Component, ViewChild, OnInit } from '@angular/core';
+import { Component, ViewChild, OnInit,NgModule } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController, IonList, IonRouterOutlet, LoadingController, ModalController, ToastController, Config } from '@ionic/angular';
 import { ScheduleFilterPage } from '../schedule-filter/schedule-filter';
@@ -9,6 +9,9 @@ import { OpportunityService } from '../../services/opportunity.service';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { ViewWillEnter, ViewDidEnter, ViewWillLeave } from '@ionic/angular';
 import { Patient } from '../../interfaces/patient';
+import { Vehicle } from '../../interfaces/vehicle';
+import { FormsModule } from '@angular/forms';
+import { Mix } from '../../interfaces/mix';
 
 @Component({
   selector: 'page-speaker-list',
@@ -29,19 +32,25 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   groups: any = [];
   confDate: string;
   mixes: Opportunity[] = [];
-  mix:Opportunity = {
+  vehiculos: Vehicle[] = [];
+  mix:Mix = {
     id: 0,
     name: '',
     description: '',
-    create_uid:[0,''],
-    categ_id:[0,''],
+    create_uid: [0, ''],
+    categ_id: [0, ''],
     default_code: false,
     list_price: 0,
     qty_available: 0,
-    image_1920:false
+    image_1920: false,
+    presentacion: 0,
+    vehicle: 0,
+    volumen_final: 0,
+    concentracion_mg: 0
   }
   mixVisibility:boolean=false;
   filteredMixes: Opportunity[] = [];
+  elementosDelPedido: Mix[] = [];
   login:string = '';
   email:string = '';
   name:string = '';
@@ -61,16 +70,13 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     qty_available: 0,
     image_1920:false
   }
-
   patient:Patient = {
     name: '',
     type: 1,
     bed: '',
     dni: '',
   }
-
   solicitudesEnviadas:number=0
-
   capturedImage: string | undefined;
   imagenCapturada:string = ''; 
   variantssss:number =0
@@ -106,6 +112,22 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     //throw new Error('Method not implemented.');
   }
 
+
+  results = [
+    { "id": 38, "name": "SSN 0.9% x 25 mL" },
+    { "id": 39, "name": "SSN 0.9% x 50 mL" },
+    { "id": 40, "name": "SSN 0.9% x 100 mL" },
+    { "id": 41, "name": "SSN 0.9% x 250 mL" },
+    { "id": 42, "name": "SSN 0.9% x 500 mL" },
+    { "id": 43, "name": "D.A.D 5% x 250 mL" },
+    { "id": 44, "name": "D.A.D 5% x 500 mL" },
+    { "id": 45, "name": "SSN 0.9% Jeringa Prellenada" },
+    { "id": 46, "name": "Lactato de Ringer x 500mL" }
+  ];
+
+  selectedValue: number | undefined;
+
+
   ngOnInit() {
     console.log("login speaker-list.ts", localStorage.getItem('login'));
     console.log("email speaker-list.ts", localStorage.getItem('email'));
@@ -120,7 +142,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         this.mixes=response.result;
         console.log('productos consu', this.mixes);
         this.filteredMixes=this.mixes;
-        this.getvehicles();
+        this.getWomRelatedToACategory(2,'LAfacil123-.-',10);
       },
       (error) => {
         console.error('productos-error:', error);
@@ -128,27 +150,59 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     );
   }
 
-  setMixAtributes(mix:any){
-    this.mix=mix;
-    console.log('mix name',mix.name);
-    this.filteredMixes = this.mixes;
-    this.mixVisibility=true;
+  getWomRelatedToACategory(id:number,password:string,wom:number){
+    this.opportunityService.getWomRelatedToACategory(id,password,wom).subscribe(
+      (response:any) => {
+        console.log('vehiculos response:', response);
+        this.vehiculos=response.result;
+      },
+      (error) => {
+        console.error('vehiculos-error:', error);
+      }
+    );
   }
 
-  setPedido(){
-    this.mix = {
-      id: 0,
-      name: '',
-      description: '',
-      create_uid:[0,''],
-      categ_id:[0,''],
-      default_code: false,
-      list_price: 0,
-      qty_available: 0,
-      image_1920:false
-    }
-    this.mixVisibility=false;
+  agregarElementoAlPedido(){
+    this.elementosDelPedido.push(this.mix);
+    console.log("lista de mixesDelPedido", this.elementosDelPedido)
   }
+
+  agregarelementoalpedido2(mix:Mix){
+    console.log("elemento para agregar al pedido es mixesDelPedido", mix)
+    this.elementosDelPedido.push(mix);
+    console.log("lista de mixesDelPedido", this.elementosDelPedido)
+  }
+  
+  setVehiculo(id:number){
+    this.mix.vehicle=id
+  }
+
+
+
+  // setMixAtributes(mix:any){
+  //   const id = mix.id;
+  //   console.log('mix id',mix.id)
+  //   // Remove the element with id 41
+  //   this.elementosDelPedido = this.elementosDelPedido.filter(item => item.id !== id);
+  //   this.elementosDelPedido.push(this.mix);
+
+  //   this.mix = {
+  //     id: 0,
+  //     name: '',
+  //     description: '',
+  //     create_uid: [0, ''],
+  //     categ_id: [0, ''],
+  //     default_code: false,
+  //     list_price: 0,
+  //     qty_available: 0,
+  //     image_1920: false,
+  //     presentacion: 0,
+  //     vehicle: 0,
+  //     volumen_final: 0,
+  //     concentracion_mg: 0
+  //   }
+  //   this.mixVisibility=false;
+  // }
 
   ionViewDidEnter() {
     //pendiente por comentar esto es del proyecto anterior
