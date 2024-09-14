@@ -10,6 +10,7 @@ export interface Mix {
     image_1920: boolean | string;
     presentacion:number;
     vehicle:number;
-    volumen_final:number;
-    concentracion_mg:number;
+    via_de_administracion:number;
+    volumen_final:any;
+    concentracion_mg:any;
 }

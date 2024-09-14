@@ -33,6 +33,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   confDate: string;
   mixes: Opportunity[] = [];
   vehiculos: Vehicle[] = [];
+  presentaciones: Vehicle[] = [];
+  vias: Vehicle[] = [];
   mix:Mix = {
     id: 0,
     name: '',
@@ -44,6 +46,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     qty_available: 0,
     image_1920: false,
     presentacion: 0,
+    via_de_administracion:0,
     vehicle: 0,
     volumen_final: 0,
     concentracion_mg: 0
@@ -142,7 +145,9 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         this.mixes=response.result;
         console.log('productos consu', this.mixes);
         this.filteredMixes=this.mixes;
-        this.getWomRelatedToACategory(2,'LAfacil123-.-',10);
+        this.getVehicles();
+        this.getPresentaciones();
+        this.getVias();
       },
       (error) => {
         console.error('productos-error:', error);
@@ -150,8 +155,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     );
   }
 
-  getWomRelatedToACategory(id:number,password:string,wom:number){
-    this.opportunityService.getWomRelatedToACategory(id,password,wom).subscribe(
+  getVehicles(){
+    this.opportunityService.getWomRelatedToACategory(2,'LAfacil123-.-',10).subscribe(
       (response:any) => {
         console.log('vehiculos response:', response);
         this.vehiculos=response.result;
@@ -162,22 +167,53 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     );
   }
 
+  getPresentaciones(){
+    this.opportunityService.getWomRelatedToACategory(2,'LAfacil123-.-',8).subscribe(
+      (response:any) => {
+        console.log('presentacion response:', response);
+        this.presentaciones=response.result;
+      },
+      (error) => {
+        console.error('presentacion-error:', error);
+      }
+    );
+  }
+
+  getVias(){
+    this.opportunityService.getWomRelatedToACategory(2,'LAfacil123-.-',7).subscribe(
+      (response:any) => {
+        console.log('vias response:', response);
+        this.vias=response.result;
+      },
+      (error) => {
+        console.error('vias-error:', error);
+      }
+    );
+  }
+
   agregarElementoAlPedido(){
     this.elementosDelPedido.push(this.mix);
     console.log("lista de mixesDelPedido", this.elementosDelPedido)
   }
 
   agregarelementoalpedido2(mix:Mix){
-    console.log("elemento para agregar al pedido es mixesDelPedido", mix)
-    this.elementosDelPedido.push(mix);
-    console.log("lista de mixesDelPedido", this.elementosDelPedido)
+    console.log("elemento para agregar al pedido es mixesDelPedido2", mix)
+    this.mix=mix
+    //this.elementosDelPedido.push(mix);
+    //console.log("lista de mixesDelPedido", this.elementosDelPedido)
   }
   
   setVehiculo(id:number){
     this.mix.vehicle=id
   }
+  
+  setPresentacion(id:number){
+    this.mix.presentacion=id
+  }
 
-
+  setVia(id:number){
+    this.mix.via_de_administracion=id
+  }
 
   // setMixAtributes(mix:any){
   //   const id = mix.id;
@@ -205,15 +241,66 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   // }
 
   ionViewDidEnter() {
-    //pendiente por comentar esto es del proyecto anterior
-    this.confData.getSpeakers().subscribe((speakers: any[]) => {
-      this.speakers = speakers;
-    });
+    // //pendiente por comentar esto es del proyecto anterior
+    // this.confData.getSpeakers().subscribe((speakers: any[]) => {
+    //   this.speakers = speakers;
+    // });
   }
 
-  highlightThisOpportunity(opportunity:Opportunity){
-    this.highlightedOpportunity =opportunity;
-    console.log("prueba")
+  // highlightThisOpportunity(opportunity:Opportunity){
+  //   this.highlightedOpportunity =opportunity;
+  //   console.log("prueba")
+  // }
+
+
+
+
+
+  //==================================== DATA
+  concentracionMg:string
+  volumenesFinales = [
+    { "id": 1, "name": "mL" },
+    { "id": 2, "name": "UI" }
+  ]; 
+
+  baseNameCants = [
+    { "id": 1, "name": "1" },
+    { "id": 2, "name": "2" },
+    { "id": 3, "name": "3" },
+    { "id": 4, "name": "4" },
+    { "id": 5, "name": "5" }
+  ];
+  
+
+
+  numero: string;
+  isValid: boolean = true;
+  validateifConcentracionMgIsNumber(event: any) {
+    const pattern = /^[0-9]*$/; // Solo números
+    const inputChar = event.detail.value;
+    // Validar si el valor coincide con el patrón
+    this.isValid = pattern.test(inputChar);
+    if (!this.isValid) {
+      // Remover caracteres no válidos
+      this.numero = inputChar.replace(/[^0-9]/g, '');
+    }else{
+      this.mix.concentracion_mg = this.numero
+    }
+  }
+
+  numero2: string;
+  isValid2: boolean = true;
+  validateifVolumenFinalIsNumber(event: any) {
+    const pattern = /^[0-9]*$/; // Solo números
+    const inputChar = event.detail.value;
+    // Validar si el valor coincide con el patrón
+    this.isValid2 = pattern.test(inputChar);
+    if (!this.isValid2) {
+      // Remover caracteres no válidos
+      this.numero2 = inputChar.replace(/[^0-9]/g, '');
+    }else{
+      this.mix.volumen_final = this.numero2
+    }
   }
 
 }
