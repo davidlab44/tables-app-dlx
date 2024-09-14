@@ -29,13 +29,11 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   showSearchbar: boolean;
   opportunities: Opportunity[] = [];
   login:string = '';
-  email:string = '';
   name:string = '';
-  soy_hr:boolean = false;
-  im_hr:boolean = false;
   s:boolean = false;
-  have_a_workspace:boolean = false;
-  storedNumber:number =0
+  storedNumber:number =0;
+  cid:string='';
+  cname:string='';
   highlightedOpportunity:Opportunity = {
     id: 0,
     name: '',
@@ -48,7 +46,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     image_1920:false
   }
   solicitudesEnviadas:number=0
-
   capturedImage: string | undefined;
   imagenCapturada:string = ''; 
 
@@ -129,11 +126,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   ngOnInit() {
     console.log('lifecycle','ngOnInit schedule')
     this.setSesion()
-
-    console.log("login ", this.login);
-    console.log("email ", this.email);
-    console.log("name ", this.name);
-
     this.opportunityService.getProducts(2,'LAfacil123-.-').subscribe(
       (response:any) => {
         console.log('productos response:', response);
@@ -161,12 +153,9 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
 
   ionViewWillLeave() {
     console.log('ionViewWillLeave');
-    this.s=false
-    this.im_hr=false
-    this.have_a_workspace=false
-    localStorage.clear
-    console.log('local storage cleared',localStorage.getItem('im_hr'));
-
+    //this.s=false
+    //localStorage.clear
+    //console.log('local storage cleared');
   }
 
   ngDoCheck() {
@@ -193,14 +182,14 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     if(parseInt(localStorage.getItem('storedNumber'), 0)>0){
       this.storedNumber = parseInt(localStorage.getItem('storedNumber'), 0);
       this.login = localStorage.getItem('login');
-      this.email = localStorage.getItem('email');
       this.name = localStorage.getItem('name');
+      this.cid = localStorage.getItem('company_id');
+      this.cname = localStorage.getItem('company_name');
       this.s=true;
     }else{
       this.s=false
     }
   }
-
 
   highlightThisOpportunity(opportunity:Opportunity){
     this.highlightedOpportunity =opportunity;

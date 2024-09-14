@@ -29,6 +29,19 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   groups: any = [];
   confDate: string;
   mixes: Opportunity[] = [];
+  mix:Opportunity = {
+    id: 0,
+    name: '',
+    description: '',
+    create_uid:[0,''],
+    categ_id:[0,''],
+    default_code: false,
+    list_price: 0,
+    qty_available: 0,
+    image_1920:false
+  }
+  mixVisibility:boolean=false;
+  filteredMixes: Opportunity[] = [];
   login:string = '';
   email:string = '';
   name:string = '';
@@ -72,6 +85,18 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     //   alert('faltan datos importantes!')
     // }
   }
+  
+  filterProducts(event: KeyboardEvent){
+    console.log('event value',(event.target as HTMLInputElement).value)
+    const filterName = (event.target as HTMLInputElement).value; 
+    // Replace 'ProductName' with the desired product name or part of it
+    // Filtering the products array by a name that contains the filterName (case-insensitive)
+    const filteredProducts = this.mixes.filter((product) => 
+      product.name.toLowerCase().includes(filterName.toLowerCase())
+    );
+    // `filteredProducts` now contains products whose names include the specified string
+    this.filteredMixes=filteredProducts;
+  }
 
   ionViewWillLeave(): void {
     //throw new Error('Method not implemented.');
@@ -80,16 +105,21 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   ionViewWillEnter(): void {
     //throw new Error('Method not implemented.');
   }
-  
+
   ngOnInit() {
-    console.log("login ", this.login);
-    console.log("email ", this.email);
-    console.log("name ", this.name);
+    console.log("login speaker-list.ts", localStorage.getItem('login'));
+    console.log("email speaker-list.ts", localStorage.getItem('email'));
+    console.log("name speaker-list.ts", localStorage.getItem('name'));
+    this.getRemoteProducts();
+  }
+
+  getRemoteProducts(){
     this.opportunityService.getProductTypeConsumable(2,'LAfacil123-.-').subscribe(
       (response:any) => {
         console.log('productos consu response:', response);
         this.mixes=response.result;
         console.log('productos consu', this.mixes);
+        this.filteredMixes=this.mixes;
       },
       (error) => {
         console.error('productos-error:', error);
@@ -97,7 +127,30 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     );
   }
 
+  setMixAtributes(mix:any){
+    this.mix=mix;
+    console.log('mix name',mix.name);
+    this.filteredMixes = this.mixes;
+    this.mixVisibility=true;
+  }
+
+  setPedido(){
+    this.mix = {
+      id: 0,
+      name: '',
+      description: '',
+      create_uid:[0,''],
+      categ_id:[0,''],
+      default_code: false,
+      list_price: 0,
+      qty_available: 0,
+      image_1920:false
+    }
+    this.mixVisibility=false;
+  }
+
   ionViewDidEnter() {
+    //pendiente por comentar esto es del proyecto anterior
     this.confData.getSpeakers().subscribe((speakers: any[]) => {
       this.speakers = speakers;
     });

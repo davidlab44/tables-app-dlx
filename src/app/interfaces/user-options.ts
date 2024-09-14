@@ -1,5 +1,5 @@
 
 export interface UserOptions {
-  username: string;
-  password: string;
+  u: string;
+  p: string;
 }
