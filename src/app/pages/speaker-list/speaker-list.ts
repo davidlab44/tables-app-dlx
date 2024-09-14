@@ -8,6 +8,7 @@ import { Opportunity, ProductData } from '../../interfaces/opportunity';
 import { OpportunityService } from '../../services/opportunity.service';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { ViewWillEnter, ViewDidEnter, ViewWillLeave } from '@ionic/angular';
+import { Patient } from '../../interfaces/patient';
 
 @Component({
   selector: 'page-speaker-list',
@@ -15,23 +16,19 @@ import { ViewWillEnter, ViewDidEnter, ViewWillLeave } from '@ionic/angular';
   styleUrls: ['./speaker-list.scss'],
 })
 export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave {
-  @ViewChild('scheduleList', { static: true }) scheduleList: IonList;
-
+  
   speakers: any[] = [];
   ios:boolean=false;
-
   showSearchbar: boolean=false;
   queryText = '';
-
-  patientData: boolean =false;
+  isPatientFilled: boolean =false;
   dayIndex = 0;
- 
   segment = 'all';
   excludeTracks: any = [];
   shownSessions: any = [];
   groups: any = [];
   confDate: string;
-  opportunities: Opportunity[] = [];
+  mixes: Opportunity[] = [];
   login:string = '';
   email:string = '';
   name:string = '';
@@ -51,20 +48,53 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     qty_available: 0,
     image_1920:false
   }
+
+  patient:Patient = {
+    name: '',
+    type: 1,
+    bed: '',
+    dni: '',
+  }
+
   solicitudesEnviadas:number=0
 
   capturedImage: string | undefined;
   imagenCapturada:string = ''; 
+  variantssss:number =0
 
-  constructor(public confData: ConferenceData) {}
+  constructor(public confData: ConferenceData,private opportunityService: OpportunityService) {}
+
+  david(){
+    console.log("paso ",this.variantssss++)
+    // if(this.patient.name.length>2 && this.patient.bed.length>0 && this.patient.dni.length>0){
+    //   this.isPatientFilled=true;
+    // }else{
+    //   alert('faltan datos importantes!')
+    // }
+  }
+
   ionViewWillLeave(): void {
-    throw new Error('Method not implemented.');
+    //throw new Error('Method not implemented.');
   }
+
   ionViewWillEnter(): void {
-    throw new Error('Method not implemented.');
+    //throw new Error('Method not implemented.');
   }
-  ngOnInit(): void {
-    throw new Error('Method not implemented.');
+  
+  ngOnInit() {
+    console.log("login ", this.login);
+    console.log("email ", this.email);
+    console.log("name ", this.name);
+    this.opportunityService.getProductTypeConsumable(2,'LAfacil123-.-').subscribe(
+      (response:any) => {
+        console.log('productos consu response:', response);
+        this.mixes=response.result;
+        console.log('productos consu', this.mixes);
+      },
+      (error) => {
+        console.error('productos-error:', error);
+      }
+    );
   }
 
   ionViewDidEnter() {
@@ -73,20 +103,9 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
-
   highlightThisOpportunity(opportunity:Opportunity){
     this.highlightedOpportunity =opportunity;
-  }
-
-  updateSchedule() {
-    if (this.scheduleList) {
-      this.scheduleList.closeSlidingItems();
-    }
-
-    this.confData.getTimeline(this.dayIndex, this.queryText, this.excludeTracks, this.segment).subscribe((data: any) => {
-      this.shownSessions = data.shownSessions;
-      this.groups = data.groups;
-    });
+    console.log("prueba")
   }
 
 }

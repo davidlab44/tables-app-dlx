@@ -10,6 +10,8 @@ export class OpportunityService {
 
   constructor(private http: HttpClient) { }
 
+
+
   public getProducts(id:number,password:string): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
@@ -35,6 +37,61 @@ export class OpportunityService {
     };
     return this.http.post<any>('/jsonrpc', body);
   }
+
+  public getProductTypeConsumable(id:number,password:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "vic",
+          id,
+          password,
+          "product.product",
+          "search_read",
+          [
+            [
+              ["type", "=", "consu"],
+              ["categ_id.name", "!=", "Util"]
+            ],
+            ["name", "description", "default_code", "list_price", "qty_available", "image_1920", "categ_id", "create_uid"]
+          ],
+          {}
+        ]
+      }
+    };
+    return this.http.post<any>('/jsonrpc', body);
+  }
+
+
+  public getProductCategories(id:number,password:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "vic",
+          id,
+          password,
+          "product.product",
+          "search_read",
+          [
+            [
+              ["categ_id.name", "!=", "Util"]
+            ],
+            ["name", "description", "default_code", "list_price", "qty_available", "image_1920", "categ_id", "create_uid"]
+          ],
+          {}
+        ]
+      }
+    };
+    return this.http.post<any>('/jsonrpc', body);
+  }
+
 
   public createProduct(productData: ProductData): Observable<any> {
     const body = {

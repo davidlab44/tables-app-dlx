@@ -1,9 +1,9 @@
-<ion-header translucent="true">
+<!-- <ion-header translucent="true">
   <ion-toolbar>
     <ion-buttons *ngIf="!showSearchbar" slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-segment *ngIf="ios" [(ngModel)]="segment" (ionChange)="updateSchedule()">
+    <ion-segment *ngIf="ios" [(ngModel)]="segment">
       <ion-segment-button value="all">
         Mezclas
       </ion-segment-button>
@@ -12,7 +12,7 @@
       </ion-segment-button>
     </ion-segment>
     <ion-title *ngIf="!ios && !showSearchbar">GESTION PHARMA</ion-title>
-    <ion-searchbar *ngIf="showSearchbar" showCancelButton="always" [(ngModel)]="queryText" (ionInput)="updateSchedule()" (ionCancel)="showSearchbar = false" placeholder="Search"></ion-searchbar>
+    <ion-searchbar *ngIf="showSearchbar" showCancelButton="always" [(ngModel)]="queryText" (ionCancel)="showSearchbar = false" placeholder="Search"></ion-searchbar>
     <ion-buttons slot="end">
       <ion-button *ngIf="!ios && !showSearchbar" (click)="showSearchbar = true">
         <ion-icon slot="icon-only" name="search"></ion-icon>
@@ -26,7 +26,7 @@
     </ion-buttons>
   </ion-toolbar>
   <ion-toolbar *ngIf="!ios">
-    <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
+    <ion-segment [(ngModel)]="segment">
       <ion-segment-button value="all">
         Medicamentos
       </ion-segment-button>
@@ -37,7 +37,7 @@
     </ion-segment>
   </ion-toolbar>
   <ion-toolbar *ngIf="ios">
-    <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
+    <ion-segment [(ngModel)]="segment">
       <ion-segment-button>
         Medicamentos
       </ion-segment-button>
@@ -51,32 +51,17 @@
       <ion-toolbar>
         <ion-title size="large">gpharma</ion-title>
       </ion-toolbar>
-      <!-- <ion-toolbar>
-        <ion-searchbar [(ngModel)]="queryText" (ionInput)="updateSchedule()" placeholder="Search"></ion-searchbar>
-      </ion-toolbar> -->
     </ion-header>
 
       <ion-grid>
-        <ion-row *ngIf="!patientData">
+        <ion-row *ngIf="!isPatientFilled">
           <ion-col size="6">
             <ion-item>
-              <ion-label position="floating">Nombre paciente</ion-label>
-              <ion-textarea [(ngModel)]="oportunidad.observaciones" name="observaciones" maxlength="140"></ion-textarea>
-            </ion-item>
-            <ion-item>
-              <ion-label position="floating">Identificación</ion-label>
-              <ion-textarea [(ngModel)]="oportunidad.observaciones" name="observaciones" maxlength="140"></ion-textarea>
-            </ion-item>
-            <ion-item>
-              <ion-label position="floating">Cama</ion-label>
-              <ion-textarea [(ngModel)]="oportunidad.observaciones" name="observaciones" maxlength="140"></ion-textarea>
-            </ion-item>
-            <ion-item>
-            <ion-button expand="block" type="submit">Siguiente</ion-button>
+              <a type="ion-button" [click]="david()"> hola</a>
             </ion-item>
           </ion-col>
         </ion-row>
-        <ion-row *ngIf="patientData">
+        <ion-row *ngIf="isPatientFilled">
           <ion-col size="6">
             <ion-list #scheduleList >
               <ion-item-group>
@@ -142,29 +127,13 @@
                 <ion-button expand="block" type="submit">Agregar al pedido</ion-button>
               </form>
             </ion-item>
-
-            <!-- <div style="text-align:center;position:fixed;" [hidden]="highlightedOpportunity.name.length == 0"> 
-              <ion-item style="text-align:center;">
-                <ion-thumbnail style="display: flex; justify-content: center; align-items: center; width: 100%;padding:9%;">
-                  <img [src]="getImageUrl(highlightedOpportunity.image_1920)" *ngIf="highlightedOpportunity.image_1920" style="max-width: 100%; height: auto;">
-                </ion-thumbnail>
-              </ion-item>
-              <h4>producto seleccionado</h4>
-              <div style="font-size:10px;margin-top:-10px;" [innerHTML]="highlightedOpportunity.description"></div>
-              <span style="font-size:10px;margin-top:0px;">Nombre producto: ahora mismo</span><br>
-              <span class="opportunity-labeled">cantidad dicponible: </span><br>
-              <span class="opportunity-labeled"></span><br>
-              <span class="opportunity-labeled">Es domicilio: si</span><br>
-              <br>
-              <ion-button expand="block" (click)="aplicar()">Aplicar</ion-button>
-            </div> -->
           </ion-col>
         </ion-row>
 
       </ion-grid>
   </ion-item>
 
-</ion-content>
+</ion-content> -->
 
 
 
@@ -175,18 +144,48 @@
     </ion-buttons>
     <ion-title>Perfiles</ion-title>
   </ion-toolbar>
-</ion-header>
+</ion-header> -->
 
 <ion-content fullscreen="true">
-  <ion-header collapse="condense">
+  <!-- <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Mujeres Violeta</ion-title>
+      <ion-title size="large">Gpharma</ion-title>
     </ion-toolbar>
-  </ion-header>
+  </ion-header> -->
 
   <ion-grid fixed>
     <ion-row>
-      <ion-col size="12" size-md="6" *ngFor="let speaker of speakers">
+      <ion-col size="6" size-md="6" style="height:150px;border:solid 1px #BB52ce">
+        <ion-item *ngFor="let mix of mixes">
+          <ion-card>
+            <ion-card-content>
+              <h6>nombre del producto nombre del productonombre del producto</h6>
+            </ion-card-content>
+          </ion-card>
+          <!-- <ion-title>nombre producto</ion-title> -->
+        </ion-item>
+      </ion-col>
+      <ion-col size="6" size-md="6">
+        <ion-item>
+          <ion-title>Solicitar</ion-title>
+          <ion-searchbar *ngIf="showSearchbar" showCancelButton="always" [(ngModel)]="queryText" (ionCancel)="showSearchbar = false" placeholder="Search"></ion-searchbar>
+          <ion-buttons slot="end">
+            <ion-button *ngIf="!ios && !showSearchbar" (click)="showSearchbar = true">
+              <ion-icon slot="icon-only" name="search"></ion-icon>
+            </ion-button>
+            <ion-button *ngIf="!showSearchbar" (click)="presentFilter()">
+              <span *ngIf="ios">Filter</span>
+              <span *ngIf="!ios">
+                <ion-icon slot="icon-only" name="options"></ion-icon>
+              </span>
+            </ion-button>
+          </ion-buttons>
+        </ion-item>
+      </ion-col>
+      
+    </ion-row>
+    <ion-row>
+      <ion-col size="6" size-md="6" *ngFor="let speaker of speakers">
         <ion-card class="speaker-card">
           <ion-card-header>
             <ion-item detail="false" lines="none" class="speaker-item" routerLink="/app/tabs/speakers/speaker-details/{{speaker.id}}">
@@ -194,14 +193,14 @@
                 <img [src]="speaker.profilePic" [alt]="speaker.name + ' profile picture'">
               </ion-avatar>
               <ion-label>
-                <h2>{{speaker.name}}</h2>
-                <p>{{speaker.title}}</p>
+                <h2>name</h2>
+                <p>title</p>
               </ion-label>
             </ion-item>
           </ion-card-header>
 
           <ion-card-content>
-            <ion-list lines="none">
+            <!-- <ion-list lines="none">
               <ion-item *ngFor="let session of speaker.sessions" detail="false" routerLink="/app/tabs/speakers/session/{{session.id}}">
                 <ion-label>
                   <h3>{{session.name}}</h3>
@@ -213,10 +212,10 @@
                   <h3>Acerca de {{speaker.name}}</h3>
                 </ion-label>
               </ion-item>
-            </ion-list>
+            </ion-list> -->
           </ion-card-content>
         </ion-card>
       </ion-col>
     </ion-row>
   </ion-grid>
-</ion-content> -->
+</ion-content>
