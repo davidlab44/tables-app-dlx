@@ -66,7 +66,7 @@ export class OpportunityService {
   }
 
 
-  public getProductCategories(id:number,password:string): Observable<any> {
+  public getProductCategoryOfaParticularProduct(id:number,password:string): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
@@ -92,6 +92,145 @@ export class OpportunityService {
     return this.http.post<any>('/jsonrpc', body);
   }
 
+
+  public obtenerTodosLosProductosQuePertenecenAUnaCategoria(id:number,password:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "vic",
+          2,
+          "LAfacil123-.-",
+          "product.product",
+          "search_read",
+          [
+            [
+              ["categ_id", "!=", 1]
+            ],
+            ["name", "description", "default_code", "list_price", "qty_available", "image_1920", "categ_id", "create_uid"]
+          ],
+          {}
+        ]
+      }
+    };
+    return this.http.post<any>('/jsonrpc', body);
+  }
+
+
+  public getWomCategoryOfAProduct(id:number,password:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "vic",
+          2,
+          "LAfacil123-.-",
+          "product.product",
+          "search_read",
+          [
+            [
+              ["name", "=", "Vehiculo"]
+            ],
+            ["uom_id"]
+          ],
+          {}
+        ]
+      }
+    };
+    return this.http.post<any>('/jsonrpc', body);
+  }
+
+
+  public getVehicles(id:number,password:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "vic",
+          id,
+          password,
+          "product.product",
+          "search_read",
+          [
+            [
+              ["categ_id.name", "!=", "Util"]
+            ],
+            ["name", "description", "default_code", "list_price", "qty_available", "image_1920", "categ_id", "create_uid"]
+          ],
+          {}
+        ]
+      }
+    };
+    return this.http.post<any>('/jsonrpc', body);
+  }
+
+
+  public getAllWomCategoriesGeneric(id:number,password:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "vic",
+          2,
+          "LAfacil123-.-",
+          "uom.category",
+          "search_read",
+          [
+            [],
+            ["id", "name"]
+          ],
+          {}
+        ]
+      }
+    };
+    return this.http.post<any>('/jsonrpc', body);
+  }
+
+
+
+  public getWomRelatedToACategory(id:number,password:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "vic",
+          2,
+          "LAfacil123-.-",
+          "uom.uom",
+          "search_read",
+          [
+            [
+              ["category_id", "=", 10]
+            ],
+            ["id", "name"]
+          ],
+          {}
+        ]
+      }
+    };
+    return this.http.post<any>('/jsonrpc', body);
+  }
+
+
+  
+
+
+  
 
   public createProduct(productData: ProductData): Observable<any> {
     const body = {

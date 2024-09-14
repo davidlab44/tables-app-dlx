@@ -120,6 +120,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         this.mixes=response.result;
         console.log('productos consu', this.mixes);
         this.filteredMixes=this.mixes;
+        this.getvehicles();
       },
       (error) => {
         console.error('productos-error:', error);
