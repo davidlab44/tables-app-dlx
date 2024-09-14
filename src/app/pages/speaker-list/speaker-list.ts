@@ -191,9 +191,18 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     );
   }
 
+  elementosModificados:Mix[]=[]
+
   agregarElementoAlPedido(){
+    console.log("elementosdelpedido length", this.elementosDelPedido.length)
+    this.elementosModificados = this.elementosDelPedido.filter(item => item.id == this.mix.id);
+    console.log("elementosModificados length", this.elementosModificados.length)
+
+    if(this.elementosModificados.length>0){
+      this.elementosDelPedido=this.elementosDelPedido.filter(item => item.id !== this.mix.id);
+    }
     this.elementosDelPedido.push(this.mix);
-    console.log("lista de mixesDelPedido", this.elementosDelPedido)
+    console.log("lista de elementosDelPedido", this.elementosDelPedido)
   }
 
   agregarelementoalpedido2(mix:Mix){

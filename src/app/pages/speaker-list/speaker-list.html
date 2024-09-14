@@ -146,7 +146,7 @@
         <ion-row>
           <ion-col size="12" size-md="12">
             <ion-item>
-              <ion-title style="font-size:11px;">Solicitar</ion-title>
+              <ion-title style="font-size:11px;">Filtrar</ion-title>
               <ion-searchbar *ngIf="showSearchbar" showCancelButton="always" (keyup)="filterProducts($event)" (ionCancel)="showSearchbar = false" placeholder="Search"></ion-searchbar>
               <ion-buttons slot="end">
                 <ion-button *ngIf="!ios && !showSearchbar" (click)="showSearchbar = true">
@@ -301,15 +301,25 @@
         </ion-row>
       </ion-col>
       <ion-col size="6" size-md="6" style="border:solid 1px #ef00f1;">
-        <br>
+          <br>
+          <br>
+          <br>
         <div style="width:100%;text-align:center;">
           <h4 style="font-size:12px;">Nueva orden de pedido</h4>
           <h6 style="font-size:11px;">Paciente: Elkin Monroy Mosquera | Cama: 18</h6>
         </div>
+        <br>
+        <hr>
+        <br>
         <div *ngIf="elementosDelPedido.length>0">
           <div *ngFor="let m of elementosDelPedido">
             <span style="font-size:11px;">{{m.name}}</span>
+            <br>
+            <br>
           </div>
+          <br>
+          <hr>
+          <br>
           <br>
           <ion-button expand="block" style="font-size:8px;">Enviar pedido</ion-button>
         </div>
