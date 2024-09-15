@@ -163,14 +163,14 @@
           </ion-col>
         </ion-row>
         <ion-row>
-          <ion-col size="12" size-md="12" style="height:150px;border:solid 1px #BB52ce;overflow:hidden;">
+          <ion-col size="12" size-md="12" style="height:150px;overflow:hidden;">
             <div *ngFor="let mix of filteredMixes">
                 <span style="font-size:11px;z-index:999;cursor:pointer;" (click)="agregarelementoalpedido2(mix)">{{mix.name}}</span>
             </div>
           </ion-col>
         </ion-row>
         <ion-row>
-          <form (ngSubmit)="agregarElementoAlPedido()" style="width:100%;border:solid 1px #5fDD0d;">
+          <form (ngSubmit)="agregarElementoAlPedido()" style="width:100%;">
             <ion-row>
               <!-- consultar los productos con su respectiva lista de materiales (para traer labase tmbn) => ayuda en gpt-->
               <ion-col size="12" size-md="12">
@@ -268,7 +268,7 @@
                     </ion-text>
                   </ion-item> -->
                   
-                  <div style="width:28%;border:solid 1px #CACACA;">
+                  <div style="width:28%;">
                     <ion-input 
                       type="text" 
                       [(ngModel)]="numero2"
@@ -300,7 +300,7 @@
           </form>
         </ion-row>
       </ion-col>
-      <ion-col size="6" size-md="6" style="border:solid 1px #ef00f1;">
+      <ion-col size="6" size-md="6" style="border:solid 1px #6fa8dc;">
           <br>
           <br>
           <br>
