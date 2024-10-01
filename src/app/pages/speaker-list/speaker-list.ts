@@ -12,6 +12,7 @@ import { Patient } from '../../interfaces/patient';
 import { Vehicle } from '../../interfaces/vehicle';
 import { FormsModule } from '@angular/forms';
 import { Mix } from '../../interfaces/mix';
+import { SignupPage } from '../signup/signup';
 
 @Component({
   selector: 'page-speaker-list',
@@ -25,6 +26,12 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   showSearchbar: boolean=false;
   queryText = '';
   isPatientFilled: boolean =false;
+  patient:Patient={
+    name: '',
+    type: 1,
+    dni: '',
+    bed: ''
+  }
   dayIndex = 0;
   segment = 'all';
   excludeTracks: any = [];
@@ -73,12 +80,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     qty_available: 0,
     image_1920:false
   }
-  patient:Patient = {
-    name: '',
-    type: 1,
-    bed: '',
-    dni: '',
-  }
+
   solicitudesEnviadas:number=0
   capturedImage: string | undefined;
   imagenCapturada:string = ''; 
@@ -128,8 +130,15 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     { "id": 46, "name": "Lactato de Ringer x 500mL" }
   ];
 
-  selectedValue: number | undefined;
+  typosDeIdentificaciones = [
+    { "id": 1, "name": "Cedula de ciudadania" },
+    { "id": 2, "name": "Tarjeta de identidad" },
+    { "id": 3, "name": "Cedula de extranjeria" },
+    { "id": 4, "name": "Pasaporte" },
+    { "id": 5, "name": "Otro" },
+  ];
 
+  selectedValue: number | undefined;
 
   ngOnInit() {
     console.log("login speaker-list.ts", localStorage.getItem('login'));
@@ -203,6 +212,22 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     }
     this.elementosDelPedido.push(this.mix);
     console.log("lista de elementosDelPedido", this.elementosDelPedido)
+    this.mix={
+      id: 0,
+      name: '',
+      description: '',
+      create_uid: [0, ''],
+      categ_id: [0, ''],
+      default_code: false,
+      list_price: 0,
+      qty_available: 0,
+      image_1920: false,
+      presentacion: 0,
+      via_de_administracion:0,
+      vehicle: 0,
+      volumen_final: 0,
+      concentracion_mg: 0
+    }
   }
 
   agregarelementoalpedido2(mix:Mix){
@@ -210,6 +235,19 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.mix=mix
     //this.elementosDelPedido.push(mix);
     //console.log("lista de mixesDelPedido", this.elementosDelPedido)
+  }
+
+  setPatient(){
+    if(this.patient.name.length>2 && this.patient.dni.length>1){
+      this.isPatientFilled =true;
+    }else{
+      alert('Faltan datos importantes')
+    }
+  }
+
+
+  setTipoDoc(id:number){
+    this.patient.type=id
   }
   
   setVehiculo(id:number){
@@ -223,6 +261,17 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   setVia(id:number){
     this.mix.via_de_administracion=id
   }
+
+  editarEstaMezcla(mix:Mix){
+    console.log('la mezcla a editar es: ',mix);
+    this.mix=mix;
+  }
+
+  quitarEsteMixDelPedido(mix:Mix){
+    this.elementosDelPedido = this.elementosDelPedido.filter(item => item.id !== mix.id);
+  }
+  
+  
 
   // setMixAtributes(mix:any){
   //   const id = mix.id;
