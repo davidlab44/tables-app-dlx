@@ -48,6 +48,7 @@ export class AppComponent implements OnInit {
   //     icon: 'information-circle'
   //   }
   // ];
+  
   loggedIn = false;
   dark = false;
 
@@ -135,4 +136,5 @@ export class AppComponent implements OnInit {
     this.storage.set('ion_did_tutorial', false);
     this.router.navigateByUrl('/tutorial');
   }
+
 }

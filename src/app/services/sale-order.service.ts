@@ -1,0 +1,458 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { ProductData } from '../interfaces/opportunity';
+import { environment } from '../../environments/environment';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SaleOrderService {
+
+  private API_URL = environment.apiHost;
+
+  constructor(private http: HttpClient) { }
+
+  public getProducts(number:number,string:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+              "violet",
+              number,
+              string,
+              "product.product",
+              "search_read",
+              [[], ["name", "description","default_code", "list_price", "qty_available", "image_1920", "categ_id", "create_uid"]],
+              {}
+          ]
+      },
+      "id": 1
+    };
+    return this.http.post<any>(this.API_URL, body);
+  }
+
+  public createProduct(productData: ProductData): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",   // Replace with your database name
+          2,
+          "LAfacil123-.-", // Password (replace with your password)
+          "product.product", // Odoo model
+          "create",          // Odoo method to create a new record
+          [
+            {
+              "name": "Name4",     // Hardcoded product name
+              "list_price": 2,            // Hardcoded price
+              "type": "service",                // Product type (e.g., 'consu' for consumable, 'service' for services)
+              "categ_id": 1,                  // Example category ID
+              "description": "description", // Example description (optional)
+              "image_1920" : productData.resizedImage 
+            }
+          ]
+        ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public createQuotation(number:number,string:string,hightlightedOportunity:any,orderLine: any): Observable<any> {
+    //Importante: cuando creo la oportunidad le pongo que el salesperson (o sea field 'use_id') es 2 (que es lmi usuario administrador , 
+    //esto tiene un proposito , cuando voy a mostrar en la interfaz de usuario las elegidas yo valido si es diferente de 1 , voalaaa es porque esa es la elegida 
+    // quiere decir que ese cam,po 'user_id'  se modifico
+    //recuerda que ese campo solo se modifica cuando el salesaman (aspiradora) es elegida
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",   // Reemplaza con tu base de datos
+          number,
+          string, // Reemplaza con tu contraseña
+          "sale.order", // Modelo de Odoo para cotizaciones
+          "create",    // Método de creación de cotización
+          [
+            {
+              "partner_id": number,  // ID del cliente.
+              "user_id": 2,  // TEMP salesman / aspiradora
+                                 //para agregar salesperson => en la siguiente linea agrega "user_id": 5,   user_id es el id del salesperson (la persona que va a ejecutar el servicio)
+              "violet_image_1920":hightlightedOportunity.image_1920, 
+              "violet_is_delivery":hightlightedOportunity.servicioDomicilio, 
+              "violet_is_insitu":hightlightedOportunity.servicioInsitu, 
+              "violet_quotation_note":hightlightedOportunity.observaciones,
+              "note":hightlightedOportunity.note,
+              "order_line": orderLine
+            }
+          ],
+          {
+            "context": {
+              "mail_create_nosubscribe": true  // Prevent automatic email notification
+            }
+          }
+        ], 
+      },
+      "id": 1
+    };
+    console.log('oportunidad que se creara dvd: ',body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public updateDraftUserId(number:number,string:string,draftId:number,userId:number): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",   // Replace with your database name
+          number,     // Replace with your user ID
+          string,     // Replace with your password
+          "sale.order", // Odoo model for quotations
+          "write",    // Method to update the quotation
+          [
+            [draftId],      // ID of the quotation to update (replace with the actual ID)
+            {
+              "user_id": userId  // Update the salesperson to user ID 9
+            }
+          ]
+        ]
+      },
+      "id": 1
+    };
+    console.log('user id updateDraftUserId: ',body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public addSalesPersontoAnExistingQuotation(number:number,string:string,idQuotation:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",       // Replace with your database name
+          number,              // Replace with the user ID
+          string, // Replace with your password
+          "sale.order",   // Odoo model for quotations
+          "write",        // Method to update the record
+          [
+            [idQuotation],         // ID of the quotation to update (replace with actual quotation ID)
+            {
+              "user_id": number  // ID of the salesperson (replace with actual salesperson ID)
+            }
+          ]
+        ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public getDrafts(number:number,string:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",
+          number,
+          string,
+          "sale.order",
+          "search_read",
+          [[["state", "=", "draft"]]],
+          {"fields": ["id", "name", "partner_id", "user_id", "note", "amount_total", "order_line",
+          "violet_score_salesperson", "violet_review_salesperson", "violet_review_client", 
+          "violet_image_1920", "violet_is_delivery", "violet_is_insitu", "violet_quotation_note" ]}
+        ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public getOrderLineDetails(number:number,string:string,orderLineIds: number[]): Observable<any> {
+    const body = {
+      jsonrpc: "2.0",
+      method: "call",
+      params: {
+        service: "object",
+        method: "execute_kw",
+        args: [
+          "violet",
+          number,
+          string,
+          "sale.order.line",
+          "read",
+          orderLineIds,
+          {"fields": ["id", "product_id", "product_uom_qty"]}
+        ]
+      },
+      id: 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public getAllSaleOrderLines(number:number,string:string,): Observable<any> {
+    const body = {
+      jsonrpc: "2.0",
+      method: "call",
+      params: {
+        service: "object",
+        method: "execute_kw",
+        args: [
+          "violet",
+           number,
+           string,
+          "sale.order.line",
+          "search_read",
+          [[]], // Empty domain to fetch all records
+          {"fields": ["id", "order_id", "product_id", "product_uom_qty", "price_unit", "discount"]} // Specify fields you want to retrieve
+        ]
+      },
+      id: 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+
+  public getSales(number:number,string:string): Observable<any> {
+    const body =   {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",
+          number,
+          string,
+          "sale.order",
+          "search_read",
+          [[["state", "=", "sale"]]],  // Filter for confirmed quotations (state = sale)
+          {
+            "fields": [
+              "id", "name", "partner_id", "note", "amount_total", "order_line",
+              "violet_score_salesperson", "violet_review_salesperson", "violet_review_client", 
+              "violet_image_1920", "violet_is_delivery", "violet_is_insitu", "violet_quotation_note"
+            ]
+          }
+        ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+
+
+  
+  
+  public postularmeAEstaOportunidad(number:number,string:string,idQuotation:number,myResPartner:number): Observable<any> {
+    console.log(number)
+    console.log(string)
+    console.log(idQuotation)
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",        // Nombre de la base de datos
+          number,               // ID del usuario
+          string, // Contraseña
+          "a",            // Modelo
+          "create",       // Método
+          [
+            {
+              "q": idQuotation,
+              "u": myResPartner
+            }
+          ]
+        ]
+      },
+      "id": 1
+    };
+    //console.log(body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+
+  public getAmodelOseaPostulacionesByQuotation(number:number,string:string,idQuotation:number): Observable<any> {
+    // console.log(number)
+    // console.log(string)
+    // console.log(idQuotation)
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",        // Nombre de la base de datos
+          number,               // ID del usuario
+          string, // Contraseña
+          "a",            // Modelo
+          "get_by_q",     // Método
+          [
+            idQuotation          // Valor de q que deseas buscar
+          ]
+        ]
+      },
+      "id": 1
+    };
+    //console.log('get_by_q quotationId',body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public getAmodelOseaPostulacionesByUser(number:number,string:string,res_partner_de_este_usuario_tipo_aspiradora_no_es_un_cliente_ojo_son_dos_cosas_distintas_este_es_el_campo_u): Observable<any> {
+    console.log(number)
+    console.log(string)
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",        // Nombre de la base de datos
+          number,               // ID del usuario
+          string, // Contraseña
+          "a",            // Modelo
+          "get_by_u",    // Método
+          [
+            res_partner_de_este_usuario_tipo_aspiradora_no_es_un_cliente_ojo_son_dos_cosas_distintas_este_es_el_campo_u              // Valor de u que deseas buscar
+          ]
+        ]
+      },
+      "id": 1
+    };
+    //console.log('modelA body',body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public eliminarRegistrosModelAPorQuotationId(number:number,string:string,idQuotation:number): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",        // Nombre de la base de datos
+          number,               // ID del usuario
+          string, // Contraseña
+          "a",            // Modelo
+          "delete_records_by_q", // Método
+          [
+            idQuotation              // Valor de q que deseas eliminar
+          ]
+        ]
+      },
+      "id": 1
+    };
+    //console.log(body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public eliminarRegistrosModelAPorUserId(number:number,string:string,userAspiradoraPartnerId:number): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",        // Nombre de la base de datos
+          number,               // ID del usuario
+          string, // Contraseña
+          "a",            // Modelo
+          "delete_records_by_u", // Método
+          [
+            userAspiradoraPartnerId              // recuerde que se usa el partner_id de la aspiradora indformacion de res_partner tabla
+          ]
+        ]
+      },
+      "id": 1
+    };
+    //console.log(body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public deleteAllRecordsModelA(number:number,string:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",        // Nombre de la base de datos
+          number,               // ID del usuario
+          string, // Contraseña
+          "a",            // Modelo
+          "delete_all_records", // Método
+          []
+        ]
+      },
+      "id": 1
+    };
+    //console.log(body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public eliminarEstaDraft(number:number,string:string,draftId:number): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "violet",
+          number,
+          string,
+          "sale.order",
+          "unlink",
+          [
+            [draftId]  // Replace 'quotation_id' with the actual ID of the quotation to delete
+          ]
+        ]
+      },
+      "id": 1
+    };
+    //console.log(body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+}

@@ -13,6 +13,7 @@ import { Vehicle } from '../../interfaces/vehicle';
 import { FormsModule } from '@angular/forms';
 import { Mix } from '../../interfaces/mix';
 import { SignupPage } from '../signup/signup';
+import { SaleOrderService } from '../../services/sale-order.service';
 
 @Component({
   selector: 'page-speaker-list',
@@ -21,6 +22,14 @@ import { SignupPage } from '../signup/signup';
 })
 export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave {
   
+  drafts: any[] = [];
+  retrievedNumber:number=0;
+  retrievedString:string='';
+  login:string = '';
+  email:string = '';
+  name:string = '';
+  im_hr:boolean = false;
+  have_a_workspace:boolean = false;
   speakers: any[] = [];
   ios:boolean=false;
   showSearchbar: boolean=false;
@@ -61,13 +70,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   mixVisibility:boolean=false;
   filteredMixes: Opportunity[] = [];
   elementosDelPedido: Mix[] = [];
-  login:string = '';
-  email:string = '';
-  name:string = '';
   soy_hr:boolean = false;
-  im_hr:boolean = false;
   s:boolean = false;
-  have_a_workspace:boolean = false;
   storedNumber:number =0
   highlightedOpportunity:Opportunity = {
     id: 0,
@@ -86,7 +90,12 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   imagenCapturada:string = ''; 
   variantssss:number =0
 
-  constructor(public confData: ConferenceData,private opportunityService: OpportunityService) {}
+  constructor(public confData: ConferenceData,
+    private opportunityService: OpportunityService,
+    private saleOrderService:SaleOrderService,
+    public router: Router,
+    public routerOutlet: IonRouterOutlet,
+    public toastCtrl: ToastController) {}
 
   david(){
     console.log("paso ",this.variantssss++)
@@ -358,6 +367,49 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       this.numero2 = inputChar.replace(/[^0-9]/g, '');
     }else{
       this.mix.volumen_final = this.numero2
+    }
+  }
+
+  enviarPedido(){
+    this.saleOrderService.getAmodelOseaPostulacionesByUser(this.retrievedNumber,this.retrievedString,this.aspiradoraResParner).subscribe({
+      next: (response: any) => {
+        this.modelA = response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        console.log('modelA complete',this.modelA);
+      }
+    });
+  }
+
+
+
+
+
+
+  //common
+  setSesion(){
+    if(localStorage.getItem('storedNumber') && parseInt(localStorage.getItem('storedNumber'), 0)+0 >0 && localStorage.getItem('im_hr')){
+      this.retrievedNumber = parseInt(localStorage.getItem('storedNumber'), 0);
+      this.retrievedString = localStorage.getItem('storedString');
+      this.login = localStorage.getItem('login');
+      this.email = localStorage.getItem('email');
+      this.name = localStorage.getItem('name');
+      if(localStorage.getItem('im_hr')=='true'){
+        this.im_hr = true;
+      }else{
+        this.im_hr = false;
+      }
+      if(localStorage.getItem('have_a_workspace') && localStorage.getItem('have_a_workspace')=='true'){
+        this.have_a_workspace = true;
+      }else{
+        this.have_a_workspace = false;
+      }
+    }else{
+      this.router.navigateByUrl('/login');
     }
   }
 
