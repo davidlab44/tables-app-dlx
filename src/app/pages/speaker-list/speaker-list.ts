@@ -417,7 +417,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
 
   //==================================== DATA
-  concentracionMg:string
   volumenesFinales = [
     { "id": 1, "name": "mL" },
     { "id": 2, "name": "UI" }
@@ -434,7 +433,21 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
 
   numero: string;
+  numeroMl: string;
   isValid: boolean = true;
+  isMlValid: boolean = true;
+  concentracionMg = {
+    product_id: 0,
+    product_uom_qty: 24,
+    product_uom_id: 0,
+  }
+
+  concentracionMl = {
+    product_id: 0,
+    product_uom_qty: 19,
+    product_uom_id: 0,
+  }
+
   validateifConcentracionMgIsNumber(event: any) {
     const pattern = /^[0-9]*$/; // Solo números
     const inputChar = event.detail.value;
@@ -444,7 +457,20 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       // Remover caracteres no válidos
       this.numero = inputChar.replace(/[^0-9]/g, '');
     }else{
-      this.mix.concentracion_mg = this.numero
+      this.concentracionMg.product_uom_qty = Number(this.numero);
+    }
+  }
+
+  validateifConcentracionMlIsNumber(event: any) {
+    const pattern = /^[0-9]*$/; // Solo números
+    const inputChar = event.detail.value;
+    // Validar si el valor coincide con el patrón
+    this.isMlValid = pattern.test(inputChar);
+    if (!this.isMlValid) {
+      // Remover caracteres no válidos
+      this.numeroMl = inputChar.replace(/[^0-9]/g, '');
+    }else{
+      this.concentracionMl.product_uom_qty = Number(this.numeroMl);
     }
   }
 
@@ -463,7 +489,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //   }
   // }
   
-
   ionViewDidEnter() {
     this.setSesion();
     //this.retrieveAllData()
@@ -501,10 +526,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       }
     });
   }
-
-
-
-
 
 
   //common

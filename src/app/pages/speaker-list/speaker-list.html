@@ -215,15 +215,30 @@
                 </ion-item>
 
                 <ion-item size="12" size-md="12" style="font-size:11px;">
-                  <ion-label>Seleccione una opción</ion-label>
+                  <ion-label>Presentación</ion-label>
                   <ion-select (ionChange)="onItemSelected($event,267)" name="presentacion" placeholder="Presentacion" interface="popover">
                     <ion-select-option value="" disabled selected>Presentación</ion-select-option>
                     <ion-select-option *ngFor="let pres of presentaciones" [value]="pres">{{ pres.name }}</ion-select-option>
                   </ion-select>
                 </ion-item>
-                
+                <ion-item size="12" size-md="12" style="font-size:11px;">
+                  <ion-label>Vehiculo</ion-label>
+                  <ion-select (ionChange)="onItemSelected($event,265)" name="vehiculo" placeholder="Vehiculo" interface="popover">
+                    <ion-select-option value="" disabled selected>Vehiculo</ion-select-option>
+                    <ion-select-option *ngFor="let vehiculo of vehiculos" [value]="pres">{{ vehiculo.name }}</ion-select-option>
+                  </ion-select>
+                </ion-item>
+                <ion-item size="12" size-md="12" style="font-size:11px;">
+                  <ion-label>Via de administración</ion-label>
+                  <ion-select (ionChange)="onItemSelected($event,265)" name="via" placeholder="Via de administración" interface="popover">
+                    <ion-select-option value="" disabled selected>Via</ion-select-option>
+                    <ion-select-option *ngFor="let via of vias" [value]="pres">{{ vehiculo.name }}</ion-select-option>
+                  </ion-select>
+                </ion-item>
+
+                <!--                 
                 <p *ngIf="opcionSeleccionada">ID seleccionado: {{ opcionSeleccionada.id }}, Nombre: {{ opcionSeleccionada.name }}</p>
-                
+                 -->
                 <!-- <ion-item size="12" size-md="12" style="font-size:11px;">
                   <ion-label>Seleccione una opción</ion-label>
                   <ion-select (ionChange)="onItemSelected($event)" name="presentacion" placeholder="Presentacion" interface="popover">
@@ -241,36 +256,12 @@
                   </select>
                   <p *ngIf="opcionSeleccionada">Has seleccionado: {{ opcionSeleccionada }}</p>                  
                 </ion-item> -->
-                <ion-item size="12" size-md="12" style="font-size:11px;">
-                  <ion-label>Presentación</ion-label>
-                  <ion-select name="presentacion" placeholder="Presentacion">
-                    <ion-select-option *ngFor="let pres of presentaciones" [value]="pres.id"   (change)="agregarLineAlaMrpBom(265,1,8)">
-                      {{ pres.name }}
-                    </ion-select-option>
-                  </ion-select>
-                </ion-item>
-                <ion-item size="12" size-md="12" style="font-size:11px;">
-                  <ion-label>Vehiculo</ion-label>
-                  <ion-select name="vehiculo" placeholder="Vehiculo">
-                    <ion-select-option *ngFor="let vehiculo of vehiculos" [value]="vehiculo.id" (click)="agregarLineAlaMrpBom(267,1,10)">
-                      {{ vehiculo.name }}
-                    </ion-select-option>
-                  </ion-select>
-                </ion-item>
-                <ion-item size="12" size-md="12" style="font-size:11px;">
-                  <ion-label>Via de administración</ion-label>
-                  <ion-select name="via" placeholder="via">
-                    <ion-select-option *ngFor="let via of vias" [value]="via.id" (click)="agregarLineAlaMrpBom(via.id)">
-                      {{ via.name }}
-                    </ion-select-option>
-                  </ion-select>
-                </ion-item>
-                <!-- <ion-item style="font-size:11px;">
+                <ion-item style="font-size:11px;">
                   <div style="width:38%;">
-                    <ion-label position="floating">Concentracion mg</ion-label>
+                    <ion-label position="floating">Concentración mg</ion-label>
                     <ion-input 
                       type="text" 
-                      [(ngModel)]="line.concentracionMg" 
+                      [(ngModel)]="concentracionMg.product_uom_qty" 
                       name="numero"
                       required 
                       (ionInput)="validateifConcentracionMgIsNumber($event)">
@@ -283,19 +274,19 @@
                     <ion-label position="floating">mL</ion-label>
                     <ion-input 
                       type="text" 
-                      [(ngModel)]="line.concentracionMl" 
-                      name="numero"
+                      [(ngModel)]="concentracionMl.product_uom_qty" 
+                      name="numeroMl"
                       required 
-                      (ionInput)="validateifConcentracionMgIsNumber($event)">
+                      (ionInput)="validateifConcentracionMlIsNumber($event)">
                     </ion-input>
                   </div>
-                  <ion-text color="danger" *ngIf="!isValid">
-                    Solo se permiten números enteros.  {{numero}}
+                  <ion-text color="danger" *ngIf="!isMlValid">
+                    Solo se permiten números enteros.  {{numeroMl}}
                   </ion-text>
-                  <div style="width:28%;">
+                  <!-- <div style="width:28%;">
                     <ion-input 
                       type="text" 
-                      [(ngModel)]="line.name"
+                      [(ngModel)]="concentracionMl.product_uom_qty"
                       name="numero2" 
                       required 
                       (ionInput)="validateifVolumenFinalIsNumber($event)" style="border:solid 1px #e7eefa;">
@@ -303,8 +294,8 @@
                     <ion-text color="danger" *ngIf="!isValid">
                       Solo se permiten números enteros.  {{numero2}}
                     </ion-text>
-                  </div>
-                </ion-item> -->
+                  </div> -->
+                </ion-item>
               </ion-col>
             </ion-row> 
             <ion-item style="font-size:8px;">

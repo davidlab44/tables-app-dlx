@@ -39,6 +39,8 @@ export class OpportunityService {
     return this.http.post<any>(this.API_URL, body);
   }
 
+  //traer todos los productos excepto los Util
+  //adentro hay un ejemplo de como hacer locontrario, es ecir , traer todas las Util
   public getProductTypeConsumable(id:number,password:string): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
@@ -59,6 +61,12 @@ export class OpportunityService {
             ],
             ["name", "description", "default_code", "list_price", "qty_available", "image_1920", "categ_id", "create_uid"]
           ],
+          // [
+          //   [
+          //     //["type", "=", "product"]
+          //     //["categ_id", "=", 7]  // Filtro para la categoría
+          //   ]
+          // ],
           {}
         ]
       }
