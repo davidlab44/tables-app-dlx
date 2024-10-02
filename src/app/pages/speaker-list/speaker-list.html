@@ -162,7 +162,7 @@
             <ion-label position="floating">Cama</ion-label>
             <ion-input type="text" [(ngModel)]="patient.bed" name="bed" required></ion-input>
           </ion-item>
-          <ion-button expand="block" type="submit" style="font-size:8px;">Guardar</ion-button>
+          <ion-button expand="block" (click)="crearDraft()" style="font-size:8px;">Guardar</ion-button>
         </form>
       </ion-col>
     </ion-row>
@@ -230,7 +230,7 @@
                 </ion-item>
                 <ion-item size="12" size-md="12" style="font-size:11px;">
                   <ion-label>Via de administración</ion-label>
-                  <ion-select (ionChange)="onItemSelected($event,265)" name="via" placeholder="Via de administración" interface="popover">
+                  <ion-select (ionChange)="onItemSelected($event,266)" name="via" placeholder="Via de administración" interface="popover">
                     <ion-select-option value="" disabled selected>Via</ion-select-option>
                     <ion-select-option *ngFor="let via of vias" [value]="pres">{{ vehiculo.name }}</ion-select-option>
                   </ion-select>
@@ -296,6 +296,40 @@
                     </ion-text>
                   </div> -->
                 </ion-item>
+                <ion-item style="font-size:11px;">
+                  <div style="width:50%;">
+                    <ion-label position="floating">Volumen final (UI)</ion-label>
+                    <ion-input 
+                      type="text" 
+                      [(ngModel)]="concentracionVf.product_uom_qty" 
+                      name="numeroVf"
+                      required 
+                      (ionInput)="validateifConcentracionVfIsNumber($event)">
+                    </ion-input>
+                  </div>
+                  <ion-text color="danger" *ngIf="!isVfValid">
+                    Solo se permiten números enteros.  {{numeroVf}}
+                  </ion-text>
+                  <!-- <div style="width:28%;">
+                    <ion-input 
+                      type="text" 
+                      [(ngModel)]="concentracionMl.product_uom_qty"
+                      name="numero2" 
+                      required 
+                      (ionInput)="validateifVolumenFinalIsNumber($event)" style="border:solid 1px #e7eefa;">
+                    </ion-input>
+                    <ion-text color="danger" *ngIf="!isValid">
+                      Solo se permiten números enteros.  {{numero2}}
+                    </ion-text>
+                  </div> -->
+                </ion-item>
+                <ion-item size="12" size-md="12" style="font-size:11px;">
+                  <ion-label>Tiempo de Infusión</ion-label>
+                  <ion-select (ionChange)="onItemSelected($event,264)" name="infusion" placeholder="T. Infusión" interface="popover">
+                    <ion-select-option value="" disabled selected>Via</ion-select-option>
+                    <ion-select-option *ngFor="let tinfu of tinfusion" [value]="pres">{{ tinfu.name }}</ion-select-option>
+                  </ion-select>
+                </ion-item>
               </ion-col>
             </ion-row> 
             <ion-item style="font-size:8px;">
@@ -334,7 +368,6 @@
                 </td>
               </tr>
             </table>
-            
           </div>
           <br>
           <hr>
