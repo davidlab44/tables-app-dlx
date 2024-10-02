@@ -31,22 +31,20 @@ export class MrpBomService {
           "create",         // Método para crear la lista de materiales
           [
             {
-              "product_tmpl_id": 5,          // ID del producto principal al que pertenece la BoM (reemplazar con el ID real)
+              "product_tmpl_id": 39,          // ID del producto principal al que pertenece la BoM (reemplazar con el ID real)
               "product_qty": 1.0,            // Cantidad del producto que se va a producir
-              "type": "normal",              // Tipo de BoM: "normal" para producción, "phantom" para kits
+              "type": "d",              // Tipo de BoM: "normal" para producción, "phantom" para kits
               "bom_line_ids": [
-                [
-                  0, 0, {
-                    "product_id": 10,        // ID del componente (reemplazar con el ID real)
-                    "product_qty": 2.0       // Cantidad del componente necesario para el producto
-                  }
-                ],
-                [
-                  0, 0, {
-                    "product_id": 12,        // Otro componente (reemplazar con el ID real)
-                    "product_qty": 1.0       // Cantidad del componente necesario para el producto
-                  }
-                ]
+                [0, 0, {                          // Crear una línea de BOM
+                  "product_id": mrpbomLine.product_id,   // ID del material
+                  "product_qty": 1,      // Cantidad del material
+                  "product_uom_id": 10      // ID de la unidad de medida
+                }],
+                [0, 0, {                          // Otra línea de BOM (opcional)
+                  "product_id": mrpbomLine.product_id,  // ID de otro material
+                  "product_qty": 1,     // Cantidad del otro material
+                  "product_uom_id": 8     // ID de la unidad de medida del otro material
+                }]
               ]
             }
           ]

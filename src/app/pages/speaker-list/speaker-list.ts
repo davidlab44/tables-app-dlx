@@ -71,15 +71,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   mixVisibility:boolean=false;
   filteredMixes: Opportunity[] = [];
   elementosDelPedido: any[]= [];
-  line = {
-    name: '',
-    vehiculo: '',
-    presentacion: '',
-    concentracionMg: '',
-    concentracionMl: '',
-    volumenFinal:[0,''],
-    via: '',
-  }
+
   soy_hr:boolean = false;
   s:boolean = false;
   storedNumber:number =0
@@ -296,30 +288,82 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   setTipoDoc(id:number){
     this.patient.type=id
   }
-  
-  setVehiculo(id:number){
-    this.mix.vehicle=id
-  }
-  
-  setPresentacion(id:number){
-    this.mix.presentacion=id
-  }
 
-  setVia(id:number){
-    this.mix.via_de_administracion=id
-  }
-
-  editarEstaMezcla(mix:Mix){
-    console.log('la mezcla a editar es: ',mix);
-    this.mix=mix;
-  }
-
-  quitarEsteMixDelPedido(mix:Mix){
-    this.elementosDelPedido = this.elementosDelPedido.filter(item => item.id !== mix.id);
+  product_tmpl_id=0;
+  mrpBomLines:any=[];
+  mrpBomline = {
+    product_id: 0,
+    product_uom_qty: 0,
+    product_uom_id: 0,
   }
   
-  
+  editarEstaMezcla(mrpBomline){
+    console.log('la mezcla a editar es: ',mrpBomline);
+    this.mrpBomline=mrpBomline;
+  }
 
+  quitarEsteMixDelPedido(mrpBomline){
+    this.elementosDelPedido = this.elementosDelPedido.filter(item => item.id !== mrpBomline.id);
+  }
+
+  opciones = ['Opción 1', 'Opción 2', 'Opción 3'];
+  opcionSeleccionada: string;
+
+  onItemSelected(event: Event): void {
+    const selectElement = event.target as HTMLSelectElement;
+    this.opcionSeleccionada = selectElement.value;
+    console.log('Opción seleccionada:', this.opcionSeleccionada);
+  }
+
+  agregarLineAlaMrpBom(product_util_id:number,product_uom_qty:number,product_uom_id:number){
+    console.log('mrpBomLines ',this.mrpBomLines)
+    //267 y 10
+    //265 y 8 
+    //const mrpBomline= { product_id=0; product_uom_qty=0; price_unit=0; }
+    this.mrpBomline.product_id=product_util_id;
+    this.mrpBomline.product_uom_qty=product_uom_qty;
+    this.mrpBomline.product_uom_id=product_uom_id;
+    this.mrpBomLines.push(0,0,this.mrpBomline)
+    console.log('mrpBomLines ',this.mrpBomLines)
+  }
+
+
+  // singleMrpBomLine:any=[]
+
+  // setOrdeLines(){
+  //   this.orderLines = [];
+  //   this.serviceSelectedList.forEach((item, index) => {
+  //     console.log(`Índice: ${index}, Valor: ${item}`);
+  //     let miniOportunity: any={
+  //       "product_id": item.id,
+  //       "product_uom_qty": 1,
+  //       "price_unit": item.list_price
+  //     }
+  //     this.singleMrpBomLine.push(0,0,miniOportunity)
+  //     this.orderLines.push(this.singleMrpBomLine)
+  //     this.singleMrpBomLine=[];
+  //   });
+  // }
+
+
+
+  crearMrpBom(){
+    this.product_tmpl_id=39
+    this.mrpBomService.createMrpBom(this.retrievedNumber,this.retrievedString,this.product_tmpl_id,this.mrpBomLines).subscribe({
+      next: (response: any) => {
+        //this.modelA = response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        console.log('modelA complete');
+      }
+    });
+  }
+  
+  
   // setMixAtributes(mix:any){
   //   const id = mix.id;
   //   console.log('mix id',mix.id)
@@ -387,20 +431,20 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     }
   }
 
-  numero2: string;
-  isValid2: boolean = true;
-  validateifVolumenFinalIsNumber(event: any) {
-    const pattern = /^[0-9]*$/; // Solo números
-    const inputChar = event.detail.value;
-    // Validar si el valor coincide con el patrón
-    this.isValid2 = pattern.test(inputChar);
-    if (!this.isValid2) {
-      // Remover caracteres no válidos
-      this.numero2 = inputChar.replace(/[^0-9]/g, '');
-    }else{
-      this.mix.volumen_final = this.numero2
-    }
-  }
+  // numero2: string;
+  // isValid2: boolean = true;
+  // validateifVolumenFinalIsNumber(event: any) {
+  //   const pattern = /^[0-9]*$/; // Solo números
+  //   const inputChar = event.detail.value;
+  //   // Validar si el valor coincide con el patrón
+  //   this.isValid2 = pattern.test(inputChar);
+  //   if (!this.isValid2) {
+  //     // Remover caracteres no válidos
+  //     this.numero2 = inputChar.replace(/[^0-9]/g, '');
+  //   }else{
+  //     this.mix.volumen_final = this.numero2
+  //   }
+  // }
   
 
   ionViewDidEnter() {

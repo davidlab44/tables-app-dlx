@@ -47,3 +47,21 @@ ion-col:not(:last-of-type) .speaker-card {
 
   border-top: 1px solid var(--ion-color-step-150, #d7d8da);
 }
+
+
+//input
+ion-item {
+  --background: #f8f8f8; /* Color de fondo del ion-item */
+  --border-radius: 8px; /* Bordes redondeados */
+  margin-bottom: 10px; /* Espaciado inferior */
+}
+
+ion-select {
+  --padding-start: 10px; /* Espaciado a la izquierda */
+  --padding-end: 10px; /* Espaciado a la derecha */
+}
+
+p {
+  color: #3880ff; /* Color del texto */
+  font-weight: bold; /* Negrita */
+}
