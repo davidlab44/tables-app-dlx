@@ -290,6 +290,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
 
   product_tmpl_id=0;
+  mrpBomLinesMadre:any=[];
   mrpBomLines:any=[];
   mrpBomline = {
     product_id: 0,
@@ -306,14 +307,29 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.elementosDelPedido = this.elementosDelPedido.filter(item => item.id !== mrpBomline.id);
   }
 
-  opciones = ['Opción 1', 'Opción 2', 'Opción 3'];
-  opcionSeleccionada: string;
+  //opciones = ['Opción 1', 'Opción 2', 'Opción 3'];
 
-  onItemSelected(event: Event): void {
-    const selectElement = event.target as HTMLSelectElement;
-    this.opcionSeleccionada = selectElement.value;
-    console.log('Opción seleccionada:', this.opcionSeleccionada);
+  // onItemSelected(event: Event): void {
+  //   const selectElement = event.target as HTMLSelectElement;
+  //   this.opcionSeleccionada = selectElement.value;
+  //   console.log('Opción seleccionada:', this.opcionSeleccionada);
+  // }
+
+
+  opcionSeleccionada: any = null;
+
+  onItemSelected(event: any,product_util_id:number): void {
+    this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
+    this.mrpBomline.product_id=product_util_id;
+    this.mrpBomline.product_uom_qty=1;
+    this.mrpBomline.product_uom_id=event.detail.value.id;
+    this.mrpBomLines.push(0,0,this.mrpBomline);
+    this.mrpBomLinesMadre.push(this.mrpBomLines);
+    //console.log('Elemento seleccionado:', this.opcionSeleccionada);
+    console.log('mrpBomLines:', this.mrpBomLines);
+    console.log('mrpBomLinesMadre:', this.mrpBomLinesMadre);
   }
+
 
   agregarLineAlaMrpBom(product_util_id:number,product_uom_qty:number,product_uom_id:number){
     console.log('mrpBomLines ',this.mrpBomLines)
@@ -324,6 +340,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.mrpBomline.product_uom_qty=product_uom_qty;
     this.mrpBomline.product_uom_id=product_uom_id;
     this.mrpBomLines.push(0,0,this.mrpBomline)
+
     console.log('mrpBomLines ',this.mrpBomLines)
   }
 
@@ -349,7 +366,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
   crearMrpBom(){
     this.product_tmpl_id=39
-    this.mrpBomService.createMrpBom(this.retrievedNumber,this.retrievedString,this.product_tmpl_id,this.mrpBomLines).subscribe({
+    this.mrpBomService.createMrpBom(this.retrievedNumber,this.retrievedString,this.product_tmpl_id,this.mrpBomLinesMadre).subscribe({
       next: (response: any) => {
         //this.modelA = response.result;
       },
