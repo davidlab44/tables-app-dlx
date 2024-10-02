@@ -14,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 import { Mix } from '../../interfaces/mix';
 import { SignupPage } from '../signup/signup';
 import { SaleOrderService } from '../../services/sale-order.service';
+import { MrpBomService } from '../../service/mrp-bom.service';
 
 @Component({
   selector: 'page-speaker-list',
@@ -76,6 +77,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     presentacion: '',
     concentracionMg: '',
     concentracionMl: '',
+    volumenFinal:[0,''],
     via: '',
   }
   soy_hr:boolean = false;
@@ -103,7 +105,28 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     private saleOrderService:SaleOrderService,
     public router: Router,
     public routerOutlet: IonRouterOutlet,
-    public toastCtrl: ToastController) {}
+    public toastCtrl: ToastController,
+    private mrpBomService:MrpBomService) {}
+
+  setVolumenFinalMg(id:number,name:string){
+    //this.line.volumenFinal[0]=id;
+    //this.line.volumenFinal[1]=name;
+    //this.line.volumenFinalName=name
+    //this.line.volumenFinalId=id
+    //voy por aqui seteando la orderLine/mix/mezcla
+  }
+
+  setVolumenFinalMl(ammount:number){
+    //this.line.volumenFinal[0]=id;
+    //this.line.volumenFinal[1]=name;
+    //this.line.volumenFinalName=name
+    //this.line.volumenFinalId=id
+    //voy por aqui seteando la orderLine/mix/mezcla
+  }
+
+  createMrpBom(){
+    //this.mrpBomService.createMrpBom
+  }
 
   david(){
     console.log("paso ",this.variantssss++)
@@ -269,7 +292,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       alert('Faltan datos importantes')
     }
   }
-
 
   setTipoDoc(id:number){
     this.patient.type=id

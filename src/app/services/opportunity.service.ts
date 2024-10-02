@@ -2,15 +2,16 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ProductData } from '../interfaces/opportunity';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OpportunityService {
 
+  private API_URL = environment.apiHost;
+
   constructor(private http: HttpClient) { }
-
-
 
   public getProducts(id:number,password:string): Observable<any> {
     const body = {
@@ -35,7 +36,7 @@ export class OpportunityService {
         ]
       }
     };
-    return this.http.post<any>('/jsonrpc', body);
+    return this.http.post<any>(this.API_URL, body);
   }
 
   public getProductTypeConsumable(id:number,password:string): Observable<any> {
@@ -62,7 +63,7 @@ export class OpportunityService {
         ]
       }
     };
-    return this.http.post<any>('/jsonrpc', body);
+    return this.http.post<any>(this.API_URL, body);
   }
 
 
@@ -89,7 +90,7 @@ export class OpportunityService {
         ]
       }
     };
-    return this.http.post<any>('/jsonrpc', body);
+    return this.http.post<any>(this.API_URL, body);
   }
 
 
@@ -116,7 +117,7 @@ export class OpportunityService {
         ]
       }
     };
-    return this.http.post<any>('/jsonrpc', body);
+    return this.http.post<any>(this.API_URL, body);
   }
 
 
@@ -143,7 +144,7 @@ export class OpportunityService {
         ]
       }
     };
-    return this.http.post<any>('/jsonrpc', body);
+    return this.http.post<any>(this.API_URL, body);
   }
 
 
@@ -170,7 +171,7 @@ export class OpportunityService {
         ]
       }
     };
-    return this.http.post<any>('/jsonrpc', body);
+    return this.http.post<any>(this.API_URL, body);
   }
 
 
@@ -195,7 +196,7 @@ export class OpportunityService {
         ]
       }
     };
-    return this.http.post<any>('/jsonrpc', body);
+    return this.http.post<any>(this.API_URL, body);
   }
 
 
@@ -223,7 +224,7 @@ export class OpportunityService {
         ]
       }
     };
-    return this.http.post<any>('/jsonrpc', body);
+    return this.http.post<any>(this.API_URL, body);
   }
 
 
