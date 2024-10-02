@@ -36,10 +36,10 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   queryText = '';
   isPatientFilled: boolean =false;
   patient:Patient={
-    name: '',
+    name: 'humberto pava',
     type: 1,
-    dni: '',
-    bed: ''
+    dni: '22214554',
+    bed: '18'
   }
   dayIndex = 0;
   segment = 'all';
@@ -69,7 +69,15 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
   mixVisibility:boolean=false;
   filteredMixes: Opportunity[] = [];
-  elementosDelPedido: Mix[] = [];
+  elementosDelPedido: any[]= [];
+  line = {
+    name: '',
+    vehiculo: '',
+    presentacion: '',
+    concentracionMg: '',
+    concentracionMl: '',
+    via: '',
+  }
   soy_hr:boolean = false;
   s:boolean = false;
   storedNumber:number =0
@@ -150,6 +158,14 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   selectedValue: number | undefined;
 
   ngOnInit() {
+    this.setSesion();
+
+
+
+    //ojo 
+    //consulta si hay draft almacenado en local Storage, si hay lo consultas y rellenas la UI del pedido copn eso   
+    //si no hay, se consulta get remote getRemoteProducts() y demas
+    
     console.log("login speaker-list.ts", localStorage.getItem('login'));
     console.log("email speaker-list.ts", localStorage.getItem('email'));
     console.log("name speaker-list.ts", localStorage.getItem('name'));
@@ -307,12 +323,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //   this.mixVisibility=false;
   // }
 
-  ionViewDidEnter() {
-    // //pendiente por comentar esto es del proyecto anterior
-    // this.confData.getSpeakers().subscribe((speakers: any[]) => {
-    //   this.speakers = speakers;
-    // });
-  }
 
   // highlightThisOpportunity(opportunity:Opportunity){
   //   this.highlightedOpportunity =opportunity;
@@ -369,18 +379,42 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       this.mix.volumen_final = this.numero2
     }
   }
+  
+
+  ionViewDidEnter() {
+    this.setSesion();
+    //this.retrieveAllData()
+    //this.setIdDeLADraftQuotation()
+    //this.retrieveMyResPartnerAsociado();
+  }
+
+  ngOnChanges(changes: any) {
+    console.log('ngOnChanges: Cambios en las propiedades de entrada:', changes);
+    alert('ngOnChanges: Cambios en las propiedades de entrada:');
+  }
+
+  draftInfo = {
+    //categoria: '',
+    servicioDomicilio: false,
+    servicioInsitu: false,
+    note: 'ahora mismo',
+    observaciones: '',
+    image_1920: ''
+  };
+
+  orderLines:any=[];
 
   enviarPedido(){
-    this.saleOrderService.getAmodelOseaPostulacionesByUser(this.retrievedNumber,this.retrievedString,this.aspiradoraResParner).subscribe({
+    this.saleOrderService.createQuotation(this.retrievedNumber,this.retrievedString,this.draftInfo,this.orderLines).subscribe({
       next: (response: any) => {
-        this.modelA = response.result;
+        //this.modelA = response.result;
       },
       error: (error: any) => {
         //alert('Error: ' + error);
         console.log('Error: ' + error);
       },
       complete: () => {
-        console.log('modelA complete',this.modelA);
+        console.log('modelA complete');
       }
     });
   }

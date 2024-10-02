@@ -7,6 +7,7 @@ import { LoginService } from '../../services/login.service';
 import { UserService } from '../../services/user.service';
 import { ResUser } from '../../interfaces/res-user';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'page-login',
@@ -17,6 +18,7 @@ export class LoginPage {
   login: UserOptions = { u: 'clienteinterno@support.io', p: 'password' };
   submitted = false;
   cleared:boolean=false
+  private API_URL = environment.apiHost;
 
   constructor(
     public userData: UserData,
@@ -93,7 +95,7 @@ export class LoginPage {
 
   async fetchUserData2(body: any): Promise<any> {
     try {
-      const response = await this.http.post<any>('/jsonrpc', body).toPromise();
+      const response = await this.http.post<any>(this.API_URL, body).toPromise();
       console.log('User Response login:', response);
       if (response && response.result[0].name) {
         localStorage.setItem('storedNumber', response.result[0].id.toString());
