@@ -440,7 +440,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
 
   goToDraftList(){
-    
+    this.router.navigateByUrl('/app/tabs/map');
   }
 
 }
@@ -509,16 +509,16 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
 
   // enviarPedido(){
-  //   // this.saleOrderService.createQuotation(this.retrievedNumber,this.retrievedString,this.draftInfo,this.orderLines).subscribe({
-  //   //   next: (response: any) => {
-  //   //     //this.modelA = response.result;
-  //   //   },
-  //   //   error: (error: any) => {
-  //   //     //alert('Error: ' + error);
-  //   //     console.log('Error: ' + error);
-  //   //   },
-  //   //   complete: () => {
-  //   //     console.log('modelA complete');
-  //   //   }
-  //   // });
+  //   this.saleOrderService.createQuotation(this.retrievedNumber,this.retrievedString,this.draftInfo,this.orderLines).subscribe({
+  //     next: (response: any) => {
+  //       //this.modelA = response.result;
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       console.log('modelA complete');
+  //     }
+  //   });
   // }

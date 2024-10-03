@@ -195,8 +195,7 @@ export class SaleOrderService {
           "search_read",
           [[["state", "=", "draft"]]],
           {"fields": ["id", "name", "partner_id", "user_id", "note", "amount_total", "order_line",
-          "violet_score_salesperson", "violet_review_salesperson", "violet_review_client", 
-          "violet_image_1920", "violet_is_delivery", "violet_is_insitu", "violet_quotation_note" ]}
+          "patient_name", "patient_type_document", "patient_dni", "patient_area" ]}
         ]
       },
       "id": 1

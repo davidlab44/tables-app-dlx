@@ -1,22 +1,77 @@
 import { Component, ElementRef, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { ConferenceData } from '../../providers/conference-data';
-import { Platform } from '@ionic/angular';
+import { Platform, ViewDidEnter, ViewWillLeave } from '@ionic/angular';
 import { DOCUMENT} from '@angular/common';
 
 import { darkStyle } from './map-dark-style';
+import { SaleOrderService } from '../../services/sale-order.service';
+import { Router } from '@angular/router';
+import { AlertController, IonList, IonRouterOutlet, LoadingController, ModalController, ToastController, Config } from '@ionic/angular';
+
 
 @Component({
   selector: 'page-map',
   templateUrl: 'map.html',
   styleUrls: ['./map.scss']
 })
-export class MapPage implements AfterViewInit {
+export class MapPage implements ViewDidEnter,AfterViewInit {
   @ViewChild('mapCanvas', { static: true }) mapElement: ElementRef;
+
+  storedObject:any;
+  drafts: any[] = [];
+  ios=false
     
-  constructor(){}
+  constructor(private saleOrderService:SaleOrderService, public router: Router,
+    public routerOutlet: IonRouterOutlet
+    ){}
+
+  ngOnInit() {
+    this.setSesion();
+  }
+
+  ionViewDidEnter() {
+    this.setSesion();
+    this.getDrafts()
+  }
 
   ngAfterViewInit(): void {
+    console.log('ngAfterViewInit lifecycle');
+    //this.setSesion();
     // throw new Error('Method not implemented.');
+  }
+
+  getDrafts(){
+    this.saleOrderService.getDrafts(this.storedObject.id,this.storedObject.string).subscribe({
+      next: (response: any) => {
+        this.drafts=response.result;
+        console.log('getDrafts ',this.drafts);
+
+        //this.modelA = response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        console.log('getDrafts complete');
+      }
+    });
+  }
+
+
+  //Common
+  setSesion(){
+    const storedObject = localStorage.getItem('myObjectKey');
+    if (storedObject) {
+      const myObject = JSON.parse(storedObject);
+      console.log(myObject);
+      this.storedObject=myObject;
+      console.log('stored Object',this.storedObject)
+    }
+    if(this.storedObject.id>0,this.storedObject.string.length>0){
+    }else{
+      this.router.navigateByUrl('/login');
+    }
   }
 
 }
