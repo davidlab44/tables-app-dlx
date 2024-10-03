@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ProductData } from '../interfaces/opportunity';
 import { environment } from '../../environments/environment';
+import { Patient } from '../interfaces/patient';
 
 @Injectable({
   providedIn: 'root'
@@ -66,7 +67,7 @@ export class SaleOrderService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
-  public createQuotation(number:number,string:string,hightlightedOportunity:any,orderLine: any): Observable<any> {
+  public createQuotation(number:number,string:string,patient:Patient,orderLine: any): Observable<any> {
     //Importante: cuando creo la oportunidad le pongo que el salesperson (o sea field 'use_id') es 2 (que es lmi usuario administrador , 
     //esto tiene un proposito , cuando voy a mostrar en la interfaz de usuario las elegidas yo valido si es diferente de 1 , voalaaa es porque esa es la elegida 
     // quiere decir que ese cam,po 'user_id'  se modifico
@@ -78,7 +79,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",   // Reemplaza con tu base de datos
+          "vic",   // Reemplaza con tu base de datos
           number,
           string, // Reemplaza con tu contraseña
           "sale.order", // Modelo de Odoo para cotizaciones
@@ -86,14 +87,20 @@ export class SaleOrderService {
           [
             {
               "partner_id": number,  // ID del cliente.
-              "user_id": 2,  // TEMP salesman / aspiradora
-                                 //para agregar salesperson => en la siguiente linea agrega "user_id": 5,   user_id es el id del salesperson (la persona que va a ejecutar el servicio)
-              "violet_image_1920":hightlightedOportunity.image_1920, 
-              "violet_is_delivery":hightlightedOportunity.servicioDomicilio, 
-              "violet_is_insitu":hightlightedOportunity.servicioInsitu, 
-              "violet_quotation_note":hightlightedOportunity.observaciones,
-              "note":hightlightedOportunity.note,
-              "order_line": orderLine
+              "user_id": 2,  //user_id es el id del salesperson
+              "patient_name":patient.name, 
+              "patient_type_document":patient.type, 
+              "patient_dni":patient.name, 
+              "patient_area":patient.bed,
+              "order_line": [
+                [
+                  0, 0, {
+                    "product_id": 1,     // ID del producto
+                    "product_uom_qty": 2, // Cantidad
+                    "price_unit": 100.00  // Precio unitario
+                  }
+                ]
+              ]
             }
           ],
           {
@@ -105,7 +112,7 @@ export class SaleOrderService {
       },
       "id": 1
     };
-    console.log('oportunidad que se creara dvd: ',body)
+    console.log('draft que se creara dvd: ',body)
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }

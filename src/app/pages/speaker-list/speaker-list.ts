@@ -42,6 +42,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     dni: '22214554',
     bed: '18'
   }
+  orderLines:any=[];
   dayIndex = 0;
   segment = 'all';
   excludeTracks: any = [];
@@ -128,15 +129,13 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   selectedValue: number | undefined;
 
   ngOnInit() {
+    localStorage.setItem('storedNumber','2')
+    localStorage.setItem('storedString','LAfacil123-.-')
     this.setSesion();
-
+    //TADA
     //ojo 
     //consulta si hay draft almacenado en local Storage, si hay lo consultas y rellenas la UI del pedido copn eso   
     //si no hay, se consulta get remote getRemoteProducts() y demas
-    
-    console.log("login speaker-list.ts", localStorage.getItem('login'));
-    console.log("email speaker-list.ts", localStorage.getItem('email'));
-    console.log("name speaker-list.ts", localStorage.getItem('name'));
     this.getRemoteProducts();
   }
 
@@ -148,15 +147,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     console.log('ngOnChanges: Cambios en las propiedades de entrada:', changes);
     alert('ngOnChanges: Cambios en las propiedades de entrada:');
   }
-
-
-
-
-
-
-
-
-
 
   //draft
   // Crear la draft
@@ -181,7 +171,39 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     { "id": 5, "name": "Otro" },
   ];
 
-  // update ddraft details
+  setPatient(){
+    if(this.patient.name.length>2 && this.patient.dni.length>1){
+      this.isPatientFilled =true;
+      this.createDraft();
+    }else{
+      alert('Faltan datos importantes')
+    }
+  }
+
+  setTipoDoc(id:number){
+    this.patient.type=id
+  }
+
+  createDraft(){
+    this.saleOrderService.createQuotation(this.retrievedNumber,this.retrievedString,this.patient,this.orderLines).subscribe({
+      next: (response: any) => {
+        console.log('draft response',response);
+
+        //this.modelA = response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        console.log('modelA complete');
+      }
+    });
+  }
+
+
+
+  // update draft details
   agregarElementoAlPedido(){
     console.log("elementosdelpedido length", this.elementosDelPedido.length)
     this.elementosModificados = this.elementosDelPedido.filter(item => item.id == this.mix.id);
@@ -212,11 +234,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
 
 
-
-
-
-
-
   agregarelementoalpedido2(mix:Mix){
     console.log("elemento para agregar al pedido es mixesDelPedido2", mix)
     this.mix=mix
@@ -224,17 +241,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     //console.log("lista de mixesDelPedido", this.elementosDelPedido)
   }
 
-  setPatient(){
-    if(this.patient.name.length>2 && this.patient.dni.length>1){
-      this.isPatientFilled =true;
-    }else{
-      alert('Faltan datos importantes')
-    }
-  }
 
-  setTipoDoc(id:number){
-    this.patient.type=id
-  }
 
 
   
@@ -278,17 +285,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
 
 
-
-
-
   //==================================== create mrpBom
-
-
-
-  volumenesFinales = [
-    { "id": 1, "name": "mL" },
-    { "id": 2, "name": "UI" }
-  ]; 
+  // volumenesFinales = [
+  //   { "id": 1, "name": "mL" },
+  //   { "id": 2, "name": "UI" }
+  // ];
 
   baseNameCants = [
     { "id": 1, "name": "1" },
@@ -362,30 +363,20 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
 
 
-  draftInfo = {
-    servicioDomicilio: false,
-    servicioInsitu: false,
-    note: 'ahora mismo',
-    observaciones: '',
-    image_1920: ''
-  };
-
-  orderLines:any=[];
-
-  enviarPedido(){
-    this.saleOrderService.createQuotation(this.retrievedNumber,this.retrievedString,this.draftInfo,this.orderLines).subscribe({
-      next: (response: any) => {
-        //this.modelA = response.result;
-      },
-      error: (error: any) => {
-        //alert('Error: ' + error);
-        console.log('Error: ' + error);
-      },
-      complete: () => {
-        console.log('modelA complete');
-      }
-    });
-  }
+  // enviarPedido(){
+  //   // this.saleOrderService.createQuotation(this.retrievedNumber,this.retrievedString,this.draftInfo,this.orderLines).subscribe({
+  //   //   next: (response: any) => {
+  //   //     //this.modelA = response.result;
+  //   //   },
+  //   //   error: (error: any) => {
+  //   //     //alert('Error: ' + error);
+  //   //     console.log('Error: ' + error);
+  //   //   },
+  //   //   complete: () => {
+  //   //     console.log('modelA complete');
+  //   //   }
+  //   // });
+  // }
 
 
   //common
