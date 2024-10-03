@@ -23,7 +23,7 @@ export class UserService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-              "violet",
+              environment.db,
               id,
               p,
               "res.users",
@@ -48,7 +48,7 @@ export class UserService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-              "violet",
+              environment.db,
               id,
               p,
               "res.users",
@@ -70,7 +70,7 @@ export class UserService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",
+          environment.db,
           id,
           p,
           "res.partner",
@@ -96,7 +96,7 @@ export class UserService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",       // Database name
+          environment.db,       // Database name
           id,            // User ID
           p,        // User password
           "res.users",            // Model name
@@ -122,7 +122,7 @@ export class UserService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",
+          environment.db,
           number,
           string,
           "res.users",
@@ -147,7 +147,7 @@ export class UserService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-              "violet",
+              environment.db,
               2,
               "LAfacil123-.-",
               "res.partner",

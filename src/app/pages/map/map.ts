@@ -12,15 +12,23 @@ import { darkStyle } from './map-dark-style';
 })
 export class MapPage implements AfterViewInit {
   @ViewChild('mapCanvas', { static: true }) mapElement: ElementRef;
+    
+  constructor(){}
 
-  constructor(
-    @Inject(DOCUMENT) private doc: Document,
-    public confData: ConferenceData,
-    public platform: Platform) {}
+  ngAfterViewInit(): void {
+    // throw new Error('Method not implemented.');
+  }
 
-    async ngAfterViewInit() {
-      console.log();
-    }
+}
+
+  // constructor(
+  //   @Inject(DOCUMENT) private doc: Document,
+  //   public confData: ConferenceData,
+  //   public platform: Platform) {}
+
+  //   async ngAfterViewInit() {
+  //     console.log();
+  //   }
 
 //   async ngAfterViewInit() {
 //     const appEl = this.doc.querySelector('ion-app');
@@ -107,5 +115,5 @@ export class MapPage implements AfterViewInit {
 //       }
 //     };
 //   });
-}
+
 

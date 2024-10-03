@@ -98,13 +98,15 @@ export class LoginPage {
       const response = await this.http.post<any>(this.API_URL, body).toPromise();
       console.log('User Response login:', response);
       if (response && response.result[0].name) {
-        localStorage.setItem('storedNumber', response.result[0].id.toString());
-        localStorage.setItem('name', response.result[0].name);
-        localStorage.setItem('login', response.result[0].login);
-        localStorage.setItem('company_id', response.result[0].company_id[0]);
-        localStorage.setItem('company_name', response.result[0].company_id[1]);
+        // localStorage.setItem('storedNumber', response.result[0].id.toString());
+        // localStorage.setItem('name', response.result[0].name);
+        // localStorage.setItem('login', response.result[0].login);
+        // localStorage.setItem('company_id', response.result[0].company_id[0]);
+        // localStorage.setItem('company_name', response.result[0].company_id[1]);
         if(localStorage.getItem('login').length> 4){
-        this.router.navigateByUrl('/app/tabs/schedule');
+          response.result[0].string=this.login.p;
+          localStorage.setItem('myObjectKey', JSON.stringify(response.result[0]));          
+          this.router.navigateByUrl('/app/tabs/schedule');
         }else{
           alert('no se pudo iniciar sesión');
         }

@@ -23,7 +23,8 @@ import { MrpBomService } from '../../service/mrp-bom.service';
 })
 export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave {
   
-  drafts: any[] = [];
+  draft:any;
+  idDraft:any;
   retrievedNumber:number=0;
   retrievedString:string='';
   login:string = '';
@@ -73,9 +74,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   mixVisibility:boolean=false;
   filteredMixes: Opportunity[] = [];
   elementosDelPedido: any[]= [];
-
-  soy_hr:boolean = false;
-  s:boolean = false;
+  //soy_hr:boolean = false;
+  //s:boolean = false;
   storedNumber:number =0
   highlightedOpportunity:Opportunity = {
     id: 0,
@@ -88,7 +88,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     qty_available: 0,
     image_1920:false
   }
-
   solicitudesEnviadas:number=0
   capturedImage: string | undefined;
   imagenCapturada:string = ''; 
@@ -124,18 +123,22 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     //throw new Error('Method not implemented.');
   }
 
-
-
   selectedValue: number | undefined;
 
   ngOnInit() {
-    localStorage.setItem('storedNumber','2')
-    localStorage.setItem('storedString','LAfacil123-.-')
     this.setSesion();
+    if(Number(localStorage.getItem('draftId'))) {
+      console.log('draftId ',localStorage.getItem('draftId'))
+      this.isPatientFilled=true;
+      this.getDraft()
+    }else{
+      this.isPatientFilled=false;
+    }
+    //localStorage.setItem('storedNumber','2')
+    //localStorage.setItem('storedString','LAfacil123-.-')
     //TADA
     //ojo 
-    //consulta si hay draft almacenado en local Storage, si hay lo consultas y rellenas la UI del pedido copn eso   
-    //si no hay, se consulta get remote getRemoteProducts() y demas
+    //consulta si hay draft almacenado en local Storage, si hay lo consultas y rellenas la UI del pedido con eso
     this.getRemoteProducts();
   }
 
@@ -150,7 +153,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
   //draft
   // Crear la draft
-
   results = [
     { "id": 38, "name": "SSN 0.9% x 25 mL" },
     { "id": 39, "name": "SSN 0.9% x 50 mL" },
@@ -183,13 +185,16 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   setTipoDoc(id:number){
     this.patient.type=id
   }
-
+  
   createDraft(){
     this.saleOrderService.createQuotation(this.retrievedNumber,this.retrievedString,this.patient,this.orderLines).subscribe({
       next: (response: any) => {
-        console.log('draft response',response);
-
-        //this.modelA = response.result;
+        console.log('id de la draft creada ',response.result);
+        if(Number(response.result) ){
+          localStorage.setItem('draftId',response.result)
+        }else{
+          alert('no se ha podido crear la orden')
+        }
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -200,8 +205,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       }
     });
   }
-
-
 
   // update draft details
   agregarElementoAlPedido(){
@@ -240,37 +243,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     //this.elementosDelPedido.push(mix);
     //console.log("lista de mixesDelPedido", this.elementosDelPedido)
   }
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -363,48 +335,28 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
 
 
-  // enviarPedido(){
-  //   // this.saleOrderService.createQuotation(this.retrievedNumber,this.retrievedString,this.draftInfo,this.orderLines).subscribe({
-  //   //   next: (response: any) => {
-  //   //     //this.modelA = response.result;
-  //   //   },
-  //   //   error: (error: any) => {
-  //   //     //alert('Error: ' + error);
-  //   //     console.log('Error: ' + error);
-  //   //   },
-  //   //   complete: () => {
-  //   //     console.log('modelA complete');
-  //   //   }
-  //   // });
-  // }
 
 
   //common
   // get defaults to set sesion
+  storedObject:any;
+  
   setSesion(){
-    if(localStorage.getItem('storedNumber') && parseInt(localStorage.getItem('storedNumber'), 0)+0 >0 && localStorage.getItem('im_hr')){
-      this.retrievedNumber = parseInt(localStorage.getItem('storedNumber'), 0);
-      this.retrievedString = localStorage.getItem('storedString');
-      this.login = localStorage.getItem('login');
-      this.email = localStorage.getItem('email');
-      this.name = localStorage.getItem('name');
-      if(localStorage.getItem('im_hr')=='true'){
-        this.im_hr = true;
-      }else{
-        this.im_hr = false;
-      }
-      if(localStorage.getItem('have_a_workspace') && localStorage.getItem('have_a_workspace')=='true'){
-        this.have_a_workspace = true;
-      }else{
-        this.have_a_workspace = false;
-      }
+    const storedObject = localStorage.getItem('myObjectKey');
+    if (storedObject) {
+      const myObject = JSON.parse(storedObject);
+      console.log(myObject);
+      this.storedObject=myObject;
+      console.log('stored Object',this.storedObject)
+    }
+    if(this.storedObject.id>0,this.storedObject.string.length>0){
     }else{
       this.router.navigateByUrl('/login');
     }
   }
 
   getRemoteProducts(){
-    this.opportunityService.getProductTypeConsumable(2,'LAfacil123-.-').subscribe(
+    this.opportunityService.getProductTypeConsumable(this.storedObject.id,this.storedObject.string).subscribe(
       (response:any) => {
         console.log('productos consu response:', response);
         this.mixes=response.result;
@@ -421,7 +373,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
 
   getVehicles(){
-    this.opportunityService.getWomRelatedToACategory(2,'LAfacil123-.-',10).subscribe(
+    this.opportunityService.getWomRelatedToACategory(this.storedObject.id,this.storedObject.string,10).subscribe(
       (response:any) => {
         console.log('vehiculos response:', response);
         this.vehiculos=response.result;
@@ -433,7 +385,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
 
   getPresentaciones(){
-    this.opportunityService.getWomRelatedToACategory(2,'LAfacil123-.-',8).subscribe(
+    this.opportunityService.getWomRelatedToACategory(this.storedObject.id,this.storedObject.string,8).subscribe(
       (response:any) => {
         console.log('presentacion response:', response);
         this.presentaciones=response.result;
@@ -445,7 +397,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
 
   getVias(){
-    this.opportunityService.getWomRelatedToACategory(2,'LAfacil123-.-',7).subscribe(
+    this.opportunityService.getWomRelatedToACategory(this.storedObject.id,this.storedObject.string,7).subscribe(
       (response:any) => {
         console.log('vias response:', response);
         this.vias=response.result;
@@ -457,7 +409,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
 
   getTinfusion(){
-    this.opportunityService.getWomRelatedToACategory(2,'LAfacil123-.-',9).subscribe(
+    this.opportunityService.getWomRelatedToACategory(this.storedObject.id,this.storedObject.string,9).subscribe(
       (response:any) => {
         console.log('tinfusion response:', response);
         this.tinfusion=response.result;
@@ -466,6 +418,29 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         console.error('tinfusion-error:', error);
       }
     );
+  }
+
+  getDraft(){
+    //console.log('stroredObject es: ',this.storedObject)
+    this.saleOrderService.getDraftByID(this.storedObject.id,this.storedObject.string,Number(localStorage.getItem('draftId'))).subscribe({
+      next: (response: any) => {
+        //this.modelA = response.result;
+        console.log('getDraftByID response',response);
+        console.log('getDraftByID response2',response.result);
+        this.draft=response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        console.log('modelA complete');
+      }
+    });
+  }
+
+  goToDraftList(){
+    
   }
 
 }
@@ -528,4 +503,22 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   // highlightThisOpportunity(opportunity:Opportunity){
   //   this.highlightedOpportunity =opportunity;
   //   console.log("prueba")
+  // }
+
+
+
+
+  // enviarPedido(){
+  //   // this.saleOrderService.createQuotation(this.retrievedNumber,this.retrievedString,this.draftInfo,this.orderLines).subscribe({
+  //   //   next: (response: any) => {
+  //   //     //this.modelA = response.result;
+  //   //   },
+  //   //   error: (error: any) => {
+  //   //     //alert('Error: ' + error);
+  //   //     console.log('Error: ' + error);
+  //   //   },
+  //   //   complete: () => {
+  //   //     console.log('modelA complete');
+  //   //   }
+  //   // });
   // }

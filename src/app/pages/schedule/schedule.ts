@@ -144,11 +144,12 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   }
 
   ionViewDidEnter() {
-    console.log('ionViewDidEnter');
-    if(this.s == false){
-      alert('fuera!')
-      //this.router.navigateByUrl('/login');
-    }
+    this.setSesion();
+    // console.log('ionViewDidEnter');
+    // if(this.s == false){
+    //   alert('fuera!')
+    //   //this.router.navigateByUrl('/login');
+    // }
   }
 
   ionViewWillLeave() {
@@ -159,7 +160,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   }
 
   ngDoCheck() {
-    this.setSesion();
+    //this.setSesion();
   }
 
   aplicar(){
@@ -178,16 +179,37 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     this.solicitudesEnviadas++
   }
 
+  storedObject:any;
+
   setSesion(){
-    if(parseInt(localStorage.getItem('storedNumber'), 0)>0){
-      this.storedNumber = parseInt(localStorage.getItem('storedNumber'), 0);
-      this.login = localStorage.getItem('login');
-      this.name = localStorage.getItem('name');
-      this.cid = localStorage.getItem('company_id');
-      this.cname = localStorage.getItem('company_name');
-      this.s=true;
+    const storedObject = localStorage.getItem('myObjectKey');
+    if (storedObject) {
+      const myObject = JSON.parse(storedObject);
+      
+      console.log(myObject);
+      this.storedObject=myObject;
+      console.log('stored Object',this.storedObject)
+    }
+    
+
+    if(localStorage.getItem('storedNumber') && parseInt(localStorage.getItem('storedNumber'), 0)+0 >0){
+      // this.retrievedNumber = parseInt(localStorage.getItem('storedNumber'), 0);
+      // this.retrievedString = localStorage.getItem('storedString');
+      // this.login = localStorage.getItem('login');
+      // this.email = localStorage.getItem('email');
+      // this.name = localStorage.getItem('name');
+      // if(localStorage.getItem('im_hr')=='true'){
+      //   this.im_hr = true;
+      // }else{
+      //   this.im_hr = false;
+      // }
+      // if(localStorage.getItem('have_a_workspace') && localStorage.getItem('have_a_workspace')=='true'){
+      //   this.have_a_workspace = true;
+      // }else{
+      //   this.have_a_workspace = false;
+      // }
     }else{
-      this.s=false
+      //this.router.navigateByUrl('/login');
     }
   }
 

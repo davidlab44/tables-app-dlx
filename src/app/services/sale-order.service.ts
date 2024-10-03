@@ -11,6 +11,7 @@ import { Patient } from '../interfaces/patient';
 export class SaleOrderService {
 
   private API_URL = environment.apiHost;
+  private db = environment.apiHost;
 
   constructor(private http: HttpClient) { }
 
@@ -22,7 +23,7 @@ export class SaleOrderService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-              "violet",
+              environment.db,
               number,
               string,
               "product.product",
@@ -44,7 +45,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",   // Replace with your database name
+          environment.db,   // Replace with your database name
           2,
           "LAfacil123-.-", // Password (replace with your password)
           "product.product", // Odoo model
@@ -92,15 +93,7 @@ export class SaleOrderService {
               "patient_type_document":patient.type, 
               "patient_dni":patient.name, 
               "patient_area":patient.bed,
-              "order_line": [
-                [
-                  0, 0, {
-                    "product_id": 1,     // ID del producto
-                    "product_uom_qty": 2, // Cantidad
-                    "price_unit": 100.00  // Precio unitario
-                  }
-                ]
-              ]
+              "order_line": orderLine
             }
           ],
           {
@@ -112,7 +105,7 @@ export class SaleOrderService {
       },
       "id": 1
     };
-    console.log('draft que se creara dvd: ',body)
+    console.log('oportunidad que se creara dvd: ',body)
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }
@@ -140,7 +133,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",   // Replace with your database name
+          environment.db,   // Replace with your database name
           number,     // Replace with your user ID
           string,     // Replace with your password
           "sale.order", // Odoo model for quotations
@@ -168,7 +161,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",       // Replace with your database name
+          environment.db,       // Replace with your database name
           number,              // Replace with the user ID
           string, // Replace with your password
           "sale.order",   // Odoo model for quotations
@@ -195,7 +188,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",
+          environment.db,
           number,
           string,
           "sale.order",
@@ -212,6 +205,34 @@ export class SaleOrderService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
+
+  public getDraftByID(number:number,string:string,draftId:number): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          environment.db,
+          number,
+          string,
+          "sale.order",
+          "search_read",
+          [[["id", "=", draftId]]],
+          {"fields": ["id", "name", "partner_id", "user_id", "note", "amount_total", "order_line",
+          "patient_name", "patient_type_document", "patient_dni", "patient_area" 
+          ]}
+        ]
+      },
+      "id": 1
+    };
+    console.log("getDraftByID que se consultara: ",body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+
   public getOrderLineDetails(number:number,string:string,orderLineIds: number[]): Observable<any> {
     const body = {
       jsonrpc: "2.0",
@@ -220,7 +241,7 @@ export class SaleOrderService {
         service: "object",
         method: "execute_kw",
         args: [
-          "violet",
+          environment.db,
           number,
           string,
           "sale.order.line",
@@ -243,7 +264,7 @@ export class SaleOrderService {
         service: "object",
         method: "execute_kw",
         args: [
-          "violet",
+          environment.db,
            number,
            string,
           "sale.order.line",
@@ -267,7 +288,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",
+          environment.db,
           number,
           string,
           "sale.order",
@@ -303,7 +324,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",        // Nombre de la base de datos
+          environment.db,        // Nombre de la base de datos
           number,               // ID del usuario
           string, // Contraseña
           "a",            // Modelo
@@ -335,7 +356,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",        // Nombre de la base de datos
+          environment.db,        // Nombre de la base de datos
           number,               // ID del usuario
           string, // Contraseña
           "a",            // Modelo
@@ -362,7 +383,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",        // Nombre de la base de datos
+          environment.db,        // Nombre de la base de datos
           number,               // ID del usuario
           string, // Contraseña
           "a",            // Modelo
@@ -387,7 +408,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",        // Nombre de la base de datos
+          environment.db,        // Nombre de la base de datos
           number,               // ID del usuario
           string, // Contraseña
           "a",            // Modelo
@@ -412,7 +433,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",        // Nombre de la base de datos
+          environment.db,        // Nombre de la base de datos
           number,               // ID del usuario
           string, // Contraseña
           "a",            // Modelo
@@ -437,7 +458,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",        // Nombre de la base de datos
+          environment.db,        // Nombre de la base de datos
           number,               // ID del usuario
           string, // Contraseña
           "a",            // Modelo
@@ -460,7 +481,7 @@ export class SaleOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",
+          environment.db,
           number,
           string,
           "sale.order",

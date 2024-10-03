@@ -249,7 +249,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",   // Replace with your database name
+          environment.db,   // Replace with your database name
           2,
           "LAfacil123-.-", // Password (replace with your password)
           "product.product", // Odoo model
