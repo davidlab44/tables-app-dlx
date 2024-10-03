@@ -15,6 +15,7 @@ import { Mix } from '../../interfaces/mix';
 import { SignupPage } from '../signup/signup';
 import { SaleOrderService } from '../../services/sale-order.service';
 import { MrpBomService } from '../../service/mrp-bom.service';
+import { GranService } from '../../services/gran.service';
 
 @Component({
   selector: 'page-speaker-list',
@@ -25,8 +26,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   
   draft:any;
   idDraft:any;
-  retrievedNumber:number=0;
-  retrievedString:string='';
+  // retrievedNumber:number=0;
+  // retrievedString:string='';
   login:string = '';
   email:string = '';
   name:string = '';
@@ -92,7 +93,9 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   capturedImage: string | undefined;
   imagenCapturada:string = ''; 
   variantssss:number =0;
-  elementosModificados:Mix[]=[]
+  elementosModificados:Mix[]=[];
+  granId:number=0;
+  old:boolean=false;
 
   constructor(public confData: ConferenceData,
     private opportunityService: OpportunityService,
@@ -100,7 +103,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     public router: Router,
     public routerOutlet: IonRouterOutlet,
     public toastCtrl: ToastController,
-    private mrpBomService:MrpBomService) {}
+    private mrpBomService:MrpBomService,
+    private granService:GranService) {}
 
   
   filterProducts(event: KeyboardEvent){
@@ -176,7 +180,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   setPatient(){
     if(this.patient.name.length>2 && this.patient.dni.length>1){
       this.isPatientFilled =true;
-      this.createDraft();
+      this.createGran();
     }else{
       alert('Faltan datos importantes')
     }
@@ -185,9 +189,33 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   setTipoDoc(id:number){
     this.patient.type=id
   }
+
+  createGran(){
+    this.granService.createGran(this.storedObject.id,this.storedObject.string).subscribe({
+      next: (response: any) => {
+        console.log('id de la gran creada ',response.result);
+        this.granId=response.result.id;
+        console.log('id pure de la gran creada ',this.granId);
+
+        this.createDraft()
+        // if(Number(response.result) ){
+        //   localStorage.setItem('draftId',response.result)
+        // }else{
+        //   alert('no se ha podido crear la orden')
+        // }
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        console.log('gran complete');
+      }
+    });
+  }
   
   createDraft(){
-    this.saleOrderService.createQuotation(this.retrievedNumber,this.retrievedString,this.patient,this.orderLines).subscribe({
+    this.saleOrderService.createQuotation(this.storedObject.id,this.storedObject.string,this.patient,this.orderLines).subscribe({
       next: (response: any) => {
         console.log('id de la draft creada ',response.result);
         if(Number(response.result) ){
@@ -333,8 +361,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       this.concentracionMl.product_uom_qty = Number(this.numeroMl);
     }
   }
-
-
 
 
   //common
