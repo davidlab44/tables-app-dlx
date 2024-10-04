@@ -36,8 +36,8 @@
         </ion-item>
         <div size="6" size-md="6" style="height:150px;overflow:hidden;">
           <div *ngFor="let mix of filteredMixes">
-              <span *ngIf="mix.id==selectedProductToHighlight" style="font-size:11px;z-index:999;cursor:pointer;color: #f71818;width:100%;" (click)="agregarelementoalpedido2(mix)">{{mix.name}}</span>
-              <span *ngIf="mix.id!=selectedProductToHighlight" style="font-size:11px;z-index:999;cursor:pointer;" (click)="highlightProduct(mix)">{{mix.name}}</span>
+              <span *ngIf="mix.id==selectedProduct.id" style="font-size:11px;z-index:999;cursor:pointer;color: #f71818;width:100%;" (click)="agregarelementoalpedido2(mix)">{{mix.name}}</span>
+              <span *ngIf="mix.id!=selectedProduct.id" style="font-size:11px;z-index:999;cursor:pointer;" (click)="highlightProduct(mix)">{{mix.name}}</span>
           </div>
         </div>
         <form (ngSubmit)="createMrpBomHelper()" style="width:100%;">
@@ -47,11 +47,16 @@
                 <ion-grid>
                   <ion-row>
                     <ion-col size="3">
-                      <ion-select name="baseName" placeholder="Cant.">
-                        <ion-select-option *ngFor="let bnc of baseNameCants" [value]="bnc.id" (click)="setBaseNameCants(bnc.id)" style="font-size:11px;">
-                          {{ bnc.name }}
+                      <ion-select name="baseName" placeholder="Cant." (ionChange)="fillCantidad($event)" style="font-size: 11px;">
+                        <ion-select-option *ngFor="let bnc of baseNameCants" [value]="bnc.id">
+                            {{ bnc.name }}
                         </ion-select-option>
                       </ion-select>
+                      <!-- <ion-select name="baseName" placeholder="Cant.">
+                        <ion-select-option *ngFor="let bnc of baseNameCants" [value]="bnc.id" (click)="fillCantidad(bnc.id)" style="font-size:11px;">
+                          {{ bnc.name }}
+                        </ion-select-option>
+                      </ion-select> -->
                     </ion-col>
                     <ion-col size="5">
                       <ion-select (ionChange)="onItemSelected($event, 267)" name="presentacion" placeholder="Presentacion" interface="popover">
