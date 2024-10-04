@@ -188,12 +188,9 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
 
 
-
-
-  //==================================
-  // GranDraft
-  // Crear la GranDraft
-  //==================================
+  //===============================
+  // asignaciones
+  //===============================
   setPatient(){
     if(this.patient.name.length>2 && this.patient.dni.length>1){
       this.isPatientFilled =true;
@@ -206,6 +203,40 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   setTipoDoc(id:number){
     this.patient.type=id
   }
+
+  clear(){
+    this.bom={
+      id: 0,
+      name: '',
+      description: '',
+      create_uid: [0, ''],
+      categ_id: [0, ''],
+      default_code: false,
+      list_price: 0,
+      qty_available: 0,
+      image_1920: false,
+      presentacion: 0,
+      via_de_administracion:0,
+      vehicle: 0,
+      volumen_final: 0,
+      concentracion_mg: 0
+    }
+    this.selectedProductToHighlight=0;
+  }
+
+
+  highlightProduct(mix:Mix){
+  }
+
+
+
+
+
+
+  //==================================
+  // GranDraft
+  // Crear la GranDraft
+  //==================================
 
   createGran(){
     this.granService.createGran(this.storedObject.id,this.storedObject.string).subscribe({
@@ -245,42 +276,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
-  clear(){
-    this.bom={
-      id: 0,
-      name: '',
-      description: '',
-      create_uid: [0, ''],
-      categ_id: [0, ''],
-      default_code: false,
-      list_price: 0,
-      qty_available: 0,
-      image_1920: false,
-      presentacion: 0,
-      via_de_administracion:0,
-      vehicle: 0,
-      volumen_final: 0,
-      concentracion_mg: 0
-    }
-    this.selectedProductToHighlight=0;
-  }
-
-  agregarelementoalpedido2(bom:Mix){
-    console.log("elemento para agregar al pedido es mixesDelPedido2", bom)
-    //se setea el nombre
-    // se setea la Bom 
-    //se manda a actualizar todo usando los metodos que ya existen 
-    //or organizando los metodos de acuerdo a su funcionalidad
-    this.bom=bom;
-    this.selectedProductToHighlight=bom.id;
-    //create bom
-    //this.elementosDelPedido.push(mix);
-    //console.log("lista de mixesDelPedido", this.elementosDelPedido)
-  }
-
-
-
-
 
 
 
@@ -294,6 +289,23 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //==================================== 
   //create mrpBom
   //====================================
+
+  createMrpBomHelper(){
+    //1. pregunta si el id de la draftEditing es 0 , 
+    // si es zero se crea una nueva (con datos del paciente, registro en draft details....)
+    // si es mayor que zero 
+      //si editing es true => elimina la BOM que esta creada  para este producto en el modelo mrp_bom y mrp_bom_detalles |  y despues que hagas eso crea esta nueva Bom con su respesctivo idProduct y sus detalles 
+      //se !editing | crea la Bom y | agrega este producto  a los detalles de la esta draft (toma el id de la draft que te pasaron) 
+
+
+    //##########################################################################################
+    //##########################################################################################
+    // 1-peticion => se setea el nombre en draft
+    // 1 peticion => se crea/actualiza  o elimina/crea la Bom 
+    // todo usando los metodos que ya existen 
+    //this.bom = 
+    //this.selectedProductToHighlight=bom.id;
+  }
 
   onItemSelected(event: any,product_util_id:number): void {
     this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
@@ -338,7 +350,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //   });
   // }
 
-  crearMrpBom(){
+  createMrpBom(){
     this.product_tmpl_id=39
     this.mrpBomService.createMrpBom(this.storedObject.id,this.storedObject.string,this.product_tmpl_id,this.mrpBomLinesMadre).subscribe({
       next: (response: any) => {
@@ -355,9 +367,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       }
     });
   }
-
-
-
 
   // agregarProductoAlaDraft(product_tmpl_id:number){
   //   this.saleOrderService.addSaleOrderLine(this.storedObject.id,this.storedObject.string,product_tmpl_id,this.mrpBomLinesMadre).subscribe({
@@ -408,6 +417,12 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //     }
   //   });
   // }
+
+
+
+
+
+
 
 
 

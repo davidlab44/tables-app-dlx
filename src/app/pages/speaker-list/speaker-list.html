@@ -37,10 +37,10 @@
         <div size="6" size-md="6" style="height:150px;overflow:hidden;">
           <div *ngFor="let mix of filteredMixes">
               <span *ngIf="mix.id==selectedProductToHighlight" style="font-size:11px;z-index:999;cursor:pointer;color: #f71818;width:100%;" (click)="agregarelementoalpedido2(mix)">{{mix.name}}</span>
-              <span *ngIf="mix.id!=selectedProductToHighlight" style="font-size:11px;z-index:999;cursor:pointer;" (click)="agregarelementoalpedido2(mix)">{{mix.name}}</span>
+              <span *ngIf="mix.id!=selectedProductToHighlight" style="font-size:11px;z-index:999;cursor:pointer;" (click)="highlightProduct(mix)">{{mix.name}}</span>
           </div>
         </div>
-        <form (ngSubmit)="agregarElementoAlPedido()" style="width:100%;">
+        <form (ngSubmit)="createMrpBomHelper()" style="width:100%;">
           <ion-row>
             <ion-col size="12" size-md="12">
               <ion-item style="font-size:11px;">
@@ -142,7 +142,7 @@
                 </ion-col>
                 <ion-col size="8"></ion-col>
                 <ion-col size="2">
-                  <ion-button>
+                  <ion-button (click)="createMrpBomHelper()">
                     <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
                   </ion-button>
                 </ion-col>
