@@ -56,7 +56,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   presentaciones: Vehicle[] = [];
   vias: Vehicle[] = [];
   tinfusion: Vehicle[] = [];
-  mix:Mix = {
+  bom:Mix = {
     id: 0,
     name: '',
     description: '',
@@ -96,67 +96,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   elementosModificados:Mix[]=[];
   granId:number=0;
   old:boolean=false;
-
-  constructor(public confData: ConferenceData,
-    private opportunityService: OpportunityService,
-    private saleOrderService:SaleOrderService,
-    public router: Router,
-    public routerOutlet: IonRouterOutlet,
-    public toastCtrl: ToastController,
-    private mrpBomService:MrpBomService,
-    private granService:GranService) {}
-
-  
-  filterProducts(event: KeyboardEvent){
-    console.log('event value',(event.target as HTMLInputElement).value)
-    const filterName = (event.target as HTMLInputElement).value; 
-    // Replace 'ProductName' with the desired product name or part of it
-    // Filtering the products array by a name that contains the filterName (case-insensitive)
-    const filteredProducts = this.mixes.filter((product) => 
-      product.name.toLowerCase().includes(filterName.toLowerCase())
-    );
-    // `filteredProducts` now contains products whose names include the specified string
-    this.filteredMixes=filteredProducts;
-  }
-
-  ionViewWillLeave(): void {
-    //throw new Error('Method not implemented.');
-  }
-
-  ionViewWillEnter(): void {
-    //throw new Error('Method not implemented.');
-  }
-
-  selectedValue: number | undefined;
-
-  ngOnInit() {
-    this.setSesion();
-    if(Number(localStorage.getItem('draftId'))) {
-      console.log('draftId ',localStorage.getItem('draftId'))
-      this.isPatientFilled=true;
-      this.getDraft()
-    }else{
-      this.isPatientFilled=false;
-    }
-    //localStorage.setItem('storedNumber','2')
-    //localStorage.setItem('storedString','LAfacil123-.-')
-    //TADA
-    //ojo 
-    //consulta si hay draft almacenado en local Storage, si hay lo consultas y rellenas la UI del pedido con eso
-    this.getRemoteProducts();
-  }
-
-  ionViewDidEnter() {
-    this.setSesion();
-  }
-
-  ngOnChanges(changes: any) {
-    console.log('ngOnChanges: Cambios en las propiedades de entrada:', changes);
-    alert('ngOnChanges: Cambios en las propiedades de entrada:');
-  }
-
-  //draft
-  // Crear la draft
   results = [
     { "id": 38, "name": "SSN 0.9% x 25 mL" },
     { "id": 39, "name": "SSN 0.9% x 50 mL" },
@@ -168,7 +107,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     { "id": 45, "name": "SSN 0.9% Jeringa Prellenada" },
     { "id": 46, "name": "Lactato de Ringer x 500mL" }
   ];
-
   typosDeIdentificaciones = [
     { "id": 1, "name": "Cedula de ciudadania" },
     { "id": 2, "name": "Tarjeta de identidad" },
@@ -176,7 +114,86 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     { "id": 4, "name": "Pasaporte" },
     { "id": 5, "name": "Otro" },
   ];
+  // volumenesFinales = [
+  //   { "id": 1, "name": "mL" },
+  //   { "id": 2, "name": "UI" }
+  // ];
+  baseNameCants = [
+    { "id": 1, "name": "1" },
+    { "id": 2, "name": "2" },
+    { "id": 3, "name": "3" },
+    { "id": 4, "name": "4" },
+    { "id": 5, "name": "5" }
+  ];
+  numero: string;
+  numeroMl: string;
+  numeroVf: string;
+  isValid: boolean = true;
+  isMlValid: boolean = true;
+  isVfValid: boolean = true;
+  concentracionMg = {
+    product_id: 0,
+    product_uom_qty: 0,
+    product_uom_id: 0,
+  }
+  concentracionMl = {
+    product_id: 0,
+    product_uom_qty: 0,
+    product_uom_id: 0,
+  }
+  concentracionVf = {
+    product_id: 0,
+    product_uom_qty: 0,
+    product_uom_id: 0,
+  }
+  product_tmpl_id=0;
+  mrpBomLinesMadre:any=[];
+  mrpBomLines:any=[];
+  mrpBomline = {
+    product_id: 0,
+    product_uom_qty: 0,
+    product_uom_id: 0,
+  }
+  opcionSeleccionada: any = null;
+  orderLine: any={
+    "product_id": 0,
+    "product_uom_qty": 1,
+    "price_unit": 0
+  }
+  selectedProductToHighlight=0;
 
+
+  constructor(public confData: ConferenceData,
+    private opportunityService: OpportunityService,
+    private saleOrderService:SaleOrderService,
+    public router: Router,
+    public routerOutlet: IonRouterOutlet,
+    public toastCtrl: ToastController,
+    private mrpBomService:MrpBomService,
+    private granService:GranService) {}
+
+  //selectedValue: number | undefined;
+
+  ngOnInit() {
+    this.setSesion();
+    this.getRemoteProducts();
+  }
+
+  ionViewDidEnter() {
+    this.setSesion();
+    this.getDrafts();
+  }
+
+
+
+
+
+
+
+  //==================================
+  // GranDraft
+  // Crear la GranDraft
+  //==================================
   setPatient(){
     if(this.patient.name.length>2 && this.patient.dni.length>1){
       this.isPatientFilled =true;
@@ -196,13 +213,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         console.log('id de la gran creada ',response.result);
         this.granId=response.result.id;
         console.log('id pure de la gran creada ',this.granId);
-
         this.createDraft()
-        // if(Number(response.result) ){
-        //   localStorage.setItem('draftId',response.result)
-        // }else{
-        //   alert('no se ha podido crear la orden')
-        // }
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -234,17 +245,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
-  // update draft details
-  agregarElementoAlPedido(){
-    console.log("elementosdelpedido length", this.elementosDelPedido.length)
-    this.elementosModificados = this.elementosDelPedido.filter(item => item.id == this.mix.id);
-    console.log("elementosModificados length", this.elementosModificados.length)
-    if(this.elementosModificados.length>0){
-      this.elementosDelPedido=this.elementosDelPedido.filter(item => item.id !== this.mix.id);
-    }
-    this.elementosDelPedido.push(this.mix);
-    console.log("lista de elementosDelPedido", this.elementosDelPedido)
-    this.mix={
+  clear(){
+    this.bom={
       id: 0,
       name: '',
       description: '',
@@ -260,13 +262,18 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       volumen_final: 0,
       concentracion_mg: 0
     }
+    this.selectedProductToHighlight=0;
   }
 
-
-
-  agregarelementoalpedido2(mix:Mix){
-    console.log("elemento para agregar al pedido es mixesDelPedido2", mix)
-    this.mix=mix
+  agregarelementoalpedido2(bom:Mix){
+    console.log("elemento para agregar al pedido es mixesDelPedido2", bom)
+    //se setea el nombre
+    // se setea la Bom 
+    //se manda a actualizar todo usando los metodos que ya existen 
+    //or organizando los metodos de acuerdo a su funcionalidad
+    this.bom=bom;
+    this.selectedProductToHighlight=bom.id;
+    //create bom
     //this.elementosDelPedido.push(mix);
     //console.log("lista de mixesDelPedido", this.elementosDelPedido)
   }
@@ -284,95 +291,9 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
 
 
-  //==================================== create mrpBom
-  // volumenesFinales = [
-  //   { "id": 1, "name": "mL" },
-  //   { "id": 2, "name": "UI" }
-  // ];
-
-  baseNameCants = [
-    { "id": 1, "name": "1" },
-    { "id": 2, "name": "2" },
-    { "id": 3, "name": "3" },
-    { "id": 4, "name": "4" },
-    { "id": 5, "name": "5" }
-  ];
-  
-  numero: string;
-  numeroMl: string;
-  numeroVf: string;
-  isValid: boolean = true;
-  isMlValid: boolean = true;
-  isVfValid: boolean = true;
-  concentracionMg = {
-    product_id: 0,
-    product_uom_qty: 0,
-    product_uom_id: 0,
-  }
-
-  concentracionMl = {
-    product_id: 0,
-    product_uom_qty: 0,
-    product_uom_id: 0,
-  }
-
-  concentracionVf = {
-    product_id: 0,
-    product_uom_qty: 0,
-    product_uom_id: 0,
-  }
-
-  validateifConcentracionMgIsNumber(event: any) {
-    const pattern = /^[0-9]*$/; // Solo números
-    const inputChar = event.detail.value;
-    // Validar si el valor coincide con el patrón
-    this.isValid = pattern.test(inputChar);
-    if (!this.isValid) {
-      // Remover caracteres no válidos
-      this.numero = inputChar.replace(/[^0-9]/g, '');
-    }else{
-      this.concentracionMg.product_uom_qty = Number(this.numero);
-    }
-  }
-
-  validateifConcentracionMlIsNumber(event: any) {
-    const pattern = /^[0-9]*$/; // Solo números
-    const inputChar = event.detail.value;
-    // Validar si el valor coincide con el patrón
-    this.isMlValid = pattern.test(inputChar);
-    if (!this.isMlValid) {
-      // Remover caracteres no válidos
-      this.numeroMl = inputChar.replace(/[^0-9]/g, '');
-    }else{
-      this.concentracionMl.product_uom_qty = Number(this.numeroMl);
-    }
-  }
-
-  validateifConcentracionVfIsNumber(event: any) {
-    const pattern = /^[0-9]*$/; // Solo números
-    const inputChar = event.detail.value;
-    // Validar si el valor coincide con el patrón
-    this.isMlValid = pattern.test(inputChar);
-    if (!this.isMlValid) {
-      // Remover caracteres no válidos
-      this.numeroMl = inputChar.replace(/[^0-9]/g, '');
-    }else{
-      this.concentracionMl.product_uom_qty = Number(this.numeroMl);
-    }
-  }
-
-
-
-  product_tmpl_id=0;
-  mrpBomLinesMadre:any=[];
-  mrpBomLines:any=[];
-  mrpBomline = {
-    product_id: 0,
-    product_uom_qty: 0,
-    product_uom_id: 0,
-  }
-
-  opcionSeleccionada: any = null;
+  //==================================== 
+  //create mrpBom
+  //====================================
 
   onItemSelected(event: any,product_util_id:number): void {
     this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
@@ -385,8 +306,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     console.log('mrpBomLines:', this.mrpBomLines);
     console.log('mrpBomLinesMadre:', this.mrpBomLinesMadre);
   }
-
-
 
   agregarLineAlaMrpBom(product_util_id:number,product_uom_qty:number,product_uom_id:number){
     console.log('mrpBomLines ',this.mrpBomLines)
@@ -403,7 +322,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
 
   // singleMrpBomLine:any=[]
-  
+
   // setOrdeLines(){
   //   this.orderLines = [];
   //   this.serviceSelectedList.forEach((item, index) => {
@@ -438,11 +357,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
 
 
-  orderLine: any={
-    "product_id": 0,
-    "product_uom_qty": 1,
-    "price_unit": 0
-  }
+
 
   // agregarProductoAlaDraft(product_tmpl_id:number){
   //   this.saleOrderService.addSaleOrderLine(this.storedObject.id,this.storedObject.string,product_tmpl_id,this.mrpBomLinesMadre).subscribe({
@@ -493,11 +408,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //     }
   //   });
   // }
-
-
-
-
-
 
 
 
@@ -606,9 +516,106 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
-  goToDraftList(){
-    this.router.navigateByUrl('/app/tabs/map');
+  drafts: any[] = [];
+
+  getDrafts(){
+    this.saleOrderService.getDrafts(this.storedObject.id,this.storedObject.string).subscribe({
+      next: (response: any) => {
+        this.drafts=response.result;
+        console.log('getDrafts ',this.drafts);
+        //this.modelA = response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        console.log('getDrafts complete');
+      }
+    });
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  //==============================
+  // validaciones UI
+  //=============================
+  validateifConcentracionMgIsNumber(event: any) {
+    const pattern = /^[0-9]*$/; // Solo números
+    const inputChar = event.detail.value;
+    // Validar si el valor coincide con el patrón
+    this.isValid = pattern.test(inputChar);
+    if (!this.isValid) {
+      // Remover caracteres no válidos
+      this.numero = inputChar.replace(/[^0-9]/g, '');
+    }else{
+      this.concentracionMg.product_uom_qty = Number(this.numero);
+    }
+  }
+
+  validateifConcentracionMlIsNumber(event: any) {
+    const pattern = /^[0-9]*$/; // Solo números
+    const inputChar = event.detail.value;
+    // Validar si el valor coincide con el patrón
+    this.isMlValid = pattern.test(inputChar);
+    if (!this.isMlValid) {
+      // Remover caracteres no válidos
+      this.numeroMl = inputChar.replace(/[^0-9]/g, '');
+    }else{
+      this.concentracionMl.product_uom_qty = Number(this.numeroMl);
+    }
+  }
+
+  validateifConcentracionVfIsNumber(event: any) {
+    const pattern = /^[0-9]*$/; // Solo números
+    const inputChar = event.detail.value;
+    // Validar si el valor coincide con el patrón
+    this.isMlValid = pattern.test(inputChar);
+    if (!this.isMlValid) {
+      // Remover caracteres no válidos
+      this.numeroMl = inputChar.replace(/[^0-9]/g, '');
+    }else{
+      this.concentracionMl.product_uom_qty = Number(this.numeroMl);
+    }
+  }
+
+  filterProducts(event: KeyboardEvent){
+    console.log('event value',(event.target as HTMLInputElement).value)
+    const filterName = (event.target as HTMLInputElement).value; 
+    // Replace 'ProductName' with the desired product name or part of it
+    // Filtering the products array by a name that contains the filterName (case-insensitive)
+    const filteredProducts = this.mixes.filter((product) => 
+      product.name.toLowerCase().includes(filterName.toLowerCase())
+    );
+    // `filteredProducts` now contains products whose names include the specified string
+    this.filteredMixes=filteredProducts;
+  }
+
+  ionViewWillLeave(): void {
+    //throw new Error('Method not implemented.');
+  }
+
+  ionViewWillEnter(): void {
+    //throw new Error('Method not implemented.');
+  }
+
+  ngOnChanges(changes: any) {
+    console.log('ngOnChanges: Cambios en las propiedades de entrada:', changes);
+    alert('ngOnChanges: Cambios en las propiedades de entrada:');
+  }
+
+
 
 }
 
@@ -639,6 +646,28 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+  // // update draft details
+  // agregarElementoAlPedido(){
+  //   console.log("elementosdelpedido length", this.elementosDelPedido.length)
+  //   this.elementosModificados = this.elementosDelPedido.filter(item => item.id == this.bom.id);
+  //   console.log("elementosModificados length", this.elementosModificados.length)
+  //   if(this.elementosModificados.length>0){
+  //     this.elementosDelPedido=this.elementosDelPedido.filter(item => item.id !== this.bom.id);
+  //   }
+  //   this.elementosDelPedido.push(this.bom);
+  //   console.log("lista de elementosDelPedido", this.elementosDelPedido)
+  // }
 
 
   // setMixAtributes(mix:any){
