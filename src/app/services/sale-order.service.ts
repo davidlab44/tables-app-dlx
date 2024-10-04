@@ -110,6 +110,73 @@ export class SaleOrderService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
+  public addSaleOrderLine(number: number, string: string): Observable<any> {
+    const body = {
+      jsonrpc: "2.0",
+      method: "call",
+      params: {
+        service: "object",
+        method: "execute_kw",
+        args: [
+          environment.db,
+          number,
+          string,
+          "sale.order.line",
+          "create",
+          [
+            {
+              "order_id": 1,              // Replace with the actual Sale Order ID
+              "product_id": 39,            // Replace with the actual Product ID
+              "product_uom_qty": 5,       // Quantity of the product
+              "price_unit": 100.00,       // Price per unit
+              "discount": 10              // Discount (percentage)
+            }
+          ]
+        ]
+      },
+      id: 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  
+
+
+
+  public deleteSaleOrderLineById(number: number, string: string, idLine: number): Observable<any> {
+    const body = {
+      jsonrpc: "2.0",
+      method: "call",
+      params: {
+        service: "object",
+        method: "execute_kw",
+        args: [
+          environment.db,
+          number,
+          string,
+          "sale.order.line",
+          "unlink",
+          [[idLine]] // List containing the ID of the record to be deleted
+        ]
+      },
+      id: 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+  
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -148,7 +215,6 @@ export class SaleOrderService {
       },
       "id": 1
     };
-    console.log('user id updateDraftUserId: ',body)
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }

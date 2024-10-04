@@ -239,7 +239,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     console.log("elementosdelpedido length", this.elementosDelPedido.length)
     this.elementosModificados = this.elementosDelPedido.filter(item => item.id == this.mix.id);
     console.log("elementosModificados length", this.elementosModificados.length)
-
     if(this.elementosModificados.length>0){
       this.elementosDelPedido=this.elementosDelPedido.filter(item => item.id !== this.mix.id);
     }
@@ -361,6 +360,148 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       this.concentracionMl.product_uom_qty = Number(this.numeroMl);
     }
   }
+
+
+
+  product_tmpl_id=0;
+  mrpBomLinesMadre:any=[];
+  mrpBomLines:any=[];
+  mrpBomline = {
+    product_id: 0,
+    product_uom_qty: 0,
+    product_uom_id: 0,
+  }
+
+  opcionSeleccionada: any = null;
+
+  onItemSelected(event: any,product_util_id:number): void {
+    this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
+    this.mrpBomline.product_id=product_util_id;
+    this.mrpBomline.product_uom_qty=1;
+    this.mrpBomline.product_uom_id=event.detail.value.id;
+    this.mrpBomLines.push(0,0,this.mrpBomline);
+    this.mrpBomLinesMadre.push(this.mrpBomLines);
+    //console.log('Elemento seleccionado:', this.opcionSeleccionada);
+    console.log('mrpBomLines:', this.mrpBomLines);
+    console.log('mrpBomLinesMadre:', this.mrpBomLinesMadre);
+  }
+
+
+
+  agregarLineAlaMrpBom(product_util_id:number,product_uom_qty:number,product_uom_id:number){
+    console.log('mrpBomLines ',this.mrpBomLines)
+    //267 y 10
+    //265 y 8 
+    //const mrpBomline= { product_id=0; product_uom_qty=0; price_unit=0; }
+    this.mrpBomline.product_id=product_util_id;
+    this.mrpBomline.product_uom_qty=product_uom_qty;
+    this.mrpBomline.product_uom_id=product_uom_id;
+    this.mrpBomLines.push(0,0,this.mrpBomline)
+
+    console.log('mrpBomLines ',this.mrpBomLines)
+  }
+
+
+  // singleMrpBomLine:any=[]
+  
+  // setOrdeLines(){
+  //   this.orderLines = [];
+  //   this.serviceSelectedList.forEach((item, index) => {
+  //     console.log(`Índice: ${index}, Valor: ${item}`);
+  //     let miniOportunity: any={
+  //       "product_id": item.id,
+  //       "product_uom_qty": 1,
+  //       "price_unit": item.list_price
+  //     }
+  //     this.singleMrpBomLine.push(0,0,miniOportunity)
+  //     this.orderLines.push(this.singleMrpBomLine)
+  //     this.singleMrpBomLine=[];
+  //   });
+  // }
+
+  crearMrpBom(){
+    this.product_tmpl_id=39
+    this.mrpBomService.createMrpBom(this.storedObject.id,this.storedObject.string,this.product_tmpl_id,this.mrpBomLinesMadre).subscribe({
+      next: (response: any) => {
+        console.log('peticion, createMrpBom que se creo es: ',response.result);
+        //this.modelA = response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('createMrpBom complete');
+        //this.agregarProductoAlaDraft(this.product_tmpl_id)
+      }
+    });
+  }
+
+
+  orderLine: any={
+    "product_id": 0,
+    "product_uom_qty": 1,
+    "price_unit": 0
+  }
+
+  // agregarProductoAlaDraft(product_tmpl_id:number){
+  //   this.saleOrderService.addSaleOrderLine(this.storedObject.id,this.storedObject.string,product_tmpl_id,this.mrpBomLinesMadre).subscribe({
+  //     next: (response: any) => {
+  //       //this.modelA = response.result;
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       console.log('modelA complete');
+  //       this.agregarProductoAlaDraft(this.product_tmpl_id)
+  //     }
+  //   });
+  // }
+
+  // eliminarMrpBom(){
+  //   this.product_tmpl_id=39
+  //   this.mrpBomService.eliminarMrpBom(this.storedObject.id,this.storedObject.string,this.product_tmpl_id,this.mrpBomLinesMadre).subscribe({
+  //     next: (response: any) => {
+  //       console.log('peticion, createMrpBom que se creo es: ',response.result);
+  //       //this.modelA = response.result;
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       //console.log('createMrpBom complete');
+  //       this.agregarProductoAlaDraft(this.product_tmpl_id)
+  //     }
+  //   });
+  // }
+  
+  // removerProductoDelaDraft(product_tmpl_id:number){
+  //   this.saleOrderService.removerProductoDelaDraft(this.storedObject.id,this.storedObject.string,this.product_tmpl_id,this.mrpBomLinesMadre).subscribe({
+  //     next: (response: any) => {
+  //       //this.modelA = response.result;
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       console.log('modelA complete');
+  //       this.agregarProductoAlaDraft(this.product_tmpl_id)
+  //     }
+  //   });
+  // }
+
+
+
+
+
+
+
+
+
 
 
   //common
