@@ -37,34 +37,34 @@ export class GranService {
       },
       "id": 1
     };
-    //console.log(body)
+    //console.log('gran que se creara es: ',body)
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }
 
-  public getGrans(number:number,string:string,idQuotation:number): Observable<any> {
-    const body = {
-      "jsonrpc": "2.0",
-      "method": "call",
-      "params": {
-        "service": "object",
-        "method": "execute_kw",
-        "args": [
-          environment.db,        // Nombre de la base de datos
-          number,               // ID del usuario
-          string, // Contraseña
-          "a",            // Modelo
-          "get_by_q",     // Método
-          [
-                  // Valor de q que deseas buscar
-          ]
-        ]
-      },
-      "id": 1
-    };
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.API_URL, body, { headers });
-  }
+  // public getGrans(number:number,string:string,idQuotation:number): Observable<any> {
+  //   const body = {
+  //     "jsonrpc": "2.0",
+  //     "method": "call",
+  //     "params": {
+  //       "service": "object",
+  //       "method": "execute_kw",
+  //       "args": [
+  //         environment.db,        // Nombre de la base de datos
+  //         number,               // ID del usuario
+  //         string, // Contraseña
+  //         "a",            // Modelo
+  //         "get_by_q",     // Método
+  //         [
+  //                 // Valor de q que deseas buscar
+  //         ]
+  //       ]
+  //     },
+  //     "id": 1
+  //   };
+  //   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+  //   return this.http.post(this.API_URL, body, { headers });
+  // }
 
   public get_records_where_bool_false(number:number,string:string): Observable<any> {
     const body = {

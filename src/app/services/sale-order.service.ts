@@ -73,39 +73,73 @@ export class SaleOrderService {
     //esto tiene un proposito , cuando voy a mostrar en la interfaz de usuario las elegidas yo valido si es diferente de 1 , voalaaa es porque esa es la elegida 
     // quiere decir que ese cam,po 'user_id'  se modifico
     //recuerda que ese campo solo se modifica cuando el salesaman (aspiradora) es elegida
+    // const body = {
+    //   "jsonrpc": "2.0",
+    //   "method": "call",
+    //   "params": {
+    //     "service": "object",
+    //     "method": "execute_kw",
+    //     "args": [
+    //       environment.db,  // Reemplaza con tu base de datos
+    //       2,
+    //       "LAfacil123-.-", // Reemplaza con tu contraseña
+    //       "sale.order", // Modelo de Odoo para cotizaciones
+    //       "create",    // Método de creación de cotización
+    //       [
+    //         {
+    //           "partner_id": number,  // ID del cliente.
+    //           "user_id": 2,  //user_id es el id del salesperson => hardcodeado el administrador
+    //           "patient_name":patient.name, 
+    //           "patient_type_document":patient.type, 
+    //           "patient_dni":patient.name, 
+    //           "patient_area":patient.bed,
+    //           "order_line": orderLine
+    //         }
+    //       ],
+    //       {
+    //         "context": {
+    //           "mail_create_nosubscribe": true  // Prevent automatic email notification
+    //         }
+    //       }
+    //     ], 
+    //   },
+    //   "id": 1
+    // };
     const body = {
-      "jsonrpc": "2.0",
-      "method": "call",
-      "params": {
-        "service": "object",
-        "method": "execute_kw",
-        "args": [
-          "vic",   // Reemplaza con tu base de datos
-          number,
-          string, // Reemplaza con tu contraseña
-          "sale.order", // Modelo de Odoo para cotizaciones
-          "create",    // Método de creación de cotización
-          [
-            {
-              "partner_id": number,  // ID del cliente.
-              "user_id": 2,  //user_id es el id del salesperson
-              "patient_name":patient.name, 
-              "patient_type_document":patient.type, 
-              "patient_dni":patient.name, 
-              "patient_area":patient.bed,
-              "order_line": orderLine
-            }
+        "jsonrpc": "2.0",
+        "method": "call",
+        "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+            "vic",
+            2,
+            "LAfacil123-.-",
+            "sale.order",
+            "create",
+            [
+              {
+                "partner_id": 2,
+                "user_id": 2,
+                "patient_name": "NA",
+                "patient_type_document": "",
+                "patient_dni": "NA",
+                "patient_area": "NA",
+                "order_line": []
+              }
+            ]
           ],
-          {
+          "kwargs": {
             "context": {
-              "mail_create_nosubscribe": true  // Prevent automatic email notification
+              "mail_create_nosubscribe": true,
+              "mail_notify_force_send": false,
+              "mail_auto_subscribe_no_notify": true
             }
           }
-        ], 
-      },
-      "id": 1
+        },
+        "id": 1
     };
-    console.log('oportunidad que se creara dvd: ',body)
+    console.log('oportunidad que se creara mbm: ',body)
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }

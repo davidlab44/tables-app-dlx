@@ -39,10 +39,10 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   queryText = '';
   isPatientFilled: boolean =false;
   patient:Patient={
-    name: 'humberto pava',
+    name: 'NA',
     type: 1,
-    dni: '22214554',
-    bed: '18'
+    dni: 'NA',
+    bed: 'NA'
   }
   orderLines:any=[];
   dayIndex = 0;
@@ -179,7 +179,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   ngOnInit() {
     this.setSesion();
     this.getRemoteProducts();
-    this.consultarSiHayGrandInModifyingState();
+    this.getGranWhereBoolFalse();
   }
 
   ionViewDidEnter() {
@@ -195,18 +195,18 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   // asignaciones
   //===============================
   // asignaciones paciente
-  setPatient(){
-    if(this.patient.name.length>2 && this.patient.dni.length>1){
-      this.isPatientFilled =true;
-      this.createGran();
-    }else{
-      alert('Faltan datos importantes')
-    }
-  }
+  // setPatient(){
+  //   if(this.patient.name.length>2 && this.patient.dni.length>1){
+  //     this.isPatientFilled =true;
+  //     this.createGran();
+  //   }else{
+  //     alert('Faltan datos importantes')
+  //   }
+  // }
 
-  setTipoDoc(id:number){
-    this.patient.type=id
-  }
+  // setTipoDoc(id:number){
+  //   this.patient.type=id
+  // }
 
   // asignaciones bom
   //fill lines: vehiculo,vias,presentacion y t.infusion
@@ -334,10 +334,10 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   createGran(){
     this.granService.createGran(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
-        console.log('id de la gran creada ',response.result);
-        this.granId=response.result.id;
-        //console.log('id pure de la gran creada ',this.granId);
-        //this.createDraft()
+        //console.log('id de la gran creada ',response.result);
+        this.granId=response.result;
+        console.log('id pure de la gran creada ',this.granId);
+        this.createDraft()
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -348,16 +348,42 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       }
     });
   }
+
+  getGranWhereBoolFalse(){
+    this.granService.get_records_where_bool_false(this.storedObject.id,this.storedObject.string).subscribe({
+     next: (response: any) => {
+        this.grandList = response.result;
+        console.log('List complete',this.grandList); // Log on successful response
+        if(this.grandList.length>0){
+          this.grandList.forEach((item, index) => {
+            if(!item.bool_field_1){
+              this.granId = item.id
+            }else('todas las ordenes de pedido estan es estado: QF')
+          });
+        }else{
+          console.log('cannot find any gran-list => creating one!');
+          this.createGran();
+        }
+      },
+      error: (error: any) => {
+        console.log('Error: ' + error);
+        console.log('List complete'); // Log on error
+      },
+      complete: () => {
+        // You can omit this if you are logging in next and error
+      }
+    });
+  }
   
   createDraft(){
     this.saleOrderService.createQuotation(this.storedObject.id,this.storedObject.string,this.patient,this.orderLines).subscribe({
       next: (response: any) => {
-        console.log('id de la draft creada ',response.result);
-        if(Number(response.result) ){
-          localStorage.setItem('draftId',response.result)
-        }else{
-          alert('no se ha podido crear la orden')
-        }
+        console.log('id de la draft creada ',response);
+        // if(Number(response.result) ){
+        //   localStorage.setItem('draftId',response.result)
+        // }else{
+        //   alert('no se ha podido crear la orden')
+        // }
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -520,7 +546,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
 
 
-
   //common
   // get defaults to set sesion
   storedObject:any;
@@ -555,35 +580,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //     }
   //   });
   // }
-
-
-  consultarSiHayGrandInModifyingState(){
-    this.granService.get_records_where_bool_false(this.storedObject.id,this.storedObject.string).subscribe({
-     next: (response: any) => {
-        this.grandList = response;
-        console.log('List complete',this.grandList); // Log on successful response
-        // if(this.grandList.length>0){
-        //   this.grandList.forEach((item, index) => {
-        //     if(!item.bool_field_1){
-        //       this.granId = item.id
-        //     }else('todas las ordenes de pedido estan es estado: QF')
-        //   });
-        // }else{
-        //   alert('cannot find any gran-list')
-        // }
-      },
-      error: (error: any) => {
-        console.log('Error: ' + error);
-        console.log('List complete'); // Log on error
-      },
-      complete: () => {
-        // You can omit this if you are logging in next and error
-      }
-    });
-  }
-
-  
-
 
   setSesion(){
     const storedObject = localStorage.getItem('myObjectKey');
