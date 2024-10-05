@@ -159,6 +159,9 @@
       <ion-col size="6">
         <ion-row>
           <ion-col>
+            <div>
+              <ion-button (click)="createGran()">Crear Gran</ion-button>
+            </div>
             <div *ngIf="drafts.length>0">
               <div *ngFor="let drft of drafts">
                 <table style="width:100%;">

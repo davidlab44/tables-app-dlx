@@ -179,6 +179,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   ngOnInit() {
     this.setSesion();
     this.getRemoteProducts();
+    this.consultarSiHayGrandInModifyingState();
   }
 
   ionViewDidEnter() {
@@ -309,9 +310,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.selectedProduct=mix;
   }
 
+  selectedProductCantidad:number=0;
   // crear draftLine
   fillCantidad(event: any) {
     console.log('cantidad',event.detail.value);
+    this.selectedProductCantidad=event.detail.value;
     // this.mrpBomline.product_id=product_util_id;
     // this.mrpBomline.product_uom_qty=1;
     // this.mrpBomline.product_uom_id=event.detail.value.id;
@@ -333,8 +336,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       next: (response: any) => {
         console.log('id de la gran creada ',response.result);
         this.granId=response.result.id;
-        console.log('id pure de la gran creada ',this.granId);
-        this.createDraft()
+        //console.log('id pure de la gran creada ',this.granId);
+        //this.createDraft()
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -388,17 +391,17 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.setConcentraciones(274,this.concentracionVf.product_uom_qty,13);
     //console.log('mrpBomLines que se va a crear es :', this.mrpBomLines);
     //console.log('mrpBomLinesMadre que se va a crear es :', this.mrpBomLinesMadre);
-    // if(this.selectedDraft.id==0){
-    //   this.createMrpBom();
-    //   // si es zero se crea una nueva (con datos del paciente, registro en draft details....)
-    // }else{
-    //   if(this.editing=true){
-    //     //si editing es true => elimina la BOM que esta creada  para este producto en el modelo mrp_bom y mrp_bom_detalles |
-    //     //y despues que hagas eso crea esta nueva Bom con su respesctivo idProduct y sus detalles 
-    //   }else{
-    //     //si !editing | crea la Bom y | agrega este producto  a los detalles de la esta draft (toma el id de la draft que te pasaron) 
-    //   }
-    // }
+    if(this.selectedDraft.id==0&&this.selectedProductCantidad>0){
+      this.createMrpBom();
+      // si es zero se crea una nueva (con datos del paciente, registro en draft details....)
+    }else{
+      if(this.editing=true){
+        //si editing es true => elimina la BOM que esta creada  para este producto en el modelo mrp_bom y mrp_bom_detalles |
+        //y despues que hagas eso crea esta nueva Bom con su respesctivo idProduct y sus detalles 
+      }else{
+        //si !editing | crea la Bom y | agrega este producto  a los detalles de la esta draft (toma el id de la draft que te pasaron) 
+      }
+    }
     //##########################################################################################
     //##########################################################################################
     // 1-peticion => se setea el nombre en draft
@@ -521,7 +524,67 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //common
   // get defaults to set sesion
   storedObject:any;
+  grandList:any[]=[]
+  // consultarSiHayGrandInModifyingState(){
+  //   this.saleOrderService.createQuotation(this.storedObject.id,this.storedObject.string,this.patient,this.orderLines).subscribe({
+  //     next: (response: any) => {
+  //       this.grandList =response.result;
+  //       console.log('consultarSiHayGrandInModifyingState ',response.result);
+  //       // console.log('id de la draft creada ',response.result);
+  //       // if(Number(response.result) ){
+  //       //   localStorage.setItem('draftId',response.result)
+  //       // }else{
+  //       //   alert('no se ha podido crear la orden')
+  //       // }
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       console.log('grandList complete');
+  //       // if(this.grandList.length>0){
+  //       //   this.grandList.forEach((item, index) => {
+  //       //     if(!item.bool_field_1){
+  //       //       this.granId = item.id
+  //       //     }else('todas las ordenes de pedido estan es estado: QF')
+  //       //   });
+  //       // }else{
+  //       //   alert('cannot find any gran-list')
+  //       // }
+  //     }
+  //   });
+  // }
+
+
+  consultarSiHayGrandInModifyingState(){
+    this.granService.get_records_where_bool_false(this.storedObject.id,this.storedObject.string).subscribe({
+     next: (response: any) => {
+        this.grandList = response;
+        console.log('List complete',this.grandList); // Log on successful response
+        // if(this.grandList.length>0){
+        //   this.grandList.forEach((item, index) => {
+        //     if(!item.bool_field_1){
+        //       this.granId = item.id
+        //     }else('todas las ordenes de pedido estan es estado: QF')
+        //   });
+        // }else{
+        //   alert('cannot find any gran-list')
+        // }
+      },
+      error: (error: any) => {
+        console.log('Error: ' + error);
+        console.log('List complete'); // Log on error
+      },
+      complete: () => {
+        // You can omit this if you are logging in next and error
+      }
+    });
+  }
+
   
+
+
   setSesion(){
     const storedObject = localStorage.getItem('myObjectKey');
     if (storedObject) {

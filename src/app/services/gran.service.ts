@@ -14,8 +14,6 @@ export class GranService {
 
   constructor(private http: HttpClient) { }
 
-
-  
   public createGran(number:number,string:string): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
@@ -32,7 +30,7 @@ export class GranService {
           [
             {
               "q": 1,
-              "u": number
+              "u": 2
             }
           ]
         ]
@@ -44,6 +42,81 @@ export class GranService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
+  public getGrans(number:number,string:string,idQuotation:number): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          environment.db,        // Nombre de la base de datos
+          number,               // ID del usuario
+          string, // Contraseña
+          "a",            // Modelo
+          "get_by_q",     // Método
+          [
+                  // Valor de q que deseas buscar
+          ]
+        ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public get_records_where_bool_false(number:number,string:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+            environment.db,            
+              number,                       
+              string,                 
+              "a",                     
+              "search_read",
+              [[["bool_field_1", "=", false]]],           
+              {
+                  "fields": [
+                      "id", "q", "u", "str_field_1", "str_field_2", "str_field_3",
+                      "int_field_1", "int_field_2", "int_field_3",
+                      "bool_field_1", "bool_field_2", "bool_field_3",
+                      "image_1920", "create_date", "write_date"
+                  ]
+              }
+          ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public getAllRecords(number:number,string:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+            environment.db,    // Nombre de la base de datos
+              number,                // User ID (usualmente 2 para admin)
+              string,          // Contraseña del usuario
+              "a",              // Nombre del modelo
+              "get_all_records",// Nombre del método
+              []                // Argumentos vacíos para obtener todos los registros
+          ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
 
   public getAmodelOseaPostulacionesByQuotation(number:number,string:string,idQuotation:number): Observable<any> {
     // console.log(number)
@@ -65,6 +138,29 @@ export class GranService {
             idQuotation          // Valor de q que deseas buscar
           ]
         ]
+      },
+      "id": 1
+    };
+    //console.log('get_by_q quotationId',body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public getBooleanFieldsState(number:number,string:string,idGran:number): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+            environment.db,  // Database name
+            number,              // User ID (usually 2 for admin)
+            string,        // Password
+            "a",            // Model name
+            "get_boolean_fields_state",  // Method name
+            [idGran]             // Arguments (here, record_id = 1)
+          ]
       },
       "id": 1
     };
