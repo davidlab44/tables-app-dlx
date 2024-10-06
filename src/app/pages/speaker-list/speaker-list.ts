@@ -314,7 +314,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     concentracion_mg: undefined
   }
 
-  highlightProduct(mix:Mix){
+  highlightedProduct(mix:Mix){
     this.selectedProduct=mix;
   }
 
@@ -481,11 +481,14 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
   addSaleOrderLine(){
     this.saleOrderLine.order_id=this.draftLocal.id;
+    this.saleOrderLine.product_id=this.selectedProduct.id;
+    this.saleOrderLine.product_uom_qty=this.selectedProductCantidad;
     this.saleOrderService.addSaleOrderLine(this.storedObject.id,this.storedObject.string,this.saleOrderLine).subscribe({
       next: (response: any) => {
-        console.log('addSaleOrderLine response: ',response);
+        console.log('addSaleOrderLine response mili: ',response);
+        console.log('addSaleOrderLine response mili2: ',response.result);
         //registrar detalleDraft
-
+        this.getGranWhereBoolFalse();
         //this.modelA = response.result;
       },
       error: (error: any) => {
