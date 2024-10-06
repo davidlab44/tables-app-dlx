@@ -76,8 +76,8 @@ export class MrpBomService {
           "create",         
           [
             {
-              "product_tmpl_id": 39,          
-              "product_qty": 1.0,            
+              "product_id": productId,          
+              "product_qty": cant,            
               "type": "normal",              
               "bool_field_1": false,      
               "int_field_1": draft.id,     
@@ -206,7 +206,7 @@ export class MrpBomService {
 
 
 
-  public getIdsToDelete(number:number,string:string,product_id:number,order_id): Observable<any> {
+  public getIdsToDelete(number:number,string:string,order_id:number,product_id:number,): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
@@ -221,7 +221,7 @@ export class MrpBomService {
               "search",            // Método para buscar registros
               [
                   [
-                      ["product_tmpl_id", "=", product_id],
+                      ["product_id", "=", product_id],
                       ["int_field_1", "=", order_id]
                   ]
               ]
@@ -232,6 +232,7 @@ export class MrpBomService {
       },
       "id": 5
     };
+    console.log('consulta que se realoizara: ',body)
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }
