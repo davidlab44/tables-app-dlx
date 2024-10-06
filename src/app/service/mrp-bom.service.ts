@@ -56,4 +56,64 @@ export class MrpBomService {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }
+
+
+
+  //##############################
+  //mrp bom line
+  //##############################
+  // public addSaleOrderLine(number: number, string: string,saleOrderLine:any): Observable<any> {
+  //   const body = {
+  //     jsonrpc: "2.0",
+  //     method: "call",
+  //     params: {
+  //       service: "object",
+  //       method: "execute_kw",
+  //       args: [
+  //         environment.db,
+  //         number,
+  //         string,
+  //         "sale.order.line",
+  //         "create",
+  //         [
+  //           {
+  //             "order_id": saleOrderLine.order_id,              // Replace with the actual Sale Order ID
+  //             "product_id": saleOrderLine.product_id,            // Replace with the actual Product ID
+  //             "product_uom_qty": saleOrderLine.product_uom_qty,       // Quantity of the product
+  //             "price_unit": 100.00,       // Price per unit
+  //             "discount": 10              // Discount (percentage)
+  //           }
+  //         ]
+  //       ]
+  //     },
+  //     id: 1
+  //   };
+  //   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+  //   return this.http.post(this.API_URL, body, { headers });
+  // }
+
+  public getMrpBomLines(number:number,string:string,): Observable<any> {
+    const body = {
+      jsonrpc: "2.0",
+      method: "call",
+      params: {
+        service: "object",
+        method: "execute_kw",
+        args: [
+          environment.db,
+           number,
+           string,
+          "mrp.bom.line",
+          "search_read",
+          [[]],
+          {"fields": ["id", "product_id"]}
+        ]
+      },
+      id: 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+
 }

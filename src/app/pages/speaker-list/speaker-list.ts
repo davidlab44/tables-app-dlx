@@ -417,6 +417,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         this.drafts=response.result;
         console.log('getDrafts ',this.drafts);
         this.getSaleOrderLines();
+        this.getMrpBomLines();
         //this.modelA = response.result;
       },
       error: (error: any) => {
@@ -434,8 +435,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.saleOrderService.getAllSaleOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
         this.serverSaleOrderLineList=response.result;
-        console.log('getAllSaleOrderLines response : ',response);
-        console.log('getAllSaleOrderLines: ',this.serverSaleOrderLineList);
+        //console.log('getAllSaleOrderLines response : ',response);
+        //console.log('getAllSaleOrderLines: ',this.serverSaleOrderLineList);
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -504,8 +505,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.saleOrderLine.product_uom_qty=this.selectedProductCantidad;
     this.saleOrderService.addSaleOrderLine(this.storedObject.id,this.storedObject.string,this.saleOrderLine).subscribe({
       next: (response: any) => {
-        console.log('addSaleOrderLine response mili: ',response);
-        console.log('addSaleOrderLine response mili2: ',response.result);
+        //console.log('addSaleOrderLine response mili: ',response);
+        //console.log('addSaleOrderLine response mili2: ',response.result);
         //registrar detalleDraft
         this.getGranWhereBoolFalse();
         //this.modelA = response.result;
@@ -661,6 +662,42 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //     }
   //   });
   // }
+
+
+  //######################
+  //mrp bom lines
+  //######################
+
+  serverMrpBomLineList:any[]=[];
+  getMrpBomLines(){
+    this.mrpBomService.getMrpBomLines(this.storedObject.id,this.storedObject.string).subscribe({
+      next: (response: any) => {
+        this.serverMrpBomLineList=response.result;
+        console.log('getMrpBomLines response : ',response);
+        console.log('getMrpBomLines: ',this.serverMrpBomLineList);
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('getDrafts complete');
+      }
+    });
+  }
+
+  editBomMode(draft:SaleOrderDraft,sol:Mix){
+    this.draftLocal=draft
+    this.selectedProduct=sol;
+    
+  }
+ 
+
+
+
+
+
+
 
 
 

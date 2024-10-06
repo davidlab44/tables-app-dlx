@@ -197,7 +197,7 @@
                 </table>
                 <ion-row *ngFor="let sol of serverSaleOrderLineList">
                   <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;" size="1">{{i}}</ion-col>
-                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;" size="10">{{sol.product_id[1]}}</ion-col>
+                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;cursor:pointer;" (click)="editBomMode(granId,dr,sol)" size="10">{{sol.product_id[1]}}</ion-col>
                   <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;display:flex;" size="1">x</ion-col>
                 </ion-row>
                 <!-- <table>
