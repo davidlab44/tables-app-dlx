@@ -693,13 +693,20 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.draftLocal=draft
     this.selectedProduct=sol;
     //clean editingBom
-    this.editingBom=[];
-    this.mrpBomLines.forEach((item, index) => {
-      console.log(`Índice: ${index}, Valor: ${item}`);
-      if(item.product_id[0]==this.selectedProduct.id ){
-        this.editingBom.push=item;
-      }
-    });
+    // this.editingBom=[];
+    // this.mrpBomLines.forEach((item, index) => {
+    //   console.log(`Índice: ${index}, Valor: ${item}`);
+    //   if(item.product_id[0]==this.selectedProduct.id ){
+    //     this.editingBom.push=item;
+    //   }
+    // });
+
+
+    //iterar sobre las mrpBoms otro bucle interno para las saleOrderLines   if orderLines.id == Bom.intField1 
+    //entra y almacena el aarray de  mrpBomLines
+    //y eso lo asigna una por una con el id hadcoded al UI values 
+    // empieza con las concentraciones los 3 campos de las concentraciones essos son los mas faciles de setear :wq
+     
 
 
 
