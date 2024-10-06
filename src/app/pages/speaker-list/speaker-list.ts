@@ -273,7 +273,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.mrpBomLinesMadre.push(this.mrpBomLines);
     //console.log('Elemento seleccionado:', this.opcionSeleccionada);
     //console.log('mrpBomLines:', this.mrpBomLines);
-    console.log('mrpBomLinesMadre:', this.mrpBomLinesMadre);
+    //console.log('mrpBomLinesMadre:', this.mrpBomLinesMadre);
 
   }
 
@@ -321,7 +321,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   selectedProductCantidad:number=0;
   // crear draftLine
   fillCantidad(event: any) {
-    console.log('cantidad',event.detail.value);
+    //console.log('cantidad',event.detail.value);
     this.selectedProductCantidad=event.detail.value;
     // this.mrpBomline.product_id=product_util_id;
     // this.mrpBomline.product_uom_qty=1;
@@ -344,7 +344,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       next: (response: any) => {
         //console.log('id de la gran creada ',response.result);
         this.granId=response.result;
-        console.log('id pure de la gran creada ',this.granId);
+        //console.log('id pure de la gran creada ',this.granId);
         this.createDraft();
       },
       error: (error: any) => {
@@ -352,7 +352,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         console.log('Error: ' + error);
       },
       complete: () => {
-        console.log('gran complete');
+        //console.log('gran complete');
       }
     });
   }
@@ -361,7 +361,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.granService.get_records_where_bool_false(this.storedObject.id,this.storedObject.string).subscribe({
      next: (response: any) => {
         this.grandList = response.result;
-        console.log('List complete',this.grandList); // Log on successful response
+        //console.log('List complete',this.grandList); // Log on successful response
         if(this.grandList.length>0){
           this.grandList.forEach((item, index) => {
             if(!item.bool_field_1){
@@ -389,7 +389,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   createDraft(){
     this.saleOrderService.createQuotation(this.storedObject.id,this.storedObject.string,this.draftLocal,this.orderLines,this.granId).subscribe({
       next: (response: any) => {
-        console.log('id de la draft creada ',response);
+        //console.log('id de la draft creada ',response);
         if(response.result>0){
           this.getDraftsBelongToThisGran(this.granId);
         }else{
@@ -406,7 +406,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         console.log('Error: ' + error);
       },
       complete: () => {
-        console.log('modelA complete');
+        //console.log('modelA complete');
       }
     });
   }
@@ -415,7 +415,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.saleOrderService.getDraftsBelongToThisGran(this.storedObject.id,this.storedObject.string,granId).subscribe({
       next: (response: any) => {
         this.drafts=response.result;
-        console.log('getDrafts ',this.drafts);
+        //console.log('getDrafts ',this.drafts);
         this.getSaleOrderLines();
         this.getMrpBomLines();
         //this.modelA = response.result;
@@ -456,7 +456,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.saleOrderService.saveDraftHeadersInRemoteServer(this.storedObject.id,this.storedObject.string,draft).subscribe({
       next: (response: any) => {
         //this.drafts=response.result;
-        console.log('editarDraftHeaders: ',response);
+        //console.log('editarDraftHeaders: ',response);
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -468,26 +468,48 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
-  eliminarDraft(draftId:number){
-    //############################
-    //ELIMINAR LOS DETALLES ASOCIADOS PRIMERAMENTE
+  // eliminarDraft(draftId:number){
+  //   //############################
+  //   //ELIMINAR LOS DETALLES ASOCIADOS PRIMERAMENTE
 
-    //Then
-    // this.saleOrderService.getDraftsBelongToThisGran(this.storedObject.id,this.storedObject.string,granId).subscribe({
-    //   next: (response: any) => {
-    //     this.drafts=response.result;
-    //     console.log('getDrafts ',this.drafts);
-    //     //this.modelA = response.result;
-    //   },
-    //   error: (error: any) => {
-    //     //alert('Error: ' + error);
-    //     console.log('Error: ' + error);
-    //   },
-    //   complete: () => {
-    //     console.log('getDrafts complete');
-    //   }
-    // });
-  }
+  //   this.saleOrderService.deleteDraftById(this.storedObject.id,this.storedObject.string,draftId).subscribe({
+  //     next: (response: any) => {
+  //       //this.drafts=response.result;
+  //       console.log('deleteDraftById ',response);
+  //       //this.modelA = response.result;
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       console.log('getDrafts complete');
+  //     }
+  //   });
+
+  //   this.mrpBomService.deleteMrpBom(this.storedObject.id,this.storedObject.string,draftId).subscribe({
+  //     next: (response: any) => {
+  //       //this.drafts=response.result;
+  //       console.log('deleteMrpBom ',response);
+  //       //this.modelA = response.result;
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       //console.log('deleteMrpBom complete');
+  //     }
+  //   });
+
+  // }
+
+  
+
+
+
+
+
 
 
   //###########################
@@ -520,6 +542,24 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       }
     });
   }
+
+  deleteSaleOrderLine(granId:number,dr:SaleOrderDraft,sol:any){
+    this.saleOrderService.deleteSaleOrderLineById(this.storedObject.id,this.storedObject.string,sol.id).subscribe({
+      next: (response: any) => {
+        //this.drafts=response.result;
+        //console.log('deleteSaleOrderLineById ',response);
+        //this.modelA = response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('deleteMrpBom complete');
+      }
+    });
+  }
+  
  
 
   //==================================== 
@@ -598,7 +638,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   createMrpBom(){
     this.mrpBomService.createMrpBom(this.storedObject.id,this.storedObject.string,this.selectedProduct.id,this.selectedProductCantidad,this.mrpBomLinesMadre,this.draftLocal).subscribe({
       next: (response: any) => {
-        console.log('peticion, createMrpBom: ',response);
+        //console.log('peticion, createMrpBom: ',response);
         //registrar detalleDraft
         this.addSaleOrderLine()
         //this.modelA = response.result;
@@ -673,8 +713,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.mrpBomService.getMrpBomLines(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
         this.serverMrpBomLineList=response.result;
-        console.log('getMrpBomLines response : ',response);
-        console.log('getMrpBomLines: ',this.serverMrpBomLineList);
+        //console.log('getMrpBomLines response : ',response);
+        //console.log('getMrpBomLines: ',this.serverMrpBomLineList);
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -706,16 +746,38 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     //entra y almacena el aarray de  mrpBomLines
     //y eso lo asigna una por una con el id hadcoded al UI values 
     // empieza con las concentraciones los 3 campos de las concentraciones essos son los mas faciles de setear :wq
-     
-
-
-
-
   }
  
-
-
-
+  deleteMrpBom(granId:number,dr:SaleOrderDraft,sol:any){
+    this.mrpBomService.getIdsToDelete(this.storedObject.id,this.storedObject.string,sol.order_id[0],sol.order_id[0].id).subscribe({
+      next: (response: any) => {
+        //this.drafts=response.result;
+        console.log('getIdsToDelete ',response);
+        //this.modelA = response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('deleteMrpBom complete');
+      }
+    });
+    // this.mrpBomService.deleteBomLine(this.storedObject.id,this.storedObject.string,sol.order_id[0],sol.order_id[0].id).subscribe({
+    //   next: (response: any) => {
+    //     //this.drafts=response.result;
+    //     console.log('deleteBomLine ',response);
+    //     //this.modelA = response.result;
+    //   },
+    //   error: (error: any) => {
+    //     //alert('Error: ' + error);
+    //     console.log('Error: ' + error);
+    //   },
+    //   complete: () => {
+    //     //console.log('deleteMrpBom complete');
+    //   }
+    // });
+  }
 
 
 
@@ -769,9 +831,9 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     const storedObject = localStorage.getItem('myObjectKey');
     if (storedObject) {
       const myObject = JSON.parse(storedObject);
-      console.log(myObject);
+      //console.log(myObject);
       this.storedObject=myObject;
-      console.log('stored Object',this.storedObject)
+      //console.log('stored Object',this.storedObject)
     }
     if(this.storedObject.id>0,this.storedObject.string.length>0){
     }else{
@@ -782,9 +844,9 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   getRemoteProducts(){
     this.opportunityService.getProductTypeConsumable(this.storedObject.id,this.storedObject.string).subscribe(
       (response:any) => {
-        console.log('productos consu response:', response);
+        //console.log('productos consu response:', response);
         this.mixes=response.result;
-        console.log('productos consu', this.mixes);
+        //console.log('productos consu', this.mixes);
         this.filteredMixes=this.mixes;
         this.getVehicles();
         this.getPresentaciones();
@@ -799,7 +861,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   getVehicles(){
     this.opportunityService.getWomRelatedToACategory(this.storedObject.id,this.storedObject.string,10).subscribe(
       (response:any) => {
-        console.log('vehiculos response:', response);
+        //console.log('vehiculos response:', response);
         this.vehiculos=response.result;
       },
       (error) => {
@@ -811,7 +873,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   getPresentaciones(){
     this.opportunityService.getWomRelatedToACategory(this.storedObject.id,this.storedObject.string,8).subscribe(
       (response:any) => {
-        console.log('presentacion response:', response);
+        //console.log('presentacion response:', response);
         this.presentaciones=response.result;
       },
       (error) => {
@@ -823,7 +885,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   getVias(){
     this.opportunityService.getWomRelatedToACategory(this.storedObject.id,this.storedObject.string,7).subscribe(
       (response:any) => {
-        console.log('vias response:', response);
+        //console.log('vias response:', response);
         this.vias=response.result;
       },
       (error) => {
@@ -835,7 +897,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   getTinfusion(){
     this.opportunityService.getWomRelatedToACategory(this.storedObject.id,this.storedObject.string,9).subscribe(
       (response:any) => {
-        console.log('tinfusion response:', response);
+        //console.log('tinfusion response:', response);
         this.tinfusion=response.result;
       },
       (error) => {
@@ -849,8 +911,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.saleOrderService.getDraftByID(this.storedObject.id,this.storedObject.string,Number(localStorage.getItem('draftId'))).subscribe({
       next: (response: any) => {
         //this.modelA = response.result;
-        console.log('getDraftByID response',response);
-        console.log('getDraftByID response2',response.result);
+        //console.log('getDraftByID response',response);
+        //console.log('getDraftByID response2',response.result);
         this.draftLocal=response.result;
       },
       error: (error: any) => {
@@ -980,7 +1042,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   // }
 
   filterProducts(event: KeyboardEvent){
-    console.log('event value',(event.target as HTMLInputElement).value)
+    //console.log('event value',(event.target as HTMLInputElement).value)
     const filterName = (event.target as HTMLInputElement).value; 
     // Replace 'ProductName' with the desired product name or part of it
     // Filtering the products array by a name that contains the filterName (case-insensitive)

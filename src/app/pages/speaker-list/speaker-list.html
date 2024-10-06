@@ -190,15 +190,16 @@
                     </td>
                     <td>
                       <br>
-                      <span style="cursor:pointer;" (click)="eliminarDraft(dr)">x</span>
+                      <span style="cursor:pointer;">x</span>
                       <br>
                     </td>
                   </tr>
                 </table>
                 <ion-row *ngFor="let sol of serverSaleOrderLineList">
+                  <pre>{{sol | json}}</pre>
                   <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;" size="1">{{i}}</ion-col>
                   <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;cursor:pointer;" (click)="editBomMode(granId,dr,sol)" size="10">{{sol.product_id[1]}}</ion-col>
-                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;display:flex;" size="1">x</ion-col>
+                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;display:flex;" (click)="deleteMrpBom(granId,dr,sol)"  size="1">x</ion-col>
                 </ion-row>
                 <!-- <table>
                   <tr >

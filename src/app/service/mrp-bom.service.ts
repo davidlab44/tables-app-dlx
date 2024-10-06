@@ -93,8 +93,30 @@ export class MrpBomService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
-
-
+  public deleteMrpBom(number:number,string:string,mrpBomId:number): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+            environment.db,
+            2,           
+            "LAfacil123-.-",       // Contraseña del usuario
+              "mrp.bom",             // Nombre del modelo
+              "unlink",              // Método para eliminar el registro
+              [
+                  [mrpBomId]           // ID del registro de BOM a eliminar (reemplazar con el ID real)
+              ]
+          ]
+      },
+      "id": 1
+    };
+    console.log('mrpBom que se creara amy: ',body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
 
   //##############################
   //mrp bom line
@@ -129,7 +151,7 @@ export class MrpBomService {
   //   return this.http.post(this.API_URL, body, { headers });
   // }
 
-  public getMrpBomLines(number:number,string:string,): Observable<any> {
+  public getMrpBomLines(number:number,string:string): Observable<any> {
     const body = {
       jsonrpc: "2.0",
       method: "call",
@@ -151,6 +173,100 @@ export class MrpBomService {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }
+
+
+
+  public deleteBomLine(number:number,string:string,mrpBomId:number): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+            environment.db,
+              2,           
+              "LAfacil123-.-",       // Contraseña del usuario
+              "mrp.bom",             // Nombre del modelo BOM
+              "unlink",              // Método para eliminar el registro
+              [
+                  [mrpBomId]           // ID del registro de BOM a eliminar (reemplazar con el ID real)
+              ]
+          ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+
+
+  
+
+
+
+  public getIdsToDelete(number:number,string:string,product_id:number,order_id): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+            environment.db,               // Nombre de la base de datos
+              2,                   // ID del usuario
+              "LAfacil123-.-",     // Contraseña del usuario
+              "mrp.bom",           // Modelo BOM
+              "search",            // Método para buscar registros
+              [
+                  [
+                      ["product_tmpl_id", "=", product_id],
+                      ["int_field_1", "=", order_id]
+                  ]
+              ]
+          ],
+          "kwargs": {
+              "context": {}
+          }
+      },
+      "id": 5
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+
+
+
+  // public deleteBomLineByProductIdAndDraftId(number:number,string:string,product_id:number,order_id): Observable<any> {
+  //   const body = {
+  //     "jsonrpc": "2.0",
+  //     "method": "call",
+  //     "params": {
+  //         "service": "object",
+  //         "method": "execute_kw",
+  //         "args": [
+  //           environment.db,
+  //             2,           
+  //             "LAfacil123-.-",       // Contraseña del usuario
+  //             "mrp.bom",             // Nombre del modelo BOM
+  //             "unlink",              // Método para eliminar el registro
+  //             [
+  //                 [mrpBomId]           // ID del registro de BOM a eliminar (reemplazar con el ID real)
+  //             ]
+  //         ]
+  //     },
+  //     "id": 1
+  //   };
+  //   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+  //   return this.http.post(this.API_URL, body, { headers });
+  // }
+
+
+
+  
+
 
 
 }
