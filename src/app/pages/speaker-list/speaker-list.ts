@@ -686,10 +686,24 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
+  editingBom:any[]=[];
+
+  //TADA agregar addon con campo int para almacenar la draft id
   editBomMode(draft:SaleOrderDraft,sol:Mix){
     this.draftLocal=draft
     this.selectedProduct=sol;
-    
+    //clean editingBom
+    this.editingBom=[];
+    this.mrpBomLines.forEach((item, index) => {
+      console.log(`Índice: ${index}, Valor: ${item}`);
+      if(item.product_id[0]==this.selectedProduct.id ){
+        this.editingBom.push=item;
+      }
+    });
+
+
+
+
   }
  
 
