@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { SaleOrderDraft } from '../interfaces/sale-order';
 
 // import { HttpClient } from '@angular/common/http';
 // import { Injectable } from '@angular/core';
@@ -16,7 +17,51 @@ export class MrpBomService {
 
   constructor(private http: HttpClient) { }
   
-  public createMrpBom(number:number,string:string,mrpbom:any,mrpbomLine: any): Observable<any> {
+  // public createMrpBom(number:number,string:string,productId:number,cant:number,mrpbomLines: any,draft:SaleOrderDraft): Observable<any> {
+  //   const body = {
+  //     "jsonrpc": "2.0",
+  //     "method": "call",
+  //     "params": {
+  //       "service": "object",
+  //       "method": "execute_kw",
+  //       "args": [
+  //         environment.db,   // Reemplaza con tu base de datos
+  //         2,           // Reemplaza con tu ID de usuario
+  //         "LAfacil123-.-",           // Reemplaza con tu contraseña
+  //         "mrp.bom",        // Modelo de Odoo para listas de materiales (Bill of Materials)
+  //         "create",         // Método para crear la lista de materiales
+  //         [
+  //           {
+  //             "product_tmpl_id": 39,          // ID del producto principal al que pertenece la BoM (reemplazar con el ID real)
+  //             "product_qty": 1.0,            // Cantidad del producto que se va a producir
+  //             "type": "normal",              // Tipo de BoM: "normal" para producción, "phantom" para kits
+  //             "bool_field_1": false,      // false para mrpBom draft state
+  //             "int_field_1": draft.id,              // Tipo de BoM: "normal" para producción, "phantom" para kits
+  //             // "bom_line_ids": [
+  //             //   [0, 0, {                          // Crear una línea de BOM
+  //             //     "product_id": mrpbomLine.product_id,   // ID del material
+  //             //     "product_qty": 1,      // Cantidad del material
+  //             //     "product_uom_id": 10      // ID de la unidad de medida
+  //             //   }],
+  //             //   [0, 0, {                          // Otra línea de BOM (opcional)
+  //             //     "product_id": mrpbomLine.product_id,  // ID de otro material
+  //             //     "product_qty": 1,     // Cantidad del otro material
+  //             //     "product_uom_id": 8     // ID de la unidad de medida del otro material
+  //             //   }]
+  //             // ]
+  //             "bom_line_ids":mrpbomLines
+  //           }
+  //         ]
+  //       ]
+  //     },
+  //     "id": 1
+  //   };
+  //   console.log('mrpBom que se creara amy: ',body)
+  //   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+  //   return this.http.post(this.API_URL, body, { headers });
+  // }
+
+  public createMrpBom(number:number,string:string,productId:number,cant:number,mrpBomLinesMadre: any,draft:SaleOrderDraft): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
@@ -24,38 +69,30 @@ export class MrpBomService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "violet",         // Reemplaza con tu base de datos
-          number,           // Reemplaza con tu ID de usuario
-          string,           // Reemplaza con tu contraseña
-          "mrp.bom",        // Modelo de Odoo para listas de materiales (Bill of Materials)
-          "create",         // Método para crear la lista de materiales
+          environment.db,
+          2,           
+          "LAfacil123-.-",          
+          "mrp.bom",        
+          "create",         
           [
             {
-              "product_tmpl_id": 39,          // ID del producto principal al que pertenece la BoM (reemplazar con el ID real)
-              "product_qty": 1.0,            // Cantidad del producto que se va a producir
-              "type": "d",              // Tipo de BoM: "normal" para producción, "phantom" para kits
-              "bom_line_ids": [
-                [0, 0, {                          // Crear una línea de BOM
-                  "product_id": mrpbomLine.product_id,   // ID del material
-                  "product_qty": 1,      // Cantidad del material
-                  "product_uom_id": 10      // ID de la unidad de medida
-                }],
-                [0, 0, {                          // Otra línea de BOM (opcional)
-                  "product_id": mrpbomLine.product_id,  // ID de otro material
-                  "product_qty": 1,     // Cantidad del otro material
-                  "product_uom_id": 8     // ID de la unidad de medida del otro material
-                }]
-              ]
+              "product_tmpl_id": 39,          
+              "product_qty": 1.0,            
+              "type": "normal",              
+              "bool_field_1": false,      
+              "int_field_1": draft.id,     
+              "bom_line_ids":mrpBomLinesMadre
             }
           ]
         ]
       },
       "id": 1
     };
-    //console.log('oportunidad que se creara dvd: ',body)
+    console.log('mrpBom que se creara amy: ',body)
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }
+
 
 
 

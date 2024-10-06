@@ -39,7 +39,7 @@
             </ion-button>
           </ion-buttons>
         </ion-item>
-        <div size="6" size-md="6" style="height:150px;overflow:hidden;">
+        <div size="6" size-md="6" style="height:150px;overflow-y:scroll;">
           <div *ngFor="let mix of filteredMixes">
               <span *ngIf="mix.id==selectedProduct.id" style="font-size:11px;z-index:999;cursor:pointer;color: #f71818;width:100%;" (click)="highlightedProduct(mix)">{{mix.name}}</span>
               <span *ngIf="mix.id!=selectedProduct.id" style="font-size:11px;z-index:999;cursor:pointer;" (click)="highlightedProduct(mix)">{{mix.name}}</span>
@@ -106,7 +106,7 @@
                       <ion-label position="floating">Concentración mg</ion-label>
                       <ion-input 
                         type="text" 
-                        [(ngModel)]="concentracionMg.product_uom_qty" 
+                        [(ngModel)]="concentracionMg.product_qty" 
                         name="numero"
                         required 
                         (ionInput)="validateifConcentracionMgIsNumber($event)">
@@ -119,7 +119,7 @@
                       <ion-label position="floating">mL</ion-label>
                       <ion-input 
                         type="text" 
-                        [(ngModel)]="concentracionMl.product_uom_qty" 
+                        [(ngModel)]="concentracionMl.product_qty" 
                         name="numeroMl"
                         required 
                         (ionInput)="validateifConcentracionMlIsNumber($event)">
@@ -132,7 +132,7 @@
                       <ion-label position="floating">Vol. final (UI)</ion-label>
                       <ion-input 
                         type="text" 
-                        [(ngModel)]="concentracionVf.product_uom_qty" 
+                        [(ngModel)]="concentracionVf.product_qty" 
                         name="numeroVf"
                         required 
                         (ionInput)="validateifConcentracionVfIsNumber($event)">

@@ -143,17 +143,17 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   isVfValid: boolean = true;
   concentracionMg = {
     product_id: 0,
-    product_uom_qty: 0,
+    product_qty: 0,
     product_uom_id: 0,
   }
   concentracionMl = {
     product_id: 0,
-    product_uom_qty: 0,
+    product_qty: 0,
     product_uom_id: 0,
   }
   concentracionVf = {
     product_id: 0,
-    product_uom_qty: 0,
+    product_qty: 0,
     product_uom_id: 0,
   }
   mrpBomLinesMadre:any=[];
@@ -222,11 +222,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
     const mrpBomline = {
       product_id: 0,
-      product_uom_qty: 0,
+      product_qty: 0,
       product_uom_id: 0,
     }
     mrpBomline.product_id=product_util_id;
-    mrpBomline.product_uom_qty=1;
+    mrpBomline.product_qty=1;
     mrpBomline.product_uom_id=event.detail.value.id;
     this.pushMrpBomLine(mrpBomline)
   }
@@ -234,11 +234,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   setConcentraciones(product_util_id:number,cantidad:any,uom:number): void {
     const mrpBomline = {
       product_id: 0,
-      product_uom_qty: 0,
+      product_qty: 0,
       product_uom_id: 0,
     }
     mrpBomline.product_id=product_util_id;
-    mrpBomline.product_uom_qty=cantidad;
+    mrpBomline.product_qty=cantidad;
     mrpBomline.product_uom_id=uom;
     this.pushMrpBomLine(mrpBomline)
   }
@@ -268,12 +268,12 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //para ir haciendo las cosas mas angularosamente y mas ionicamente
 
   pushMrpBomLine(mrpBomline){
-    console.log('mrpBomLine antes:', mrpBomline);
+    //console.log('mrpBomLine antes:', mrpBomline);
     this.mrpBomLines.push(0,0,mrpBomline);
-    //this.mrpBomLinesMadre.push(this.mrpBomLines);
+    this.mrpBomLinesMadre.push(this.mrpBomLines);
     //console.log('Elemento seleccionado:', this.opcionSeleccionada);
-    console.log('mrpBomLines:', this.mrpBomLines);
-    //console.log('mrpBomLinesMadre:', this.mrpBomLinesMadre);
+    //console.log('mrpBomLines:', this.mrpBomLines);
+    console.log('mrpBomLinesMadre:', this.mrpBomLinesMadre);
 
   }
 
@@ -530,9 +530,9 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     //console.log('mrpBomLines antes que se va a crear es :', this.mrpBomLines);
     //console.log('mrpBomLinesMadre antes que se va a crear es :', this.mrpBomLinesMadre);
     // this.setConcentraciones(2,15);
-    this.setConcentraciones(272,this.concentracionMg.product_uom_qty,2);
-    this.setConcentraciones(289,this.concentracionMl.product_uom_qty,6);
-    this.setConcentraciones(274,this.concentracionVf.product_uom_qty,13);
+    this.setConcentraciones(272,this.concentracionMg.product_qty,2);
+    this.setConcentraciones(273,this.concentracionMl.product_qty,6);
+    this.setConcentraciones(274,this.concentracionVf.product_qty,13);
     if(this.selectedProduct.id>0){
       if(this.selectedProductCantidad==0){
         alert('no se ha seleccionado ningun medicamento')
@@ -596,9 +596,9 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   // }
 
   createMrpBom(){
-    this.mrpBomService.createMrpBom(this.storedObject.id,this.storedObject.string,this.selectedProduct.id,this.mrpBomLinesMadre).subscribe({
+    this.mrpBomService.createMrpBom(this.storedObject.id,this.storedObject.string,this.selectedProduct.id,this.selectedProductCantidad,this.mrpBomLinesMadre,this.draftLocal).subscribe({
       next: (response: any) => {
-        console.log('peticion, createMrpBom que se creo es: ',response.result);
+        console.log('peticion, createMrpBom: ',response);
         //registrar detalleDraft
         this.addSaleOrderLine()
         //this.modelA = response.result;
@@ -907,12 +907,12 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       // Remover caracteres no válidos
       //this.numero = inputChar.replace(/[^0-9]/g, '');
       this.numero='0';
-      this.concentracionMg.product_uom_qty=0;
+      this.concentracionMg.product_qty=0;
     }else{
       if(!Number(this.numero)){
-        this.concentracionMg.product_uom_qty=0
+        this.concentracionMg.product_qty=0
       }
-      this.concentracionMg.product_uom_qty = Number(event.detail.value);
+      this.concentracionMg.product_qty = Number(event.detail.value);
     }
   }
 
@@ -925,12 +925,12 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       // Remover caracteres no válidos
       //this.numero = inputChar.replace(/[^0-9]/g, '');
       this.numeroMl='0';
-      this.concentracionMl.product_uom_qty=0;
+      this.concentracionMl.product_qty=0;
     }else{
       if(!Number(this.numeroMl)){
-        this.concentracionMl.product_uom_qty=0
+        this.concentracionMl.product_qty=0
       }
-      this.concentracionMl.product_uom_qty = Number(event.detail.value);
+      this.concentracionMl.product_qty = Number(event.detail.value);
     }
   }
 
@@ -943,12 +943,12 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       // Remover caracteres no válidos
       //this.numero = inputChar.replace(/[^0-9]/g, '');
       this.numeroVf='0';
-      this.concentracionVf.product_uom_qty=0;
+      this.concentracionVf.product_qty=0;
     }else{
       if(!Number(this.numeroVf)){
-        this.concentracionVf.product_uom_qty=0
+        this.concentracionVf.product_qty=0
       }
-      this.concentracionVf.product_uom_qty = Number(event.detail.value);
+      this.concentracionVf.product_qty = Number(event.detail.value);
     }
   }
 
