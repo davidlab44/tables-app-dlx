@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { ProductData } from '../interfaces/opportunity';
 import { environment } from '../../environments/environment';
 import { Patient } from '../interfaces/patient';
+import { SaleOrderDraft } from '../interfaces/sale-order';
 
 @Injectable({
   providedIn: 'root'
@@ -68,7 +69,7 @@ export class SaleOrderService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
-  public createQuotation(number:number,string:string,patient:Patient,orderLine: any, granId:number): Observable<any> {
+  public createQuotation(number:number,string:string,draftLocal:SaleOrderDraft,orderLine: any, granId:number): Observable<any> {
     //Importante: cuando creo la oportunidad le pongo que el salesperson (o sea field 'use_id') es 2 (que es lmi usuario administrador , 
     //esto tiene un proposito , cuando voy a mostrar en la interfaz de usuario las elegidas yo valido si es diferente de 1 , voalaaa es porque esa es la elegida 
     // quiere decir que ese cam,po 'user_id'  se modifico
@@ -145,7 +146,7 @@ export class SaleOrderService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
-  public addSaleOrderLine(number: number, string: string): Observable<any> {
+  public addSaleOrderLine(number: number, string: string,saleOrderLine:any): Observable<any> {
     const body = {
       jsonrpc: "2.0",
       method: "call",
@@ -160,9 +161,9 @@ export class SaleOrderService {
           "create",
           [
             {
-              "order_id": 1,              // Replace with the actual Sale Order ID
-              "product_id": 39,            // Replace with the actual Product ID
-              "product_uom_qty": 5,       // Quantity of the product
+              "order_id": saleOrderLine.order_id,              // Replace with the actual Sale Order ID
+              "product_id": saleOrderLine.product_id,            // Replace with the actual Product ID
+              "product_uom_qty": saleOrderLine.product_uom_qty,       // Quantity of the product
               "price_unit": 100.00,       // Price per unit
               "discount": 10              // Discount (percentage)
             }

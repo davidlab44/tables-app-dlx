@@ -16,6 +16,7 @@ import { SignupPage } from '../signup/signup';
 import { SaleOrderService } from '../../services/sale-order.service';
 import { MrpBomService } from '../../service/mrp-bom.service';
 import { GranService } from '../../services/gran.service';
+import { SaleOrderDraft } from '../../interfaces/sale-order';
 
 @Component({
   selector: 'page-speaker-list',
@@ -38,7 +39,9 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   showSearchbar: boolean=false;
   queryText = '';
   isPatientFilled: boolean =false;
-  draftLocal:any={
+  draftLocal:SaleOrderDraft={
+    id:0,
+    int_field_1:0,
     patient_name: '',
     patient_type_document: 1,
     patient_dni: '',
@@ -153,7 +156,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     product_uom_qty: 0,
     product_uom_id: 0,
   }
-  product_tmpl_id=0;
   mrpBomLinesMadre:any=[];
   mrpBomLines:any=[];
 
@@ -468,9 +470,33 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
 
 
+  //###########################
+  //draft detalles
+  //###########################
 
+  saleOrderLine={
+    order_id:0,
+    product_id:0,
+    product_uom_qty:0,
+  }
+  addSaleOrderLine(){
+    this.saleOrderLine.order_id=this.draftLocal.id;
+    this.saleOrderService.addSaleOrderLine(this.storedObject.id,this.storedObject.string,this.saleOrderLine).subscribe({
+      next: (response: any) => {
+        console.log('addSaleOrderLine response: ',response);
+        //registrar detalleDraft
 
-
+        //this.modelA = response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('createMrpBom complete');
+      }
+    });
+  }
  
 
   //==================================== 
@@ -484,19 +510,28 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.setConcentraciones(272,this.concentracionMg.product_uom_qty,2);
     this.setConcentraciones(289,this.concentracionMl.product_uom_qty,6);
     this.setConcentraciones(274,this.concentracionVf.product_uom_qty,13);
+    if(this.selectedProduct.id>0){
+      if(this.selectedProductCantidad==0){
+        alert('no se ha seleccionado ningun medicamento')
+        return
+      }
+      this.createMrpBom();
+    }else{
+      alert('no se ha seleccionado ningun medicamento')
+    }
     //console.log('mrpBomLines que se va a crear es :', this.mrpBomLines);
     //console.log('mrpBomLinesMadre que se va a crear es :', this.mrpBomLinesMadre);
-    if(this.selectedDraft.id==0&&this.selectedProductCantidad>0){
-      this.createMrpBom();
-      // si es zero se crea una nueva (con datos del paciente, registro en draft details....)
-    }else{
-      if(this.editing=true){
-        //si editing es true => elimina la BOM que esta creada  para este producto en el modelo mrp_bom y mrp_bom_detalles |
-        //y despues que hagas eso crea esta nueva Bom con su respesctivo idProduct y sus detalles 
-      }else{
-        //si !editing | crea la Bom y | agrega este producto  a los detalles de la esta draft (toma el id de la draft que te pasaron) 
-      }
-    }
+    // if(this.selectedDraft.id==0&&this.selectedProductCantidad>0){
+    //   this.createMrpBom();
+    //   // si es zero se crea una nueva (con datos del paciente, registro en draft details....)
+    // }else{
+    //   if(this.editing=true){
+    //     //si editing es true => elimina la BOM que esta creada  para este producto en el modelo mrp_bom y mrp_bom_detalles |
+    //     //y despues que hagas eso crea esta nueva Bom con su respesctivo idProduct y sus detalles 
+    //   }else{
+    //     //si !editing | crea la Bom y | agrega este producto  a los detalles de la esta draft (toma el id de la draft que te pasaron) 
+    //   }
+    // }
     //##########################################################################################
     //##########################################################################################
     // 1-peticion => se setea el nombre en draft
@@ -538,10 +573,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   // }
 
   createMrpBom(){
-    this.product_tmpl_id=39
-    this.mrpBomService.createMrpBom(this.storedObject.id,this.storedObject.string,this.product_tmpl_id,this.mrpBomLinesMadre).subscribe({
+    this.mrpBomService.createMrpBom(this.storedObject.id,this.storedObject.string,this.selectedProduct.id,this.mrpBomLinesMadre).subscribe({
       next: (response: any) => {
         console.log('peticion, createMrpBom que se creo es: ',response.result);
+        //registrar detalleDraft
+        this.addSaleOrderLine()
         //this.modelA = response.result;
       },
       error: (error: any) => {
@@ -600,7 +636,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //     },
   //     complete: () => {
   //       console.log('modelA complete');
-  //       this.agregarProductoAlaDraft(this.product_tmpl_id)
   //     }
   //   });
   // }

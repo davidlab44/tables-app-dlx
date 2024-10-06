@@ -41,8 +41,8 @@
         </ion-item>
         <div size="6" size-md="6" style="height:150px;overflow:hidden;">
           <div *ngFor="let mix of filteredMixes">
-              <span *ngIf="mix.id==selectedProduct.id" style="font-size:11px;z-index:999;cursor:pointer;color: #f71818;width:100%;" (click)="agregarelementoalpedido2(mix)">{{mix.name}}</span>
-              <span *ngIf="mix.id!=selectedProduct.id" style="font-size:11px;z-index:999;cursor:pointer;" (click)="highlightProduct(mix)">{{mix.name}}</span>
+              <span *ngIf="mix.id==selectedProduct.id" style="font-size:11px;z-index:999;cursor:pointer;color: #f71818;width:100%;" (click)="highlightedProduct(mix)">{{mix.name}}</span>
+              <span *ngIf="mix.id!=selectedProduct.id" style="font-size:11px;z-index:999;cursor:pointer;" (click)="highlightedProduct(mix)">{{mix.name}}</span>
           </div>
         </div>
         <form (ngSubmit)="createMrpBomHelper()" style="width:100%;">
