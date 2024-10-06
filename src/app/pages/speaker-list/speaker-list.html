@@ -170,34 +170,43 @@
               </ion-button>
             </div>
             <div *ngIf="drafts.length>0">
-              <div *ngFor="let drft of drafts">
+              <div *ngFor="let dr of drafts; let i = index">
                 <table style="width:100%;">
                   <tr style="width:100%; background-color: #d5d5d5;cursor:pointer;">
                     <td style="width:50%;">
                       <br>
-                      <span (click)="editarDraftHeaders(drft)" style="font-size:11px;">{{drft.patient_name}}</span>
+                      <span (click)="editarDraftHeaders(dr)" style="font-size:11px;">{{dr.patient_name}}</span>
                       <br>
                     </td>
                     <td style="width:20%;">
                       <br>
-                      <span style="cursor:pointer;" (click)="editarDraftHeaders(drft)" style="font-size:11px;">{{drft.patient_dni}}</span>
+                      <span style="cursor:pointer;" (click)="editarDraftHeaders(dr)" style="font-size:11px;">{{dr.patient_dni}}</span>
                       <br>
                     </td>
                     <td style="width:20%;">
                       <br>
-                      <span style="cursor:pointer;" (click)="editarDraftHeaders(drft)" style="font-size:11px;">{{drft.patient_area}}</span>
+                      <span style="cursor:pointer;" (click)="editarDraftHeaders(dr)" style="font-size:11px;">{{dr.patient_area}}</span>
                       <br>
                     </td>
                     <td>
                       <br>
-                      <span style="cursor:pointer;" (click)="eliminarDraft(drft)">x</span>
+                      <span style="cursor:pointer;" (click)="eliminarDraft(dr)">x</span>
                       <br>
                     </td>
                   </tr>
-                  <!-- <tr >
-                    <td *ngif="">{{}}</td>
-                  </tr> -->
                 </table>
+                <ion-row *ngFor="let sol of serverSaleOrderLineList">
+                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;" size="1">{{i}}</ion-col>
+                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;" size="10">{{sol.product_id[1]}}</ion-col>
+                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;display:flex;" size="1">x</ion-col>
+                </ion-row>
+                <!-- <table>
+                  <tr >
+                    <td *ngIf="sol.order_id[0]==dr.id" style="font-size:7px;width:5%;">{{i}}</td>
+                    <td *ngIf="sol.order_id[0]==dr.id" style="font-size:7px;width:90%;">{{sol.product_id[1]}}</td>
+                    <td *ngIf="sol.order_id[0]==dr.id" style="font-size:7px;">X</td>
+                  </tr>
+                </table> -->
               </div>
               <br>
               <hr>
@@ -329,7 +338,7 @@
                     <ion-row>
                       <ion-col size="6">
                         <!-- <ion-label>Presentación</ion-label> -->
-                        <ion-select (ionChange)="onItemSelected($event, 267)" name="presentacion" placeholder="Presentacion" interface="popover">
+                        <ion-select (ionChange)="onItemSelected($event, 267)" name="presentacion" placeholder="Presentación" interface="popover">
                           <ion-select-option value="" disabled selected>Presentación</ion-select-option>
                           <ion-select-option *ngFor="let pres of presentaciones" [value]="pres">{{ pres.name }}</ion-select-option>
                         </ion-select>

@@ -416,6 +416,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       next: (response: any) => {
         this.drafts=response.result;
         console.log('getDrafts ',this.drafts);
+        this.getSaleOrderLines();
         //this.modelA = response.result;
       },
       error: (error: any) => {
@@ -424,6 +425,24 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       },
       complete: () => {
         console.log('getDrafts complete');
+      }
+    });
+  }
+
+  serverSaleOrderLineList:any[]=[];
+  getSaleOrderLines(){
+    this.saleOrderService.getAllSaleOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
+      next: (response: any) => {
+        this.serverSaleOrderLineList=response.result;
+        console.log('getAllSaleOrderLines response : ',response);
+        console.log('getAllSaleOrderLines: ',this.serverSaleOrderLineList);
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('getDrafts complete');
       }
     });
   }
