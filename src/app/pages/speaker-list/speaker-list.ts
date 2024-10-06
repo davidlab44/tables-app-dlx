@@ -506,6 +506,38 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
+  deleteDraft(granId:number,dr:SaleOrderDraft){
+    this.mrpBomService.getIdsToDeleteBYDRAFTOJO(this.storedObject.id,this.storedObject.string,dr.id).subscribe({
+      next: (response: any) => {
+        //this.drafts=response.result;
+        console.log('getIdsToDeleteBYDRAFTOJO ',response);
+        this.mrpBomService.deleteIds(this.storedObject.id,this.storedObject.string,response.result).subscribe({
+          next: (response: any) => {
+            //this.drafts=response.result;
+            console.log('deleteIds response ',response);
+            this.deleteDraftById(dr.id)
+            //this.modelA = response.result;
+          },
+          error: (error: any) => {
+            //alert('Error: ' + error);
+            console.log('Error: ' + error);
+          },
+          complete: () => {
+            //console.log('deleteMrpBom complete');
+          }
+        });
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('deleteMrpBom complete');
+      }
+    });
+
+  }
+
 
   
 
@@ -559,6 +591,61 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       }
     });
   }
+
+  // deleteSaleOrderLineByDraftAndProduct(draftId:number,productId:any){
+  //   this.saleOrderService.getIdsToDelete(this.storedObject.id,this.storedObject.string,draftId,productId).subscribe({
+  //     next: (response: any) => {
+  //       //this.drafts=response.result;
+  //       console.log('saleOrderService.getIdsToDelete response:  ',response);
+  //       //this.modelA = response.result;
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       //console.log('deleteMrpBom complete');
+  //     }
+  //   });
+  // }
+
+  deleteOrderLineAndMrpBom(granId:number,dr:SaleOrderDraft,sol:any){
+    console.log('sol es: ',sol)
+    console.log('order_id: ',sol.order_id[0])
+    console.log('product_id: ',sol.product_id[0])
+    this.mrpBomService.getIdsToDelete(this.storedObject.id,this.storedObject.string,sol.order_id[0],sol.product_id[0]).subscribe({
+      next: (response: any) => {
+        //this.drafts=response.result;
+        console.log('getIdsToDelete ',response);
+        this.mrpBomService.deleteIds(this.storedObject.id,this.storedObject.string,response.result).subscribe({
+          next: (response: any) => {
+            //this.drafts=response.result;
+            console.log('deleteIds response david',response);
+            this.deleteSaleOrderLine(granId,dr,sol)
+            //this.deleteDraftById(dr.id)
+            //this.modelA = response.result;
+          },
+          error: (error: any) => {
+            //alert('Error: ' + error);
+            console.log('Error: ' + error);
+          },
+          complete: () => {
+            //console.log('deleteMrpBom complete');
+          }
+        });
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('deleteMrpBom complete');
+      }
+    });
+
+  }
+
+
   
  
 
@@ -646,41 +733,10 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.draftLocal=draft
     this.selectedProduct=sol;
   }
- 
-  deleteMrpBom(granId:number,dr:SaleOrderDraft,sol:any){
-    console.log('sol es: ',sol)
-    console.log('order_id: ',sol.order_id[0])
-    console.log('product_id: ',sol.product_id[0])
-    this.mrpBomService.getIdsToDelete(this.storedObject.id,this.storedObject.string,sol.order_id[0],sol.product_id[0]).subscribe({
-      next: (response: any) => {
-        //this.drafts=response.result;
-        console.log('getIdsToDelete ',response);
-        this.mrpBomService.deleteIds(this.storedObject.id,this.storedObject.string,response.result).subscribe({
-          next: (response: any) => {
-            //this.drafts=response.result;
-            console.log('deleteIds response ',response);
-            this.deleteDraftById(dr.id)
-            //this.modelA = response.result;
-          },
-          error: (error: any) => {
-            //alert('Error: ' + error);
-            console.log('Error: ' + error);
-          },
-          complete: () => {
-            //console.log('deleteMrpBom complete');
-          }
-        });
-      },
-      error: (error: any) => {
-        //alert('Error: ' + error);
-        console.log('Error: ' + error);
-      },
-      complete: () => {
-        //console.log('deleteMrpBom complete');
-      }
-    });
 
-  }
+
+ 
+
 
 
 

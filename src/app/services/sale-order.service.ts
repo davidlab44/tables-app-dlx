@@ -524,6 +524,65 @@ export class SaleOrderService {
   
 
 
+
+  // public getIdsToDelete(number:number,string:string,order_id:number,product_id:number,): Observable<any> {
+  //   const body = {
+  //     "jsonrpc": "2.0",
+  //     "method": "call",
+  //     "params": {
+  //         "service": "object",
+  //         "method": "execute_kw",
+  //         "args": [
+  //           environment.db,
+  //             number,
+  //             string,      // Contraseña del usuario
+  //             "sale.order.line",     // Modelo sale.order.line
+  //             "search",              // Método para buscar registros
+  //             [
+  //                 [
+  //                     ["order_id", "=", order_id],
+  //                     ["product_id", "=", product_id]
+  //                 ]
+  //             ]
+  //         ],
+  //         "kwargs": {
+  //             "context": {}
+  //         }
+  //     },
+  //     "id": 5
+  //   };
+  //   console.log('consulta que se realizara: ',body)
+  //   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+  //   return this.http.post(this.API_URL, body, { headers });
+  // }
+
+
+
+  // public deleteSaleOrderLineByDraftAndProduct(number: number, string: string, draftId: number,productId:number): Observable<any> {
+  //   const body = {
+  //     jsonrpc: "2.0",
+  //     method: "call",
+  //     params: {
+  //       service: "object",
+  //       method: "execute_kw",
+  //       args: [
+  //         environment.db,
+  //         number,
+  //         string,
+  //         "sale.order.line",
+  //         "unlink",
+  //         [[idLine]] // List containing the ID of the record to be deleted
+  //       ]
+  //     },
+  //     id: 1
+  //   };
+  //   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+  //   return this.http.post(this.API_URL, body, { headers });
+  // }
+
+
+
+
   //###############################
   // Model A
   //###############################

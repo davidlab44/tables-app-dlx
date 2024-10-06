@@ -201,8 +201,40 @@ export class MrpBomService {
   }
 
 
+  public getIdsToDeleteBYDRAFTOJO(number:number,string:string,draft_id:number,): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+            environment.db,        // Nombre de la base de datos
+              2,                   // ID del usuario
+              "LAfacil123-.-",     // Contraseña del usuario
+              "mrp.bom",           // Modelo BOM
+              "search",            // Método para buscar registros
+              [
+                  [
+                      ["int_field_1", "=", draft_id]
+                  ]
+              ]
+          ],
+          "kwargs": {
+              "context": {}
+          }
+      },
+      "id": 5
+    };
+    console.log('consulta que se realizara: ',body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
 
-  
+
+
+
+
 
 
 

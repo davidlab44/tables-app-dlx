@@ -27,8 +27,8 @@ export class AppComponent implements OnInit {
     },
     {
       title: 'Historial',
-      url: '/app/tabs/speakers',
-      icon: 'calendar'
+      url: '/app/tabs/Map',
+      icon: 'document-text'
     }
   ];
   // appPages = [
