@@ -68,7 +68,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   tinfusion: Vehicle[] = [];
   bom:Mix = {
     id: 0,
-    product_tmpl_id:0,
+    product_tmpl_id:[0,''],
     name: '',
     description: '',
     create_uid: [0, ''],
@@ -307,7 +307,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   clear(){
     this.bom={
       id: 0,
-      product_tmpl_id:0,
+      product_tmpl_id:[0,''],
       name: '',
       description: '',
       create_uid: [0, ''],
@@ -327,7 +327,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
   selectedProduct:Mix={
     id: 0,
-    product_tmpl_id:0,
+    product_tmpl_id:[0,''],
     name: '',
     description: '',
     create_uid: [0,''],
@@ -345,6 +345,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
   highlightedProduct(mix:Mix){
     this.selectedProduct=mix;
+    console.log('seleccionado',this.selectedProduct)
   }
 
   selectedProductCantidad:number=0;
@@ -489,6 +490,22 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
+  deleteDraftById(id:number){
+    this.saleOrderService.deleteDraftById(this.storedObject.id,this.storedObject.string,id).subscribe({
+      next: (response: any) => {
+        //this.drafts=response.result;
+        console.log('deleteDraftById response: ',response);
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('getDrafts complete');
+      }
+    });
+  }
+
 
   
 
@@ -571,15 +588,22 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.mrpBomLinesMadre.push(this.mrpBomLinePresentacion);
     this.mrpBomLinesMadre.push(this.mrpBomLineVehicle);
     this.mrpBomLinesMadre.push(this.mrpBomLineVia);
-    this.mrpBomLinesMadre.push(this.mrpBomLineInfusion);
+    //this.mrpBomLinesMadre.push(this.mrpBomLineInfusion);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMg);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMl);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionUi);
-    this.mrpBomService.createMrpBom(this.storedObject.id,this.storedObject.string,this.selectedProduct.product_tmpl_id,this.selectedProductCantidad,this.mrpBomLinesMadre,this.draftLocal).subscribe({
+    this.mrpBomService.createMrpBom(this.storedObject.id,this.storedObject.string,this.selectedProduct.product_tmpl_id[0],this.selectedProductCantidad,this.mrpBomLinesMadre,this.draftLocal).subscribe({
       next: (response: any) => {
         //registrar detalleDraft
         this.addSaleOrderLine()
         console.log('peticion, createMrpBom response: ',response);
+        this.mrpBomLinePresentacion=[];
+        this.mrpBomLineVehicle=[];
+        this.mrpBomLineVia=[];
+        this.mrpBomLineInfusion=[];
+        this.mrpBomLineConcentracionMg=[];
+        this.mrpBomLineConcentracionMl=[];
+        this.mrpBomLineConcentracionUi=[];
         //this.modelA = response.result;
       },
       error: (error: any) => {
@@ -631,7 +655,21 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       next: (response: any) => {
         //this.drafts=response.result;
         console.log('getIdsToDelete ',response);
-        //this.modelA = response.result;
+        this.mrpBomService.deleteIds(this.storedObject.id,this.storedObject.string,response.result).subscribe({
+          next: (response: any) => {
+            //this.drafts=response.result;
+            console.log('deleteIds response ',response);
+            this.deleteDraftById(dr.id)
+            //this.modelA = response.result;
+          },
+          error: (error: any) => {
+            //alert('Error: ' + error);
+            console.log('Error: ' + error);
+          },
+          complete: () => {
+            //console.log('deleteMrpBom complete');
+          }
+        });
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -641,20 +679,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         //console.log('deleteMrpBom complete');
       }
     });
-    // this.mrpBomService.deleteBomLine(this.storedObject.id,this.storedObject.string,sol.order_id[0],sol.order_id[0].id).subscribe({
-    //   next: (response: any) => {
-    //     //this.drafts=response.result;
-    //     console.log('deleteBomLine ',response);
-    //     //this.modelA = response.result;
-    //   },
-    //   error: (error: any) => {
-    //     //alert('Error: ' + error);
-    //     console.log('Error: ' + error);
-    //   },
-    //   complete: () => {
-    //     //console.log('deleteMrpBom complete');
-    //   }
-    // });
+
   }
 
 

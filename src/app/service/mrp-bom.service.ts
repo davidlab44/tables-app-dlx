@@ -61,7 +61,7 @@ export class MrpBomService {
   //   return this.http.post(this.API_URL, body, { headers });
   // }
 
-  public createMrpBom(number:number,string:string,productId:number,cant:number,mrpBomLinesMadre: any,draft:SaleOrderDraft): Observable<any> {
+  public createMrpBom(number:number,string:string,producTmpltId:number,cant:number,mrpBomLinesMadre: any,draft:SaleOrderDraft): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
@@ -76,7 +76,7 @@ export class MrpBomService {
           "create",         
           [
             {
-              "product_id": productId,          
+              "product_tmpl_id": producTmpltId,          
               "product_qty": cant,            
               "type": "normal",              
               "bool_field_1": false,      
@@ -165,7 +165,7 @@ export class MrpBomService {
           "mrp.bom.line",
           "search_read",
           [[]],
-          {"fields": ["id", "product_id"]}
+          {"fields": ["id"]}
         ]
       },
       id: 1
@@ -214,14 +214,14 @@ export class MrpBomService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-            environment.db,               // Nombre de la base de datos
+            environment.db,        // Nombre de la base de datos
               2,                   // ID del usuario
               "LAfacil123-.-",     // Contraseña del usuario
               "mrp.bom",           // Modelo BOM
               "search",            // Método para buscar registros
               [
                   [
-                      ["product_id", "=", product_id],
+                      ["product_tmpl_id", "=", product_id],
                       ["int_field_1", "=", order_id]
                   ]
               ]
@@ -232,10 +232,40 @@ export class MrpBomService {
       },
       "id": 5
     };
-    console.log('consulta que se realoizara: ',body)
+    console.log('consulta que se realizara: ',body)
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }
+
+
+
+  public deleteIds(number:number,string:string,deleteIdsArray:any,): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+              "vic",
+              2,
+              "LAfacil123-.-",
+              "mrp.bom",
+              "unlink",
+              [
+                deleteIdsArray  // Reemplazar con la lista de IDs obtenidos del resultado del paso anterior
+              ]
+          ]
+      },
+      "id": 2
+    };
+    console.log('consulta que se realizara: ',body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  
+
 
 
 

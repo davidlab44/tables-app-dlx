@@ -1,6 +1,6 @@
 export interface Mix {
     id: number;
-    product_tmpl_id:number;
+    product_tmpl_id:[number,string];
     name: string;
     description:string;
     create_uid:[number,string];
