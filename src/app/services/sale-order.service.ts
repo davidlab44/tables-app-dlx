@@ -68,7 +68,7 @@ export class SaleOrderService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
-  public createQuotation(number:number,string:string,patient:Patient,orderLine: any): Observable<any> {
+  public createQuotation(number:number,string:string,patient:Patient,orderLine: any, granId:number): Observable<any> {
     //Importante: cuando creo la oportunidad le pongo que el salesperson (o sea field 'use_id') es 2 (que es lmi usuario administrador , 
     //esto tiene un proposito , cuando voy a mostrar en la interfaz de usuario las elegidas yo valido si es diferente de 1 , voalaaa es porque esa es la elegida 
     // quiere decir que ese cam,po 'user_id'  se modifico
@@ -121,6 +121,7 @@ export class SaleOrderService {
               {
                 "partner_id": 2,
                 "user_id": 2,
+                "int_field_1": granId,
                 "patient_name": "NA",
                 "patient_type_document": "",
                 "patient_dni": "NA",
@@ -280,6 +281,36 @@ export class SaleOrderService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
+  public saveDraftHeadersInRemoteServer(number:number,string:string,draft:any): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          environment.db,       // Replace with your database name
+          number,              // Replace with the user ID
+          string, // Replace with your password
+          "sale.order",   // Odoo model for quotations
+          "write",        // Method to update the record
+          [
+            [draft.id],         // ID of the quotation to update (replace with actual quotation ID)
+            {
+              "patient_name": draft.patient_name,
+              "patient_type_document": 1,
+              "patient_dni": draft.patient_dni,
+              "patient_area": draft.patient_area,  // ID of the salesperson (replace with actual salesperson ID)
+            }
+          ]
+        ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
   public getDrafts(number:number,string:string): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
@@ -294,6 +325,31 @@ export class SaleOrderService {
           "sale.order",
           "search_read",
           [[["state", "=", "draft"]]],
+          {"fields": ["id", "name", "partner_id", "user_id", "note", "amount_total", "order_line",
+          "patient_name", "patient_type_document", "patient_dni", "patient_area" ]}
+        ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+
+  public getDraftsBelongToThisGran(number:number,string:string,granId:number): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          environment.db,
+          number,
+          string,
+          "sale.order",
+          "search_read",
+          [[["state", "=", "draft"],["int_field_1", "=", granId]]],
           {"fields": ["id", "name", "partner_id", "user_id", "note", "amount_total", "order_line",
           "patient_name", "patient_type_document", "patient_dni", "patient_area" ]}
         ]
@@ -409,9 +465,34 @@ export class SaleOrderService {
   }
 
 
+  public deleteDraftById(number:number,string:string,quotation_id:number): Observable<any> {
+    const body =   {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          environment.db,
+          number,
+          string,
+          "sale.order",
+          "unlink",
+          [
+            [quotation_id]
+          ]
+        ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
 
-  
-  
+
+  //###############################
+  // Model A
+  //###############################
   public postularmeAEstaOportunidad(number:number,string:string,idQuotation:number,myResPartner:number): Observable<any> {
     console.log(number)
     console.log(string)

@@ -5,18 +5,23 @@
         <form style="width: 100%; display: flex; align-items: center; margin: 0;">
           <ion-col size="6">
             <ion-item style="--padding-top: 0px; --padding-bottom: 0px;">
-              <ion-input type="text" [(ngModel)]="patient.name" name="patientName" required style="font-size: 12px;" placeholder="Nombre del paciente"></ion-input>
+              <ion-input type="text" [(ngModel)]="draftLocal.patient_name" name="patientName" required style="font-size: 12px;" placeholder="Nombre del paciente"></ion-input>
             </ion-item>
           </ion-col>
           <ion-col size="3">
             <ion-item style="--padding-top: 0px; --padding-bottom: 0px;">
-              <ion-input type="text" [(ngModel)]="patient.dni" name="dni" required style="font-size: 12px;" placeholder="Número de identificación"></ion-input>
+              <ion-input type="text" [(ngModel)]="draftLocal.patient_dni" name="dni" required style="font-size: 12px;" placeholder="Número de identificación"></ion-input>
             </ion-item>
           </ion-col>
           <ion-col size="2">
             <ion-item style="--padding-top: 0px; --padding-bottom: 0px;">
-              <ion-input type="text" [(ngModel)]="patient.bed" name="bed" required style="font-size: 12px;" placeholder="Cama"></ion-input>
+              <ion-input type="text" [(ngModel)]="draftLocal.patient_area" name="bed" required style="font-size: 12px;" placeholder="Cama"></ion-input>
             </ion-item>
+          </ion-col>
+          <ion-col size="1">
+              <ion-button (click)="saveDraftHeadersInRemoteServer(draftLocal)">
+                <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+              </ion-button>
           </ion-col>
         </form>
         <ion-item style="margin-top:-10px;">
@@ -156,32 +161,42 @@
           </ion-row> 
         </form>
       </ion-col>
-      <ion-col size="6">
+      <ion-col size="6" style="border:solid 1px #d5d5d5;">
         <ion-row>
           <ion-col>
-            <div>
-              <ion-button (click)="createGran()">Crear Gran</ion-button>
+            <div style="text-align: end;">
+              <ion-button (click)="createDraft()">
+                <ion-icon slot="icon-only" name="person-add-outline"></ion-icon>
+              </ion-button>
             </div>
             <div *ngIf="drafts.length>0">
               <div *ngFor="let drft of drafts">
                 <table style="width:100%;">
-                  <tr style="width:100%;">
-                    <td style="width:40%;">
+                  <tr style="width:100%; background-color: #d5d5d5;cursor:pointer;">
+                    <td style="width:50%;">
                       <br>
-                      <span (click)="editarEstaMezcla(m)" style="font-size:11px;">{{drft.id}}</span>
+                      <span (click)="editarDraftHeaders(drft)" style="font-size:11px;">{{drft.patient_name}}</span>
                       <br>
                     </td>
-                    <td style="width:40%;">
+                    <td style="width:20%;">
                       <br>
-                      <span style="cursor:pointer;" (click)="editarEstaMezcla(m)" style="font-size:11px;">{{drft.name}}</span>
+                      <span style="cursor:pointer;" (click)="editarDraftHeaders(drft)" style="font-size:11px;">{{drft.patient_dni}}</span>
+                      <br>
+                    </td>
+                    <td style="width:20%;">
+                      <br>
+                      <span style="cursor:pointer;" (click)="editarDraftHeaders(drft)" style="font-size:11px;">{{drft.patient_area}}</span>
                       <br>
                     </td>
                     <td>
                       <br>
-                      <span style="cursor:pointer;" (click)="quitarEsteMixDelPedido(m)">x</span>
+                      <span style="cursor:pointer;" (click)="eliminarDraft(drft)">x</span>
                       <br>
                     </td>
                   </tr>
+                  <!-- <tr >
+                    <td *ngif="">{{}}</td>
+                  </tr> -->
                 </table>
               </div>
               <br>

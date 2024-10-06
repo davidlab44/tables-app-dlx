@@ -24,7 +24,7 @@ import { GranService } from '../../services/gran.service';
 })
 export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave {
   
-  draft:any;
+  //draft:any;
   idDraft:any;
   // retrievedNumber:number=0;
   // retrievedString:string='';
@@ -38,13 +38,20 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   showSearchbar: boolean=false;
   queryText = '';
   isPatientFilled: boolean =false;
-  patient:Patient={
-    name: 'NA',
-    type: 1,
-    dni: 'NA',
-    bed: 'NA'
+  draftLocal:any={
+    patient_name: '',
+    patient_type_document: 1,
+    patient_dni: '',
+    patient_area: ''
   }
+  // draftEditing:any={
+  //   patient_name: '',
+  //   patient_type_document: 1,
+  //   patient_dni: '',
+  //   patient_area: ''
+  // }
   orderLines:any=[];
+  detallesBom:any=[];
   dayIndex = 0;
   segment = 'all';
   excludeTracks: any = [];
@@ -162,8 +169,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     name:''
   }
   editing=false;
-
-
+  drafts: any[] = [];
 
   constructor(public confData: ConferenceData,
     private opportunityService: OpportunityService,
@@ -184,7 +190,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
   ionViewDidEnter() {
     this.setSesion();
-    this.getDrafts();
+    //this.getDrafts();
   }
 
 
@@ -337,7 +343,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         //console.log('id de la gran creada ',response.result);
         this.granId=response.result;
         console.log('id pure de la gran creada ',this.granId);
-        this.createDraft()
+        this.createDraft();
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -358,7 +364,10 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
           this.grandList.forEach((item, index) => {
             if(!item.bool_field_1){
               this.granId = item.id
-            }else('todas las ordenes de pedido estan es estado: QF')
+              this.getDraftsBelongToThisGran(this.granId);
+            }else{
+              alert('todas las ordenes de pedido estan es estado: QF');
+            }
           });
         }else{
           console.log('cannot find any gran-list => creating one!');
@@ -376,9 +385,14 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
   
   createDraft(){
-    this.saleOrderService.createQuotation(this.storedObject.id,this.storedObject.string,this.patient,this.orderLines).subscribe({
+    this.saleOrderService.createQuotation(this.storedObject.id,this.storedObject.string,this.draftLocal,this.orderLines,this.granId).subscribe({
       next: (response: any) => {
         console.log('id de la draft creada ',response);
+        if(response.result>0){
+          this.getDraftsBelongToThisGran(this.granId);
+        }else{
+          alert('unable to create draft after grand')
+        }
         // if(Number(response.result) ){
         //   localStorage.setItem('draftId',response.result)
         // }else{
@@ -395,8 +409,63 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
+  getDraftsBelongToThisGran(granId:number){
+    this.saleOrderService.getDraftsBelongToThisGran(this.storedObject.id,this.storedObject.string,granId).subscribe({
+      next: (response: any) => {
+        this.drafts=response.result;
+        console.log('getDrafts ',this.drafts);
+        //this.modelA = response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        console.log('getDrafts complete');
+      }
+    });
+  }
 
+  editarDraftHeaders(draft:any){
+    this.draftLocal=draft;
+  }
 
+  saveDraftHeadersInRemoteServer(draft:any){
+    this.saleOrderService.saveDraftHeadersInRemoteServer(this.storedObject.id,this.storedObject.string,draft).subscribe({
+      next: (response: any) => {
+        //this.drafts=response.result;
+        console.log('editarDraftHeaders: ',response);
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('getDrafts complete');
+      }
+    });
+  }
+
+  eliminarDraft(draftId:number){
+    //############################
+    //ELIMINAR LOS DETALLES ASOCIADOS PRIMERAMENTE
+
+    //Then
+    // this.saleOrderService.getDraftsBelongToThisGran(this.storedObject.id,this.storedObject.string,granId).subscribe({
+    //   next: (response: any) => {
+    //     this.drafts=response.result;
+    //     console.log('getDrafts ',this.drafts);
+    //     //this.modelA = response.result;
+    //   },
+    //   error: (error: any) => {
+    //     //alert('Error: ' + error);
+    //     console.log('Error: ' + error);
+    //   },
+    //   complete: () => {
+    //     console.log('getDrafts complete');
+    //   }
+    // });
+  }
 
 
 
@@ -667,7 +736,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         //this.modelA = response.result;
         console.log('getDraftByID response',response);
         console.log('getDraftByID response2',response.result);
-        this.draft=response.result;
+        this.draftLocal=response.result;
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -679,24 +748,24 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
-  drafts: any[] = [];
+  // getDrafts(){
+  //   this.saleOrderService.getDrafts(this.storedObject.id,this.storedObject.string).subscribe({
+  //     next: (response: any) => {
+  //       this.drafts=response.result;
+  //       console.log('getDrafts ',this.drafts);
+  //       //this.modelA = response.result;
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       console.log('getDrafts complete');
+  //     }
+  //   });
+  // }
 
-  getDrafts(){
-    this.saleOrderService.getDrafts(this.storedObject.id,this.storedObject.string).subscribe({
-      next: (response: any) => {
-        this.drafts=response.result;
-        console.log('getDrafts ',this.drafts);
-        //this.modelA = response.result;
-      },
-      error: (error: any) => {
-        //alert('Error: ' + error);
-        console.log('Error: ' + error);
-      },
-      complete: () => {
-        console.log('getDrafts complete');
-      }
-    });
-  }
+  
 
 
 
