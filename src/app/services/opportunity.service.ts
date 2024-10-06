@@ -59,7 +59,7 @@ export class OpportunityService {
               ["type", "=", "consu"],
               ["categ_id.name", "!=", "Util"]
             ],
-            ["name", "description", "default_code", "list_price", "qty_available", "image_1920", "categ_id", "create_uid"]
+            ["id","product_tmpl_id","name", "description", "default_code", "list_price", "qty_available", "image_1920", "categ_id", "create_uid"]
           ],
           // [
           //   [

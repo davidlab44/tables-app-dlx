@@ -64,13 +64,13 @@
                       </ion-select> -->
                     </ion-col>
                     <ion-col size="5">
-                      <ion-select (ionChange)="onItemSelected($event, 267)" name="presentacion" placeholder="Presentacion" interface="popover">
+                      <ion-select (ionChange)="setMrpBomLinePresentacion($event, 267)" name="presentacion" placeholder="Presentacion" interface="popover">
                         <ion-select-option value="" disabled selected>Presentación</ion-select-option>
                         <ion-select-option *ngFor="let pres of presentaciones" [value]="pres">{{ pres.name }}</ion-select-option>
                       </ion-select>
                     </ion-col>
                     <ion-col size="4">
-                      <ion-select (ionChange)="onItemSelected($event, 265)" name="vehiculo" placeholder="Vehiculo" interface="popover">
+                      <ion-select (ionChange)="setMrpBomLineVehiculo($event, 265)" name="vehiculo" placeholder="Vehiculo" interface="popover">
                         <ion-select-option value="" disabled selected>Vehículo</ion-select-option>
                         <ion-select-option *ngFor="let vehiculo of vehiculos" [value]="vehiculo">{{ vehiculo.name }}</ion-select-option>
                       </ion-select>
@@ -83,7 +83,7 @@
                 <ion-grid>
                   <ion-row>
                     <ion-col size="6">
-                      <ion-select (ionChange)="onItemSelected($event, 266)" name="via" placeholder="Vía de administración" interface="popover">
+                      <ion-select (ionChange)="setMrpBomLineVia($event, 266)" name="via" placeholder="Vía de administración" interface="popover">
                         <ion-select-option value="" disabled selected>Vía</ion-select-option>
                         <ion-select-option *ngFor="let via of vias" [value]="via">{{ via.name }}</ion-select-option>
                       </ion-select>
@@ -170,7 +170,7 @@
               </ion-button>
             </div>
             <div *ngIf="drafts.length>0">
-              <div *ngFor="let dr of drafts; let i = index">
+              <div *ngFor="let dr of drafts">
                 <table style="width:100%;">
                   <tr style="width:100%; background-color: #d5d5d5;cursor:pointer;">
                     <td style="width:50%;">
@@ -195,9 +195,9 @@
                     </td>
                   </tr>
                 </table>
-                <ion-row *ngFor="let sol of serverSaleOrderLineList">
+                <ion-row *ngFor="let sol of serverSaleOrderLineList; let i = index">
                   <pre>{{sol | json}}</pre>
-                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;" size="1">{{i}}</ion-col>
+                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;" size="1">{{i+1}}</ion-col>
                   <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;cursor:pointer;" (click)="editBomMode(granId,dr,sol)" size="10">{{sol.product_id[1]}}</ion-col>
                   <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;display:flex;" (click)="deleteMrpBom(granId,dr,sol)"  size="1">x</ion-col>
                 </ion-row>

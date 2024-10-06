@@ -68,6 +68,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   tinfusion: Vehicle[] = [];
   bom:Mix = {
     id: 0,
+    product_tmpl_id:0,
     name: '',
     description: '',
     create_uid: [0, ''],
@@ -306,6 +307,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   clear(){
     this.bom={
       id: 0,
+      product_tmpl_id:0,
       name: '',
       description: '',
       create_uid: [0, ''],
@@ -325,6 +327,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
   selectedProduct:Mix={
     id: 0,
+    product_tmpl_id:0,
     name: '',
     description: '',
     create_uid: [0,''],
@@ -572,7 +575,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMg);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMl);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionUi);
-    this.mrpBomService.createMrpBom(this.storedObject.id,this.storedObject.string,this.selectedProduct.id,this.selectedProductCantidad,this.mrpBomLinesMadre,this.draftLocal).subscribe({
+    this.mrpBomService.createMrpBom(this.storedObject.id,this.storedObject.string,this.selectedProduct.product_tmpl_id,this.selectedProductCantidad,this.mrpBomLinesMadre,this.draftLocal).subscribe({
       next: (response: any) => {
         //registrar detalleDraft
         this.addSaleOrderLine()
@@ -690,7 +693,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       (response:any) => {
         //console.log('productos consu response:', response);
         this.mixes=response.result;
-        //console.log('productos consu', this.mixes);
+        console.log('productos consu', this.mixes);
         this.filteredMixes=this.mixes;
         this.getVehicles();
         this.getPresentaciones();
