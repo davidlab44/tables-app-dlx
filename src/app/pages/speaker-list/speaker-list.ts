@@ -196,7 +196,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.setSesion();
     this.getRemoteProducts();
     this.getGranWhereBoolFalse();
-    this.selectedProductCantidad = 3;
+    //this.selectedProductCantidad = 3;
   }
 
   ionViewDidEnter() {
@@ -222,6 +222,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.mrpBomlineInputPresentacion.product_id=product_util_id;
     this.mrpBomlineInputPresentacion.product_qty=1;
     this.mrpBomlineInputPresentacion.product_uom_id=event.detail.value.id;
+    this.mrpBomlineInputPresentacion.product_uom_name=event.detail.value.name;
     this.mrpBomLinePresentacion.push(0,0,this.mrpBomlineInputPresentacion);
     //this.pushMrpBomLine(mrpBomline)
   }
@@ -236,6 +237,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.mrpBomlineInputVehiculo.product_id=product_util_id;
     this.mrpBomlineInputVehiculo.product_qty=1;
     this.mrpBomlineInputVehiculo.product_uom_id=event.detail.value.id;
+    this.mrpBomlineInputVehiculo.product_uom_name=event.detail.value.name;
     this.mrpBomLineVehicle.push(0,0,this.mrpBomlineInputVehiculo);
   }
 
@@ -250,6 +252,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.mrpBomlineInputVia.product_id=product_util_id;
     this.mrpBomlineInputVia.product_qty=1;
     this.mrpBomlineInputVia.product_uom_id=event.detail.value.id;
+    this.mrpBomlineInputVia.product_uom_name=event.detail.value.name;
     this.mrpBomLineVia.push(0,0,this.mrpBomlineInputVia);
   }
 
