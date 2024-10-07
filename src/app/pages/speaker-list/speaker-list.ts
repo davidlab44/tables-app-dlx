@@ -17,6 +17,7 @@ import { SaleOrderService } from '../../services/sale-order.service';
 import { MrpBomService } from '../../service/mrp-bom.service';
 import { GranService } from '../../services/gran.service';
 import { SaleOrderDraft } from '../../interfaces/sale-order';
+import { MrpBomLine } from '../../interfaces/mrp-bom';
 
 @Component({
   selector: 'page-speaker-list',
@@ -211,48 +212,48 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //===============================
   // asignaciones
   //===============================
-  mrpBomlineInputPresentacion = {
+  mrpBomlineInputPresentacion:MrpBomLine = {
     product_id: 0,
     product_qty: 0,
     product_uom_id: 0,
-    product_uom_name: '',
+    str_field_5: '',
   }
   setMrpBomLinePresentacion(event: any,product_util_id:number): void {
     //this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
     this.mrpBomlineInputPresentacion.product_id=product_util_id;
     this.mrpBomlineInputPresentacion.product_qty=1;
     this.mrpBomlineInputPresentacion.product_uom_id=event.detail.value.id;
-    this.mrpBomlineInputPresentacion.product_uom_name=event.detail.value.name;
+    this.mrpBomlineInputPresentacion.str_field_5=event.detail.value.name;
     this.mrpBomLinePresentacion.push(0,0,this.mrpBomlineInputPresentacion);
     //this.pushMrpBomLine(mrpBomline)
   }
 
-  mrpBomlineInputVehiculo = {
+  mrpBomlineInputVehiculo:MrpBomLine = {
     product_id: 0,
     product_qty: 0,
     product_uom_id: 0,
-    product_uom_name: '',
+    str_field_5: '',
   }
   setMrpBomLineVehiculo(event: any,product_util_id:number): void {
     this.mrpBomlineInputVehiculo.product_id=product_util_id;
     this.mrpBomlineInputVehiculo.product_qty=1;
     this.mrpBomlineInputVehiculo.product_uom_id=event.detail.value.id;
-    this.mrpBomlineInputVehiculo.product_uom_name=event.detail.value.name;
+    this.mrpBomlineInputVehiculo.str_field_5=event.detail.value.name;
     this.mrpBomLineVehicle.push(0,0,this.mrpBomlineInputVehiculo);
   }
 
-  mrpBomlineInputVia = {
+  mrpBomlineInputVia:MrpBomLine = {
     product_id: 0,
     product_qty: 0,
     product_uom_id: 0,
-    product_uom_name: '',
+    str_field_5: '',
   }
   setMrpBomLineVia(event: any,product_util_id:number): void {
     console.log('event ',event)
     this.mrpBomlineInputVia.product_id=product_util_id;
     this.mrpBomlineInputVia.product_qty=1;
     this.mrpBomlineInputVia.product_uom_id=event.detail.value.id;
-    this.mrpBomlineInputVia.product_uom_name=event.detail.value.name;
+    this.mrpBomlineInputVia.str_field_5=event.detail.value.name;
     this.mrpBomLineVia.push(0,0,this.mrpBomlineInputVia);
   }
 
@@ -286,10 +287,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
   setMrpBomLineInfusion(event: any,product_util_id:number): void {
     this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
-    const mrpBomline = {
+    const mrpBomline:MrpBomLine = {
       product_id: 0,
       product_qty: 0,
       product_uom_id: 0,
+      str_field_5: 'T. infusion'
     }
     mrpBomline.product_id=product_util_id;
     mrpBomline.product_qty=1;
@@ -299,10 +301,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
 
   setConcentracionMg(product_util_id:number,cantidad:any,uom:number): void {
-    const mrpBomline = {
+    const mrpBomline:MrpBomLine = {
       product_id: 0,
       product_qty: 0,
       product_uom_id: 0,
+      str_field_5: 'Mg'
     }
     mrpBomline.product_id=product_util_id;
     mrpBomline.product_qty=cantidad;
@@ -311,10 +314,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     //this.pushMrpBomLine(mrpBomline)
   }
   setConcentracionMl(product_util_id:number,cantidad:any,uom:number): void {
-    const mrpBomline = {
+    const mrpBomline:MrpBomLine = {
       product_id: 0,
       product_qty: 0,
       product_uom_id: 0,
+      str_field_5: 'mL'
     }
     mrpBomline.product_id=product_util_id;
     mrpBomline.product_qty=cantidad;
@@ -323,10 +327,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     //this.pushMrpBomLine(mrpBomline)
   }
   setConcentracionUi(product_util_id:number,cantidad:any,uom:number): void {
-    const mrpBomline = {
+    const mrpBomline:MrpBomLine = {
       product_id: 0,
       product_qty: 0,
       product_uom_id: 0,
+      str_field_5: ''
     }
     mrpBomline.product_id=product_util_id;
     mrpBomline.product_qty=cantidad;
@@ -795,24 +800,26 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   editBomMode(gran_id:number,draft:SaleOrderDraft,sol:any){
     console.log('editBomMode draft: ',draft)
     console.log('editBomMode sol: ',sol)
-    console.log('serverMrpBomLineList: ',this.serverMrpBomLineList)
+    //console.log('serverMrpBomLineList: ',this.serverMrpBomLineList)
 
     this.serverMrpBomList.forEach((item, index) => {
-        console.log(`Índice: ${index}, Valor: ${item}`);
         //console.log(`Índice: ${index}, Valor: ${item}`);
+        //console.log(`Índice: ${index}, Valor: ${item}`);
+        console.log('mrp Bom : ',item);
 
+        //if(item.int_field_1 == 21){
         if(item.int_field_1 == draft.id && item.product_tmpl_id[0]==sol.product_id[0]){
-            console.log('Eureka',  item)
+            console.log('Eureka hay una mezcla coincide',  item)
 
             this.serverMrpBomLineList.forEach((bomLine, indice) => {
-              console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
+              //console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
               if(bomLine.bom_id[0]==item.id){
                 console.log('la bomLine leticia es: ',bomLine)
                 if(bomLine.product_id[0]==265){
                   this.mrpBomlineInputPresentacion.product_id=bomLine.product_id[0];
                   this.mrpBomlineInputPresentacion.product_qty=1;
                   this.mrpBomlineInputPresentacion.product_uom_id=bomLine.product_uom_id[0];
-                  this.mrpBomlineInputPresentacion.product_uom_name=bomLine.product_uom_id[1];
+                  this.mrpBomlineInputPresentacion.str_field_5=bomLine.product_uom_id[1];
                   console.log('mrpBomlineInputPresentacion es: ',this.mrpBomlineInputPresentacion)
                   this.mrpBomLinePresentacion.push(0,0,this.mrpBomlineInputPresentacion);
                 }
@@ -820,14 +827,14 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
                   this.mrpBomlineInputVehiculo.product_id=bomLine.product_id[0];
                   this.mrpBomlineInputVehiculo.product_qty=1;
                   this.mrpBomlineInputVehiculo.product_uom_id=bomLine.product_uom_id[0];
-                  this.mrpBomlineInputVehiculo.product_uom_name=bomLine.product_uom_id[1];
+                  this.mrpBomlineInputVehiculo.str_field_5=bomLine.product_uom_id[1];
                   this.mrpBomLineVehicle.push(0,0,this.mrpBomlineInputVehiculo);
                 }
                 if(bomLine.product_id[0]==266){
                   this.mrpBomlineInputVia.product_id=bomLine.product_id[0];
                   this.mrpBomlineInputVia.product_qty=1;
                   this.mrpBomlineInputVia.product_uom_id=bomLine.product_uom_id[0];
-                  this.mrpBomlineInputVia.product_uom_name=bomLine.product_uom_id[1];
+                  this.mrpBomlineInputVia.str_field_5=bomLine.product_uom_id[1];
                   this.mrpBomLineVia.push(0,0,this.mrpBomlineInputVia);
                 }
                 if(bomLine.product_id[0]==272){

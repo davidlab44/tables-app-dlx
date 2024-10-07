@@ -88,7 +88,7 @@ export class MrpBomService {
       },
       "id": 1
     };
-    console.log('mrpBom que se creara amy: ',body)
+    console.log('mrpBom que se creara yoraine: ',body)
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }

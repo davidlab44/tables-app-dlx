@@ -62,10 +62,10 @@
                       </ion-select>
                     </ion-col>
                     <ion-col size="5">
-                      <ion-select name="presentacion" placeholder="Presentación" (ionChange)="setMrpBomLinePresentacion($event, 267)" [(ngModel)]="mrpBomlineInputPresentacion.product_uom_name" style="font-size: 11px;" interface="popover">
+                      <ion-select name="presentacion" placeholder="Presentación" (ionChange)="setMrpBomLinePresentacion($event, 267)" [(ngModel)]="mrpBomlineInputPresentacion.str_field_5" style="font-size: 11px;" interface="popover">
                         <ion-select-option *ngFor="let pres of presentaciones" [value]="pres">{{ pres.name }}</ion-select-option>
                       </ion-select>
-                      <label for="presentacion">{{mrpBomlineInputPresentacion.product_uom_name}}</label>
+                      <label for="presentacion">{{mrpBomlineInputPresentacion.str_field_5}}</label>
 
 
                       <!-- <ion-select (ionChange)="setMrpBomLinePresentacion($event, 267)" name="presentacion" placeholder="Presentacion" interface="popover">
@@ -74,10 +74,10 @@
                       </ion-select> -->
                     </ion-col>
                     <ion-col size="5">
-                      <ion-select name="via" placeholder="V. administración" (ionChange)="setMrpBomLineVia($event, 266)" [(ngModel)]="mrpBomlineInputVia.product_uom_name" style="font-size: 11px;" interface="popover">
+                      <ion-select name="via" placeholder="V. administración" (ionChange)="setMrpBomLineVia($event, 266)" [(ngModel)]="mrpBomlineInputVia.str_field_5" style="font-size: 11px;" interface="popover">
                         <ion-select-option *ngFor="let via of vias" [value]="via">{{ via.name }}</ion-select-option>
                       </ion-select>
-                      <label for="via">{{mrpBomlineInputVia.product_uom_name}}</label>
+                      <label for="via">{{mrpBomlineInputVia.str_field_5}}</label>
 
                       <!-- <ion-select (ionChange)="setMrpBomLineVehiculo($event, 265)" name="vehiculo" placeholder="Vehiculo" interface="popover">
                         <ion-select-option value="" disabled selected>Vehículo</ion-select-option>
@@ -93,10 +93,10 @@
                   <ion-row>
                     <ion-col size="7">
                       
-                      <ion-select name="vehiculo" placeholder="Vehiculo" (ionChange)="setMrpBomLineVehiculo($event, 265)" [(ngModel)]="mrpBomlineInputVehiculo.product_uom_name" style="font-size: 11px;" interface="popover">
+                      <ion-select name="vehiculo" placeholder="Vehiculo" (ionChange)="setMrpBomLineVehiculo($event, 265)" [(ngModel)]="mrpBomlineInputVehiculo.str_field_5" style="font-size: 11px;" interface="popover">
                         <ion-select-option *ngFor="let vehiculo of vehiculos" [value]="vehiculo">{{ vehiculo.name }}</ion-select-option>
                       </ion-select>
-                      <label for="vehiculo" style="font-size:8px;">{{mrpBomlineInputVehiculo.product_uom_name}}</label>
+                      <label for="vehiculo" style="font-size:8px;">{{mrpBomlineInputVehiculo.str_field_5}}</label>
 
                       
                       <!-- <ion-select (ionChange)="setMrpBomLineVia($event, 266)" name="via" placeholder="Vía de administración" interface="popover">
@@ -189,7 +189,12 @@
               <div *ngFor="let dr of drafts">
                 <table style="width:100%;">
                   <tr style="width:100%; background-color: #d5d5d5;cursor:pointer;">
-                    <td style="width:50%;">
+                    <td style="width:5%;">
+                      <br>
+                      <span (click)="editarDraftHeaders(dr)" style="font-size:11px;">{{dr.id}}</span>
+                      <br>
+                    </td>
+                    <td style="width:45%;">
                       <br>
                       <span (click)="editarDraftHeaders(dr)" style="font-size:11px;">{{dr.patient_name}}</span>
                       <br>
