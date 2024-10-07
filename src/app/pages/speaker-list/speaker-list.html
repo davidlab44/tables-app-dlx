@@ -52,7 +52,12 @@
                 <ion-grid>
                   <ion-row>
                     <ion-col size="3">
-                      <ion-select name="baseName" placeholder="Cant." (ionChange)="fillCantidad($event)" style="font-size: 11px;">
+                      <!-- <ion-select name="baseName" placeholder="Cant." (ionChange)="fillCantidad($event)" style="font-size: 11px;">
+                        <ion-select-option *ngFor="let bnc of baseNameCants" [value]="bnc.id">
+                            {{ bnc.name }}
+                        </ion-select-option>
+                      </ion-select> -->
+                      <ion-select name="baseName" placeholder="Cant." (ionChange)="fillCantidad($event)" [(ngModel)]="selectedProductCantidad" style="font-size: 11px;">
                         <ion-select-option *ngFor="let bnc of baseNameCants" [value]="bnc.id">
                             {{ bnc.name }}
                         </ion-select-option>

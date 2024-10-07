@@ -196,6 +196,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.setSesion();
     this.getRemoteProducts();
     this.getGranWhereBoolFalse();
+    this.selectedProductCantidad = 3;
   }
 
   ionViewDidEnter() {
@@ -348,13 +349,23 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     console.log('seleccionado',this.selectedProduct)
   }
 
-  selectedProductCantidad:number=0;
 
-  // crear draftLine
-  fillCantidad(event: any) {
+  //selectedBaseName: number;
+
+  fillCantidad(event) {
+    // Manejar el cambio aquí
+    //console.log(event.detail.value);
     console.log('cantidad ', event.detail.value)
     this.selectedProductCantidad=event.detail.value;
   }
+
+   selectedProductCantidad:number=0;
+
+  // // crear draftLine
+  // fillCantidad(event: any) {
+  //   console.log('cantidad ', event.detail.value)
+  //   this.selectedProductCantidad=event.detail.value;
+  // }
 
 
 
@@ -712,7 +723,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       next: (response: any) => {
         this.serverMrpBomList=response.result;
 
-        console.log('serverMrpBomList response : ',response);
+        //console.log('serverMrpBomList response : ',response);
         console.log('serverMrpBomList response result : ',response.result);
         //console.log('getMrpBomLines: ',this.serverMrpBomLineList);
       },
