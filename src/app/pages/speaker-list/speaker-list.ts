@@ -246,6 +246,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     product_uom_name: '',
   }
   setMrpBomLineVia(event: any,product_util_id:number): void {
+    console.log('event ',event)
     this.mrpBomlineInputVia.product_id=product_util_id;
     this.mrpBomlineInputVia.product_qty=1;
     this.mrpBomlineInputVia.product_uom_id=event.detail.value.id;
