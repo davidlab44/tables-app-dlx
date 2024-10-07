@@ -807,7 +807,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         //console.log(`Índice: ${index}, Valor: ${item}`);
         console.log('mrp Bom : ',item);
 
-        //if(item.int_field_1 == 21){
         if(item.int_field_1 == draft.id && item.product_tmpl_id[0]==sol.product_id[0]){
             console.log('Eureka hay una mezcla coincide',  item)
 
