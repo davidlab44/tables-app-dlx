@@ -196,12 +196,10 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.setSesion();
     this.getRemoteProducts();
     this.getGranWhereBoolFalse();
-    //this.selectedBaseName = this.baseNameCants[1].id;
   }
 
   ionViewDidEnter() {
     this.setSesion();
-    //this.selectedBaseName = this.baseNameCants[1].id;
     //this.getDrafts();
   }
 
@@ -354,14 +352,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
   // crear draftLine
   fillCantidad(event: any) {
+    console.log('cantidad ', event.detail.value)
     this.selectedProductCantidad=event.detail.value;
   }
 
-  // selectedBaseName: number; // Property to hold the selected value
 
-  // setBaseNameCants(id: number) {
-  //   this.selectedBaseName = id;
-  // }
 
 
 
