@@ -761,6 +761,14 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
         if(item.int_field_1 == draft.id && item.product_tmpl_id[0]==sol.product_id[0]){
             console.log('Eureka',  item)
+
+            this.serverMrpBomLineList.forEach((bomLine, indice) => {
+              console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
+              if(bomLine.bom_id[0]==item.id){
+                console.log('la bomLine leticia es: ',bomLine)
+              }
+            });
+            
         }
         // let miniOportunity: any={
         //   "product_id": item.id,

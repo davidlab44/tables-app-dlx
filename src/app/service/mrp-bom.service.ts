@@ -189,7 +189,7 @@ export class MrpBomService {
           "mrp.bom.line",
           "search_read",
           [[]],
-          {"fields": ["id"]}
+          {"fields": []}
         ]
       },
       id: 1
