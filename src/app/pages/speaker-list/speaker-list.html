@@ -322,18 +322,27 @@
             <ion-row>
               <!-- consultar los productos con su respectiva lista de materiales (para traer labase tmbn) => ayuda en gpt-->
               <ion-col size="12" size-md="12">
-                <ion-item size="12" size-md="12" style="font-size:11px;" *ngIf="mix.name.length>2">
+                <!-- <ion-item size="12" size-md="12" style="font-size:11px;" *ngIf="mix.name.length>2">
                   <ion-label style="font-size:11px;width:70%;">Viales {{mix.name}}</ion-label>
                   <ion-select name="baseName" placeholder="Cant." style="width:30%;">
                     <ion-select-option *ngFor="let bnc of baseNameCants" [value]="bnc.id" (click)="setBaseNameCants(bnc.id)" style="font-size:11px;">
                       {{ bnc.name }}
                     </ion-select-option>
                   </ion-select>
-                </ion-item>
-                <ion-item size="12" size-md="12" style="font-size:11px;" *ngIf="mix.name.length<2">
+                </ion-item> -->
+
+                <!-- <ion-item size="12" size-md="12" style="font-size:11px;" *ngIf="mix.name.length<2">
                   <ion-label style="font-size:11px;width:70%;"> &nbsp; </ion-label>
-                </ion-item>
+                </ion-item> -->
                 <!---->
+                <ion-item size="12" size-md="12" style="font-size:11px;" *ngIf="mix.name.length > 2">
+                  <ion-label style="font-size:11px; width:70%;">Viales {{ mix.name }}</ion-label>
+                  <ion-select [(ngModel)]="selectedBaseName" name="baseName" placeholder="Cant." style="width:30%;">
+                    <ion-select-option *ngFor="let bnc of baseNameCants" [value]="bnc.id" style="font-size:11px;">
+                      {{ bnc.name }}
+                    </ion-select-option>
+                  </ion-select>
+                </ion-item>
                 <ion-item style="font-size:11px;">
                   <ion-grid>
                     <ion-row>
@@ -385,7 +394,7 @@
                         <ion-label position="floating">Concentración mg</ion-label>
                         <ion-input 
                           type="text" 
-                          [(ngModel)]="concentracionMg.product_uom_qty" 
+                          [(ngModel)]="concentracionMg.product_qty" 
                           name="numero"
                           required 
                           (ionInput)="validateifConcentracionMgIsNumber($event)">
@@ -399,7 +408,7 @@
                         <ion-label position="floating">mL</ion-label>
                         <ion-input 
                           type="text" 
-                          [(ngModel)]="concentracionMl.product_uom_qty" 
+                          [(ngModel)]="concentracionMl.product_qty" 
                           name="numeroMl"
                           required 
                           (ionInput)="validateifConcentracionMlIsNumber($event)">
@@ -413,7 +422,7 @@
                         <ion-label position="floating">Volumen final (UI)</ion-label>
                         <ion-input 
                           type="text" 
-                          [(ngModel)]="concentracionVf.product_uom_qty" 
+                          [(ngModel)]="concentracionVf.product_qty" 
                           name="numeroVf"
                           required 
                           (ionInput)="validateifConcentracionVfIsNumber($event)">

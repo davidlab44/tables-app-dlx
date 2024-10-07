@@ -196,10 +196,12 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.setSesion();
     this.getRemoteProducts();
     this.getGranWhereBoolFalse();
+    //this.selectedBaseName = this.baseNameCants[1].id;
   }
 
   ionViewDidEnter() {
     this.setSesion();
+    //this.selectedBaseName = this.baseNameCants[1].id;
     //this.getDrafts();
   }
 
@@ -355,7 +357,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.selectedProductCantidad=event.detail.value;
   }
 
+  // selectedBaseName: number; // Property to hold the selected value
 
+  // setBaseNameCants(id: number) {
+  //   this.selectedBaseName = id;
+  // }
 
 
 
@@ -766,6 +772,15 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
               console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
               if(bomLine.bom_id[0]==item.id){
                 console.log('la bomLine leticia es: ',bomLine)
+                if(bomLine.product_id[0]==272){
+                  this.concentracionMg.product_qty=bomLine.product_qty;
+                }
+                if(bomLine.product_id[0]==273){
+                  this.concentracionMl.product_qty=bomLine.product_qty;
+                }
+                if(bomLine.product_id[0]==274){
+                  this.concentracionVf.product_qty=bomLine.product_qty;
+                }
               }
             });
             
