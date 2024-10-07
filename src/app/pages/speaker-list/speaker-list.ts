@@ -440,6 +440,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         //console.log('getDrafts ',this.drafts);
         this.getSaleOrderLines();
         this.getMrpBomLines();
+        this.getMrpBoms();
         //this.modelA = response.result;
       },
       error: (error: any) => {
@@ -704,6 +705,26 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
+  serverMrpBomList:any[]=[];
+  getMrpBoms(){
+    this.mrpBomService.getMrpBoms(this.storedObject.id,this.storedObject.string).subscribe({
+      next: (response: any) => {
+        this.serverMrpBomList=response.result;
+
+        console.log('serverMrpBomList response : ',response);
+        console.log('serverMrpBomList response result : ',response.result);
+        //console.log('getMrpBomLines: ',this.serverMrpBomLineList);
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('getDrafts complete');
+      }
+    });
+  }
+
 
   //######################
   //mrp bom lines
@@ -729,9 +750,29 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
   editingBom:any[]=[];
 
-  editBomMode(draft:SaleOrderDraft,sol:Mix){
-    this.draftLocal=draft
-    this.selectedProduct=sol;
+  editBomMode(gran_id:number,draft:SaleOrderDraft,sol:any){
+    console.log('editBomMode draft: ',draft)
+    console.log('editBomMode sol: ',sol)
+    console.log('serverMrpBomLineList: ',this.serverMrpBomLineList)
+
+    this.serverMrpBomList.forEach((item, index) => {
+        console.log(`Índice: ${index}, Valor: ${item}`);
+        //console.log(`Índice: ${index}, Valor: ${item}`);
+
+        if(item.int_field_1 == draft.id && item.product_tmpl_id[0]==sol.product_id[0]){
+            console.log('Eureka',  item)
+        }
+        // let miniOportunity: any={
+        //   "product_id": item.id,
+        //   "product_uom_qty": 1,
+        //   "price_unit": item.list_price
+        // }
+        // this.singleMrpBomLine.push(0,0,miniOportunity)
+        // this.orderLines.push(this.singleMrpBomLine)
+        // this.singleMrpBomLine=[];
+      });
+    // this.draftLocal=draft
+    // this.selectedProduct=sol;
   }
 
 

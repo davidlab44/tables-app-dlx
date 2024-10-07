@@ -93,6 +93,30 @@ export class MrpBomService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
+  public getMrpBoms(number:number,string:string): Observable<any> {
+    const body = {
+      jsonrpc: "2.0",
+      method: "call",
+      params: {
+        service: "object",
+        method: "execute_kw",
+        args: [
+          environment.db,
+           number,
+           string,
+          "mrp.bom",
+          "search_read",
+          [[]],
+          {"fields": []}
+        ]
+      },
+      id: 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+
   public deleteMrpBom(number:number,string:string,mrpBomId:number): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
