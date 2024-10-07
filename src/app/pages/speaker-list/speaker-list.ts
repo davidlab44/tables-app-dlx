@@ -226,33 +226,59 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     //this.pushMrpBomLine(mrpBomline)
   }
 
+  mrpBomlineInputVehiculo = {
+    product_id: 0,
+    product_qty: 0,
+    product_uom_id: 0,
+    product_uom_name: '',
+  }
   setMrpBomLineVehiculo(event: any,product_util_id:number): void {
-    this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
-    const mrpBomline = {
-      product_id: 0,
-      product_qty: 0,
-      product_uom_id: 0,
-    }
-    mrpBomline.product_id=product_util_id;
-    mrpBomline.product_qty=1;
-    mrpBomline.product_uom_id=event.detail.value.id;
-    this.mrpBomLineVehicle.push(0,0,mrpBomline);
-    //this.pushMrpBomLine(mrpBomline)
+    this.mrpBomlineInputVehiculo.product_id=product_util_id;
+    this.mrpBomlineInputVehiculo.product_qty=1;
+    this.mrpBomlineInputVehiculo.product_uom_id=event.detail.value.id;
+    this.mrpBomLineVehicle.push(0,0,this.mrpBomlineInputVehiculo);
   }
 
-  setMrpBomLineVia(event: any,product_util_id:number): void {
-    this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
-    const mrpBomline = {
-      product_id: 0,
-      product_qty: 0,
-      product_uom_id: 0,
-    }
-    mrpBomline.product_id=product_util_id;
-    mrpBomline.product_qty=1;
-    mrpBomline.product_uom_id=event.detail.value.id;
-    this.mrpBomLineVia.push(0,0,mrpBomline);
-    //this.pushMrpBomLine(mrpBomline)
+  mrpBomlineInputVia = {
+    product_id: 0,
+    product_qty: 0,
+    product_uom_id: 0,
+    product_uom_name: '',
   }
+  setMrpBomLineVia(event: any,product_util_id:number): void {
+    this.mrpBomlineInputVia.product_id=product_util_id;
+    this.mrpBomlineInputVia.product_qty=1;
+    this.mrpBomlineInputVia.product_uom_id=event.detail.value.id;
+    this.mrpBomLineVia.push(0,0,this.mrpBomlineInputVia);
+  }
+
+  // setMrpBomLineVehiculo(event: any,product_util_id:number): void {
+  //   this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
+  //   const mrpBomline = {
+  //     product_id: 0,
+  //     product_qty: 0,
+  //     product_uom_id: 0,
+  //   }
+  //   mrpBomline.product_id=product_util_id;
+  //   mrpBomline.product_qty=1;
+  //   mrpBomline.product_uom_id=event.detail.value.id;
+  //   this.mrpBomLineVehicle.push(0,0,mrpBomline);
+  //   //this.pushMrpBomLine(mrpBomline)
+  // }
+
+  // setMrpBomLineVia(event: any,product_util_id:number): void {
+  //   this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
+  //   const mrpBomline = {
+  //     product_id: 0,
+  //     product_qty: 0,
+  //     product_uom_id: 0,
+  //   }
+  //   mrpBomline.product_id=product_util_id;
+  //   mrpBomline.product_qty=1;
+  //   mrpBomline.product_uom_id=event.detail.value.id;
+  //   this.mrpBomLineVia.push(0,0,mrpBomline);
+  //   //this.pushMrpBomLine(mrpBomline)
+  // }
 
   setMrpBomLineInfusion(event: any,product_util_id:number): void {
     this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
@@ -785,6 +811,20 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
                   this.mrpBomlineInputPresentacion.product_uom_name=bomLine.product_uom_id[1];
                   console.log('mrpBomlineInputPresentacion es: ',this.mrpBomlineInputPresentacion)
                   this.mrpBomLinePresentacion.push(0,0,this.mrpBomlineInputPresentacion);
+                }
+                if(bomLine.product_id[0]==267){
+                  this.mrpBomlineInputVehiculo.product_id=bomLine.product_id[0];
+                  this.mrpBomlineInputVehiculo.product_qty=1;
+                  this.mrpBomlineInputVehiculo.product_uom_id=bomLine.product_uom_id[0];
+                  this.mrpBomlineInputVehiculo.product_uom_name=bomLine.product_uom_id[1];
+                  this.mrpBomLineVehicle.push(0,0,this.mrpBomlineInputVehiculo);
+                }
+                if(bomLine.product_id[0]==266){
+                  this.mrpBomlineInputVia.product_id=bomLine.product_id[0];
+                  this.mrpBomlineInputVia.product_qty=1;
+                  this.mrpBomlineInputVia.product_uom_id=bomLine.product_uom_id[0];
+                  this.mrpBomlineInputVia.product_uom_name=bomLine.product_uom_id[1];
+                  this.mrpBomLineVia.push(0,0,this.mrpBomlineInputVia);
                 }
                 if(bomLine.product_id[0]==272){
                   this.concentracionMg.product_qty=bomLine.product_qty;
