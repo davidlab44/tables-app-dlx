@@ -211,18 +211,18 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   //===============================
   // asignaciones
   //===============================
-  
+  mrpBomlineInputPresentacion = {
+    product_id: 0,
+    product_qty: 0,
+    product_uom_id: 0,
+    product_uom_name: '',
+  }
   setMrpBomLinePresentacion(event: any,product_util_id:number): void {
-    this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
-    const mrpBomline = {
-      product_id: 0,
-      product_qty: 0,
-      product_uom_id: 0,
-    }
-    mrpBomline.product_id=product_util_id;
-    mrpBomline.product_qty=1;
-    mrpBomline.product_uom_id=event.detail.value.id;
-    this.mrpBomLinePresentacion.push(0,0,mrpBomline);
+    //this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
+    this.mrpBomlineInputPresentacion.product_id=product_util_id;
+    this.mrpBomlineInputPresentacion.product_qty=1;
+    this.mrpBomlineInputPresentacion.product_uom_id=event.detail.value.id;
+    this.mrpBomLinePresentacion.push(0,0,this.mrpBomlineInputPresentacion);
     //this.pushMrpBomLine(mrpBomline)
   }
 
@@ -778,6 +778,14 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
               console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
               if(bomLine.bom_id[0]==item.id){
                 console.log('la bomLine leticia es: ',bomLine)
+                if(bomLine.product_id[0]==265){
+                  this.mrpBomlineInputPresentacion.product_id=bomLine.product_id[0];
+                  this.mrpBomlineInputPresentacion.product_qty=1;
+                  this.mrpBomlineInputPresentacion.product_uom_id=bomLine.product_uom_id[0];
+                  this.mrpBomlineInputPresentacion.product_uom_name=bomLine.product_uom_id[1];
+                  console.log('mrpBomlineInputPresentacion es: ',this.mrpBomlineInputPresentacion)
+                  this.mrpBomLinePresentacion.push(0,0,this.mrpBomlineInputPresentacion);
+                }
                 if(bomLine.product_id[0]==272){
                   this.concentracionMg.product_qty=bomLine.product_qty;
                 }
