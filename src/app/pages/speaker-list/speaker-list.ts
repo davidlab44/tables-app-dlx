@@ -480,6 +480,22 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
+  updateGranBoolField1(){
+    this.granService.updateGranBoolField1(this.storedObject.id,this.storedObject.string,this.granId).subscribe({
+      next: (response: any) => {
+        console.log('updateGranBoolField1 ',response);
+        console.log('updateGranBoolField1 result: ',response);
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('modelA complete');
+      }
+    });
+  }
+
   getDraftsBelongToThisGran(granId:number){
     this.saleOrderService.getDraftsBelongToThisGran(this.storedObject.id,this.storedObject.string,granId).subscribe({
       next: (response: any) => {
