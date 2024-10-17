@@ -181,8 +181,11 @@
         <ion-row>
           <ion-col>
             <div style="text-align: end;">
-              <ion-button (click)="updateGranBoolField1()">
-                <ion-icon slot="icon-only" name="person-add-outline"></ion-icon>
+              <ion-button  *ngIf="visibilityButtonConfirm" (click)="doubleCheck()">
+                <ion-icon slot="icon-only" name="checkmark-outline"></ion-icon>
+              </ion-button>
+              <ion-button  *ngIf="!visibilityButtonConfirm" (click)="updateGranBoolField1()" color="danger">
+                <ion-icon  slot="icon-only" name="checkmark-done-outline"></ion-icon>
               </ion-button>
             </div>
             <div *ngIf="drafts.length>0">

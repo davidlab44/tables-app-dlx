@@ -480,6 +480,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     });
   }
 
+  visibilityButtonConfirm=true;
+  doubleCheck(){
+    this.visibilityButtonConfirm = false;
+  }
+
   updateGranBoolField1(){
     this.granService.updateGranBoolField1(this.storedObject.id,this.storedObject.string,this.granId).subscribe({
       next: (response: any) => {
@@ -492,6 +497,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       },
       complete: () => {
         //console.log('modelA complete');
+        this.visibilityButtonConfirm = true;
       }
     });
   }
