@@ -14,4 +14,7 @@ export interface Mix {
     via_de_administracion:number;
     volumen_final:any;
     concentracion_mg:any;
+    duracionFrio:any;
+    duracionCaliente:any;
+    observaciones:string;
 }

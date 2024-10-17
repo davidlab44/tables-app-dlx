@@ -69,7 +69,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   tinfusion: Vehicle[] = [];
   bom:Mix = {
     id: 0,
-    product_tmpl_id:[0,''],
+    product_tmpl_id: [0, ''],
     name: '',
     description: '',
     create_uid: [0, ''],
@@ -79,10 +79,13 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     qty_available: 0,
     image_1920: false,
     presentacion: 0,
-    via_de_administracion:0,
+    via_de_administracion: 0,
     vehicle: 0,
     volumen_final: 0,
-    concentracion_mg: 0
+    concentracion_mg: 0,
+    duracionFrio: undefined,
+    duracionCaliente: undefined,
+    observaciones: ''
   }
   mixVisibility:boolean=false;
   filteredMixes: Opportunity[] = [];
@@ -140,6 +143,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   numero: string;
   numeroMl: string;
   numeroVf: string;
+  numeroTc: string;
+  numeroTf: string;
   isValid: boolean = true;
   isMlValid: boolean = true;
   isVfValid: boolean = true;
@@ -154,6 +159,16 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     product_uom_id: 0,
   }
   concentracionVf = {
+    product_id: 0,
+    product_qty: 0,
+    product_uom_id: 0,
+  }
+  temperaturaCaliente = {
+    product_id: 0,
+    product_qty: 0,
+    product_uom_id: 0,
+  }
+  temperaturaFria = {
     product_id: 0,
     product_qty: 0,
     product_uom_id: 0,
@@ -313,6 +328,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.mrpBomLineConcentracionMg.push(0,0,mrpBomline);
     //this.pushMrpBomLine(mrpBomline)
   }
+
   setConcentracionMl(product_util_id:number,cantidad:any,uom:number): void {
     const mrpBomline:MrpBomLine = {
       product_id: 0,
@@ -326,7 +342,50 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.mrpBomLineConcentracionMl.push(0,0,mrpBomline);
     //this.pushMrpBomLine(mrpBomline)
   }
+
   setConcentracionUi(product_util_id:number,cantidad:any,uom:number): void {
+    const mrpBomline:MrpBomLine = {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    }
+    mrpBomline.product_id=product_util_id;
+    mrpBomline.product_qty=cantidad;
+    mrpBomline.product_uom_id=uom;
+    this.mrpBomLineConcentracionUi.push(0,0,mrpBomline);
+    //this.pushMrpBomLine(mrpBomline)
+  }
+
+  setDuracionFrio(product_util_id:number,cantidad:any,uom:number): void {
+    const mrpBomline:MrpBomLine = {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    }
+    mrpBomline.product_id=product_util_id;
+    mrpBomline.product_qty=cantidad;
+    mrpBomline.product_uom_id=uom;
+    this.mrpBomLineConcentracionUi.push(0,0,mrpBomline);
+    //this.pushMrpBomLine(mrpBomline)
+  }
+
+  setDuracionCaliente(product_util_id:number,cantidad:any,uom:number): void {
+    const mrpBomline:MrpBomLine = {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    }
+    mrpBomline.product_id=product_util_id;
+    mrpBomline.product_qty=cantidad;
+    mrpBomline.product_uom_id=uom;
+    this.mrpBomLineConcentracionUi.push(0,0,mrpBomline);
+    //this.pushMrpBomLine(mrpBomline)
+  }
+
+  setObservaciones(product_util_id:number,cantidad:any,uom:number): void {
     const mrpBomline:MrpBomLine = {
       product_id: 0,
       product_qty: 0,
@@ -356,18 +415,21 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       via_de_administracion:0,
       vehicle: 0,
       volumen_final: 0,
-      concentracion_mg: 0
+      concentracion_mg: 0,
+      duracionFrio: undefined,
+      duracionCaliente: undefined,
+      observaciones: ''
     }
     this.selectedProductToHighlight=0;
   }
 
   selectedProduct:Mix={
     id: 0,
-    product_tmpl_id:[0,''],
+    product_tmpl_id: [0, ''],
     name: '',
     description: '',
-    create_uid: [0,''],
-    categ_id: [0,''],
+    create_uid: [0, ''],
+    categ_id: [0, ''],
     default_code: false,
     list_price: 0,
     qty_available: 0,
@@ -376,7 +438,10 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     vehicle: 0,
     via_de_administracion: 0,
     volumen_final: undefined,
-    concentracion_mg: undefined
+    concentracion_mg: undefined,
+    duracionFrio: undefined,
+    duracionCaliente: undefined,
+    observaciones: ''
   }
 
   highlightedProduct(mix:Mix){
@@ -629,10 +694,11 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.saleOrderLine.product_uom_qty=this.selectedProductCantidad;
     this.saleOrderService.addSaleOrderLine(this.storedObject.id,this.storedObject.string,this.saleOrderLine).subscribe({
       next: (response: any) => {
-        //console.log('addSaleOrderLine response mili: ',response);
+        console.log('addSaleOrderLine: ',response.result);
         //console.log('addSaleOrderLine response mili2: ',response.result);
         //registrar detalleDraft
         this.getGranWhereBoolFalse();
+        this.clearUi();
         //this.modelA = response.result;
       },
       error: (error: any) => {
@@ -648,6 +714,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   deleteSaleOrderLine(granId:number,dr:SaleOrderDraft,sol:any){
     this.saleOrderService.deleteSaleOrderLineById(this.storedObject.id,this.storedObject.string,sol.id).subscribe({
       next: (response: any) => {
+        console.log('deleteSaleOrderLineById: ',response.result)
         //this.drafts=response.result;
         //console.log('deleteSaleOrderLineById ',response);
         //this.modelA = response.result;
@@ -717,19 +784,17 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
 
 
   
- 
 
   //==================================== 
   //create mrpBom
   //====================================
 
   createMrpBomHelper(){
-    //console.log('mrpBomLines antes que se va a crear es :', this.mrpBomLines);
-    //console.log('mrpBomLinesMadre antes que se va a crear es :', this.mrpBomLinesMadre);
-    // this.setConcentraciones(2,15);
     this.setConcentracionMg(272,this.concentracionMg.product_qty,2);
     this.setConcentracionMl(273,this.concentracionMl.product_qty,6);
     this.setConcentracionUi(274,this.concentracionVf.product_qty,13);
+    this.setDuracionCaliente(275,this.concentracionVf.product_qty,14);
+    this.setDuracionFrio(276,this.concentracionVf.product_qty,15);
     if(this.selectedProduct.id>0){
       if(this.selectedProductCantidad==0){
         alert('no se ha seleccionado ningun medicamento')
@@ -745,7 +810,6 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.mrpBomLinesMadre.push(this.mrpBomLinePresentacion);
     this.mrpBomLinesMadre.push(this.mrpBomLineVehicle);
     this.mrpBomLinesMadre.push(this.mrpBomLineVia);
-    //this.mrpBomLinesMadre.push(this.mrpBomLineInfusion);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMg);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMl);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionUi);
@@ -753,14 +817,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       next: (response: any) => {
         //registrar detalleDraft
         this.addSaleOrderLine()
-        console.log('peticion, createMrpBom response: ',response);
-        this.mrpBomLinePresentacion=[];
-        this.mrpBomLineVehicle=[];
-        this.mrpBomLineVia=[];
-        this.mrpBomLineInfusion=[];
-        this.mrpBomLineConcentracionMg=[];
-        this.mrpBomLineConcentracionMl=[];
-        this.mrpBomLineConcentracionUi=[];
+        console.log('peticion, createMrpBom response: ',response.result);
         //this.modelA = response.result;
       },
       error: (error: any) => {
@@ -772,6 +829,75 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         //this.agregarProductoAlaDraft(this.product_tmpl_id)
       }
     });
+  }
+
+  clearUi(){
+    this.mrpBomLinesMadre=[];
+    this.mrpBomLinePresentacion=[];
+    this.mrpBomLineVehicle=[];
+    this.mrpBomLineInfusion=[];
+    this.mrpBomLineVia=[];
+    this.mrpBomLineConcentracionMg=[];
+    this.mrpBomLineConcentracionMl=[];
+    this.mrpBomLineConcentracionUi=[];
+    this.baseNameCants=[
+      { "id": 1, "name": "1" },
+      { "id": 2, "name": "2" },
+      { "id": 3, "name": "3" },
+      { "id": 4, "name": "4" },
+      { "id": 5, "name": "5" }
+    ];
+    this.mrpBomlineInputPresentacion = {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: '',
+    }
+    this.mrpBomlineInputVehiculo = {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: '',
+    }
+    this.mrpBomlineInputVia = {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: '',
+    }
+    this.numero='';
+    this.numeroMl='';
+    this.numeroVf='';
+    this.numeroTc='';
+    this.numeroTf='';
+    this.isValid = true;
+    this.isMlValid= true;
+    this.isVfValid= true;
+    this.concentracionMg = {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+    }
+    this.concentracionMl = {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+    }
+    this.concentracionVf = {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+    }
+    this.temperaturaCaliente = {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+    }
+    this.temperaturaFria = {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+    }
   }
 
   serverMrpBomList:any[]=[];
@@ -1068,6 +1194,42 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
         this.concentracionVf.product_qty=0
       }
       this.concentracionVf.product_qty = Number(event.detail.value);
+    }
+  }
+
+  validateIfTemperaturaCalienteIsNumber(event: any) {
+    const pattern = /^[0-9]*$/; // Solo números
+    const inputChar = event.detail.value;
+    // Validar si el valor coincide con el patrón
+    this.isValid = pattern.test(inputChar);
+    if (!this.isValid) {
+      // Remover caracteres no válidos
+      //this.numero = inputChar.replace(/[^0-9]/g, '');
+      this.numeroTc='0';
+      this.temperaturaCaliente.product_qty=0;
+    }else{
+      if(!Number(this.numeroTc)){
+        this.temperaturaCaliente.product_qty=0
+      }
+      this.temperaturaCaliente.product_qty = Number(event.detail.value);
+    }
+  }
+  
+  validateIfTemperaturaFriaIsNumber(event: any) {
+    const pattern = /^[0-9]*$/; // Solo números
+    const inputChar = event.detail.value;
+    // Validar si el valor coincide con el patrón
+    this.isValid = pattern.test(inputChar);
+    if (!this.isValid) {
+      // Remover caracteres no válidos
+      //this.numero = inputChar.replace(/[^0-9]/g, '');
+      this.numeroTf='0';
+      this.temperaturaFria.product_qty=0;
+    }else{
+      if(!Number(this.numeroTf)){
+        this.temperaturaFria.product_qty=0
+      }
+      this.temperaturaFria.product_qty = Number(event.detail.value);
     }
   }
 
