@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
 import { SwUpdate } from '@angular/service-worker';
 import { MenuController, Platform, ToastController } from '@ionic/angular';
 import { StatusBar } from '@capacitor/status-bar';
@@ -56,6 +56,7 @@ export class AppComponent implements OnInit {
   
   loggedIn = false;
   dark = false;
+  public showMenu = true; 
 
   constructor(
     private menu: MenuController,
@@ -66,6 +67,16 @@ export class AppComponent implements OnInit {
     private swUpdate: SwUpdate,
     private toastCtrl: ToastController,
   ) {
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        // Check if the current route is '/login'
+        if (event.url === '/login' || event.url === '/signup' ||  event.url === '/app/tabs/about') {
+          this.showMenu = false; // Hide the menu
+        } else {
+          this.showMenu = true; // Show the menu on other routes
+        }
+      }
+    });
     this.initializeApp();
   }
 

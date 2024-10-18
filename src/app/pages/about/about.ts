@@ -10,20 +10,22 @@ import { PopoverPage } from '../about-popover/about-popover';
   styleUrls: ['./about.scss'],
 })
 export class AboutPage {
-  location = 'madison';
-  conferenceDate = '2047-05-17';
 
-  selectOptions = {
-    header: 'Select a Location'
-  };
+  constructor(){}
+  // location = 'madison';
+  // conferenceDate = '2047-05-17';
 
-  constructor(public popoverCtrl: PopoverController) { }
+  // selectOptions = {
+  //   header: 'Select a Location'
+  // };
 
-  async presentPopover(event: Event) {
-    const popover = await this.popoverCtrl.create({
-      component: PopoverPage,
-      event
-    });
-    await popover.present();
-  }
+  // constructor(public popoverCtrl: PopoverController) { }
+
+  // async presentPopover(event: Event) {
+  //   const popover = await this.popoverCtrl.create({
+  //     component: PopoverPage,
+  //     event
+  //   });
+  //   await popover.present();
+  // }
 }

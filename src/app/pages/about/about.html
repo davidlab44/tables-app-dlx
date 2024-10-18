@@ -1,4 +1,140 @@
 <ion-content>
+  <ion-grid style="border:solid 1px #353434;">
+    <ion-row>
+      <ion-col size="12" style="text-align: center;border:solid 1px #585858;">
+        <span><h5><b>GESTION PHARMA</b></h5></span>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="6" style="border:solid 1px #585858;">
+        <span><b>CLIENTE:</b></span>
+      </ion-col>
+      <ion-col size="6" style="border:solid 1px #585858;">
+        
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="6" style="border:solid 1px #585858;">
+        <span>Nombre del paciente:</span>
+      </ion-col>
+      <ion-col size="6" style="border:solid 1px #585858;">
+        
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="6" style="border:solid 1px #585858;">
+        <span>Identificación:</span>
+      </ion-col>
+      <ion-col size="6" style="border:solid 1px #585858;">
+        
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="6" style="border:solid 1px #585858;">
+        <span>Cama:</span>
+      </ion-col>
+      <ion-col size="6" style="border:solid 1px #585858;">
+        
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12" style="text-align: center;border:solid 1px #585858;">
+        <span>Medicamento:</span>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12" style="text-align: center;border:solid 1px #585858;">
+        <span>DACARBAZINA 100mg - Vitalis</span>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        <span>Fecha:</span>
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        <span>Hora:</span>
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        <span>Lote:</span>
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        <span>Vehiculo:</span>
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        <span>Tiempo infusión:</span>
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        <span>Via Administración:</span>
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        
+      </ion-col>
+    </ion-row>
+    <ion-row style="border:solid 1px #585858;">
+      <ion-col size="3" style="border:solid 1px #585858;">
+        <span>F. limite uso 2° - 8°</span>
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        <span>F. limite uso 20° - 25°</span>
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12" style="background-color: #d18989;text-align: center;">
+        <span>Medicamento Oncológico de manipulación riesgosa</span>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="6" style="border:solid 1px #585858;">
+        <span>Observaciones:</span>
+      </ion-col>
+      <ion-col size="6" style="border:solid 1px #585858;">
+        
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        <span>Qf. libera:</span>
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        <span>Qf elabora:</span>
+      </ion-col>
+      <ion-col size="3" style="border:solid 1px #585858;">
+        
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+
+<!-- <ion-content>
   <ion-header class="ion-no-border">
     <ion-toolbar>
       <ion-buttons slot="start">
@@ -13,7 +149,6 @@
   </ion-header>
 
   <div class="about-header">
-    <!-- Instead of loading an image each time the select changes, use opacity to transition them -->
     <div class="about-image madison" [ngStyle]="location === 'madison' && {'opacity': '1'}"></div>
     <div class="about-image austin" [ngStyle]="location === 'austin' && {'opacity': '1'}"></div>
     <div class="about-image chicago" [ngStyle]="location === 'chicago' && {'opacity': '1'}"></div>
@@ -33,9 +168,6 @@
       <ion-item>
         <ion-select label="Location" [(ngModel)]="location" [interfaceOptions]="selectOptions">
           <ion-select-option value="madison">Cartagena de Indias, CO</ion-select-option>
-          <!-- <ion-select-option value="austin">Austin, TX</ion-select-option>
-          <ion-select-option value="chicago">Chicago, IL</ion-select-option>
-          <ion-select-option value="seattle">Seattle, WA</ion-select-option> -->
         </ion-select>
       </ion-item>
       <ion-item button="true" id="open-date-input">
@@ -58,9 +190,6 @@
         <ion-label>
           Mujeres participantes
         </ion-label>
-        <!-- <ion-label class="ion-text-end">
-          ica{{conferenceDate | date: 'y'}}
-        </ion-label> -->
         <ion-label class="ion-text-end">
           20
         </ion-label> 
@@ -75,4 +204,4 @@
       </ion-item>
     </ion-list>
   </div>
-</ion-content>
+</ion-content> -->
