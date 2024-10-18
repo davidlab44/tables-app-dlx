@@ -26,6 +26,11 @@ export class AppComponent implements OnInit {
       icon: 'calendar'
     },
     {
+      title: 'Etiquetado',
+      url: '/app/tabs/Map',
+      icon: 'document-text'
+    },
+    {
       title: 'Historial',
       url: '/app/tabs/Map',
       icon: 'document-text'

@@ -190,7 +190,8 @@ export class GranService {
           [
             [granId],      // ID of the quotation to update (replace with the actual ID)
             {
-              "bool_field_1": true  // Update the salesperson to user ID 9
+              "bool_field_1": true,  // Update the salesperson to user ID 9
+              "str_field_1": "tags"
             }
           ]
         ]
