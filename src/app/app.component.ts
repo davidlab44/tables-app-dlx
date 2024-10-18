@@ -70,7 +70,7 @@ export class AppComponent implements OnInit {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         // Check if the current route is '/login'
-        if (event.url === '/login' || event.url === '/signup' ||  event.url === '/app/tabs/about') {
+        if (event.url === '/login' || event.url === '/signup' ||  event.url === '/app/tabs/about' || event.url === '') {
           this.showMenu = false; // Hide the menu
         } else {
           this.showMenu = true; // Show the menu on other routes
