@@ -72,6 +72,36 @@ export class GranService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
+  public get_records_where_state_tags(number:number,string:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+              environment.db,            
+              number,                       
+              string,                 
+              "a",                     
+              "search_read",
+              [[["str_field_1", "=", "tags"]]],  // Sin comillas simples alrededor de 'tags'
+              {
+                  "fields": [
+                      "id", "q", "u", "str_field_1", "str_field_2", "str_field_3",
+                      "int_field_1", "int_field_2", "int_field_3",
+                      "bool_field_1", "bool_field_2", "bool_field_3",
+                      "image_1920", "create_date", "write_date"
+                  ]
+              }
+          ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
   public getAllRecords(number:number,string:string): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
@@ -192,6 +222,34 @@ export class GranService {
             {
               "bool_field_1": true,  // Update the salesperson to user ID 9
               "str_field_1": "tags"
+            }
+          ]
+        ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+
+  public updateGranStateToProduction(number:number,string:string,granId:number): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          environment.db,   // Replace with your database name
+          number,     // Replace with your user ID
+          string,     // Replace with your password
+          "a", // Odoo model for quotations
+          "write",    // Method to update the quotation
+          [
+            [granId],      // ID of the quotation to update (replace with the actual ID)
+            {
+              "str_field_1": "production"
             }
           ]
         ]

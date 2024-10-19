@@ -21,13 +21,13 @@ export class AppComponent implements OnInit {
       icon: 'home'
     },
     {
-      title: 'Orden activa',
+      title: 'Orden pedido',
       url: '/app/tabs/speakers',
       icon: 'calendar'
     },
     {
       title: 'Etiquetado',
-      url: '/app/tabs/Map',
+      url: '/app/tabs/tags',
       icon: 'document-text'
     },
     {

@@ -49,6 +49,15 @@ const routes: Routes = [
         ]
       },
       {
+        path: 'tags',
+        children: [
+          {
+            path: '',
+            loadChildren: () => import('../tags/tags.module').then(m => m.TagsModule)
+          }
+        ]
+      },
+      {
         path: 'about',
         children: [
           {
