@@ -2,7 +2,7 @@
   <ion-grid fixed>
     <ion-row style=" padding: 0;">
       <ion-col size="6">
-        <form style="width: 100%; display: flex; align-items: center; margin: 0;">
+        <!-- <form style="width: 100%; display: flex; align-items: center; margin: 0;">
           <ion-col size="6">
             <ion-item style="--padding-top: 0px; --padding-bottom: 0px;">
               <ion-input type="text" [(ngModel)]="draftLocal.patient_name" name="patientName" required style="font-size: 12px;" placeholder="Nombre del paciente"></ion-input>
@@ -23,7 +23,7 @@
                 <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
               </ion-button>
           </ion-col>
-        </form>
+        </form> -->
         <ion-item style="margin-top:-10px;">
           <ion-title style="font-size:11px;">Filtrar</ion-title>
           <ion-searchbar *ngIf="showSearchbar" showCancelButton="always" (keyup)="filterProducts($event)" (ionCancel)="showSearchbar = false" placeholder="Search"></ion-searchbar>
@@ -152,7 +152,7 @@
                   </ion-row>
                 </ion-grid>
               </ion-item>
-              <ion-item style="font-size:11px;">
+              <!-- <ion-item style="font-size:11px;">
                 <ion-grid>
                   <ion-row>
                     <ion-col size="3">
@@ -181,20 +181,46 @@
                     </ion-col>
                   </ion-row>
                 </ion-grid>
+              </ion-item> -->
+              <ion-item style="font-size:11px;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="3">
+                      <ion-label position="floating">temp. > 5</ion-label>
+                      <ion-input 
+                        type="text"
+                        [(ngModel)]="temperaturaCaliente" 
+                        name="numeroTc">
+                      </ion-input>
+                    </ion-col>
+                    <ion-col size="3">
+                      <ion-label position="floating">temp. < 5</ion-label>
+                      <ion-input 
+                        type="text" 
+                        [(ngModel)]="temperaturaFria" 
+                        name="numeroTf">
+                      </ion-input>
+                    </ion-col>
+                    <ion-col size="6">
+                      <ion-label name="observaciones" position="floating">Observaciones</ion-label>
+                      <ion-textarea name="observaciones" [(ngModel)]="selectedProduct.observaciones" rows="2"></ion-textarea>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
               </ion-item>
               <ion-row style="margin-top: -15px;">
                 <ion-col size="5">
                   <!-- <ion-button>
                     <ion-icon slot="icon-only" name="document-outline" title="clear"></ion-icon>
                   </ion-button> -->
-                </ion-col> 
+                </ion-col>
                 <ion-col size="5">
-                  <ion-button>
+                  <ion-button *ngIf="selectedProduct.observaciones.length>0 && temperaturaCaliente.length>0 && temperaturaFria.length>0" (click)="buildObjectToPrint()">
                     <ion-icon slot="icon-only" name="print" title="clear"></ion-icon>
                   </ion-button>
                 </ion-col>
                 <ion-col size="2">
-                  <ion-button (click)="createMrpBomHelper()">
+                  <ion-button (click)="updateMrpBom()">
                     <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
                   </ion-button>
                 </ion-col>
@@ -226,38 +252,40 @@
               <div *ngFor="let dr of drafts">
                 <table style="width:100%;">
                   <tr style="width:100%; background-color: #d5d5d5;cursor:pointer;">
-                    <td style="width:5%;">
-                      <br>
-                      <span (click)="editarDraftHeaders(dr)" style="font-size:11px;">{{dr.id}}</span>
-                      <br>
+                    <td style="width:10%;">
+                      <!-- <br>
+                      <span style="font-size:11px;">{{dr.id}}</span>
+                      <br> -->
                     </td>
                     <td style="width:45%;">
-                      <br>
-                      <span (click)="editarDraftHeaders(dr)" style="font-size:11px;">{{dr.patient_name}}</span>
-                      <br>
+                      <span style="font-size:11px;">{{dr.patient_name}}</span>
                     </td>
                     <td style="width:20%;">
-                      <br>
-                      <span style="cursor:pointer;" (click)="editarDraftHeaders(dr)" style="font-size:11px;">{{dr.patient_dni}}</span>
-                      <br>
+                      <!-- <span style="cursor:pointer;" style="font-size:11px;">{{dr.patient_dni}}</span> -->
                     </td>
                     <td style="width:20%;">
-                      <br>
-                      <span style="cursor:pointer;" (click)="editarDraftHeaders(dr)" style="font-size:11px;">{{dr.patient_area}}</span>
-                      <br>
+                      <!-- <span style="cursor:pointer;" style="font-size:11px;">{{dr.patient_area}}</span> -->
                     </td>
                     <td>
-                      <br>
+                      <!-- <br>
                       <span (click)="deleteDraft(granId,dr)"  style="cursor:pointer;">x</span>
-                      <br>
+                      <br> -->
                     </td>
                   </tr>
                 </table>
                 <ion-row *ngFor="let sol of serverSaleOrderLineList; let i = index">
                   <!-- <pre>{{sol | json}}</pre> -->
-                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;" size="1">{{i+1}}</ion-col>
-                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;cursor:pointer;" (click)="editBomMode(granId,dr,sol)" size="10">{{sol.product_id[1]}}</ion-col>
-                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;display:flex;" (click)="deleteOrderLineAndMrpBom(granId,dr,sol)"  size="1">x</ion-col>
+                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;" size="1">{{i}}</ion-col>
+                  <ion-col 
+                    *ngIf="sol.order_id[0] == dr.id" 
+                    style="font-size:8px; cursor:pointer;" 
+                    (click)="editBomMode(granId, dr, sol, $event)" 
+                    [ngStyle]="{'color': currentClickedId === sol.id ? 'red' : 'inherit'}" 
+                    size="11">
+                    {{sol.product_id[1]}}
+                  </ion-col>
+                  <!-- <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;cursor:pointer;" (click)="editBomMode(granId,dr,sol)" size="11">{{sol.product_id[1]}}</ion-col> -->
+                  <!-- <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;display:flex;" (click)="deleteOrderLineAndMrpBom(granId,dr,sol)"  size="1">x</ion-col> -->
                 </ion-row>
               </div>
               <br>

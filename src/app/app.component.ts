@@ -29,11 +29,6 @@ export class AppComponent implements OnInit {
       title: 'Etiquetado',
       url: '/app/tabs/tags',
       icon: 'document-text'
-    },
-    {
-      title: 'Historial',
-      url: '/app/tabs/Map',
-      icon: 'document-text'
     }
   ];
   // appPages = [
@@ -77,6 +72,9 @@ export class AppComponent implements OnInit {
         // Check if the current route is '/login'
         if (event.url === '/login' || event.url === '/signup' ||  event.url === '/app/tabs/about' || event.url === '') {
           this.showMenu = false; // Hide the menu
+          // if(event.url === '/app/tabs/about'){
+          //   window.open('app/tabs/about', '_blank');
+          // }
         } else {
           this.showMenu = true; // Show the menu on other routes
         }

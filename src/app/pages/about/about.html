@@ -10,7 +10,7 @@
         <span><b>CLIENTE:</b></span>
       </ion-col>
       <ion-col size="6" style="border:solid 1px #585858;">
-        
+        <span>Gestión Salud Amberes</span>
       </ion-col>
     </ion-row>
     <ion-row>
@@ -18,7 +18,7 @@
         <span>Nombre del paciente:</span>
       </ion-col>
       <ion-col size="6" style="border:solid 1px #585858;">
-        
+        <span>{{objectToPrint?.draft?.patient_name}}</span>
       </ion-col>
     </ion-row>
     <ion-row>
@@ -26,7 +26,7 @@
         <span>Identificación:</span>
       </ion-col>
       <ion-col size="6" style="border:solid 1px #585858;">
-        
+        <span>{{objectToPrint?.draft?.patient_dni}}</span>
       </ion-col>
     </ion-row>
     <ion-row>
@@ -34,7 +34,7 @@
         <span>Cama:</span>
       </ion-col>
       <ion-col size="6" style="border:solid 1px #585858;">
-        
+        <span>{{objectToPrint?.draft?.patient_area}}</span>
       </ion-col>
     </ion-row>
     <ion-row>
@@ -44,7 +44,7 @@
     </ion-row>
     <ion-row>
       <ion-col size="12" style="text-align: center;border:solid 1px #585858;">
-        <span>DACARBAZINA 100mg - Vitalis</span>
+        <span>DACARBAZINA 100mg - Vitalis {{objectToPrint?.mrpBom.product_tmpl_id[1]}}</span>
       </ion-col>
     </ion-row>
     <ion-row>
@@ -52,13 +52,13 @@
         <span>Fecha:</span>
       </ion-col>
       <ion-col size="3" style="border:solid 1px #585858;">
-        
+        <span>{{formatCurrentDate()}}</span>
       </ion-col>
       <ion-col size="3" style="border:solid 1px #585858;">
         <span>Hora:</span>
       </ion-col>
       <ion-col size="3" style="border:solid 1px #585858;">
-        
+        <span>{{formatCurrentTime()}}</span>
       </ion-col>
     </ion-row>
     <ion-row>
@@ -66,13 +66,17 @@
         <span>Lote:</span>
       </ion-col>
       <ion-col size="3" style="border:solid 1px #585858;">
-        
+        <span>{{formatLote()}}</span>
       </ion-col>
       <ion-col size="3" style="border:solid 1px #585858;">
         <span>Vehiculo:</span>
       </ion-col>
       <ion-col size="3" style="border:solid 1px #585858;">
-        
+          <div *ngFor="let singleBomLine of objectToPrint?.objectToPrintMrpBomLines">
+            <div *ngIf="singleBomLine.product_id[0]==267">
+              <span>{{singleBomLine.product_uom_id[1]}}</span>
+            </div>
+          </div>
       </ion-col>
     </ion-row>
     <ion-row>
@@ -86,7 +90,11 @@
         <span>Via Administración:</span>
       </ion-col>
       <ion-col size="3" style="border:solid 1px #585858;">
-        
+        <div *ngFor="let singleBomLine of objectToPrint?.objectToPrintMrpBomLines">
+          <div *ngIf="singleBomLine.product_id[0]==266">
+            <span>{{singleBomLine.product_uom_id[1]}}</span>
+          </div>
+        </div>
       </ion-col>
     </ion-row>
     <ion-row style="border:solid 1px #585858;">

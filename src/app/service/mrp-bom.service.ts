@@ -116,6 +116,79 @@ export class MrpBomService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
+  public updateMrpBom(number:number,string:string,mrpBomId:number, cant:number, arrayIdsLineasQueSeVanAModificar:any,mrpBomLinesMadre: any): Observable<any> {
+    // const body = {
+    //   "jsonrpc": "2.0",
+    //   "method": "call",
+    //   "params": {
+    //       "service": "object",
+    //       "method": "execute_kw",
+    //       "args": [
+    //           "your_database_name",  // Replace with your actual database name
+    //           2,  // UID
+    //           "LAfacil123-.-",  // Password
+    //           "mrp.bom",  // Model
+    //           "write",  // Method to update
+    //           [123],  // Replace 123 with the actual mrpBom ID you want to update
+    //           {
+    //               "product_qty": 10,  // New quantity (hardcoded as an example)
+    //               "bom_line_ids": [
+    //                   [6, 0, [101, 102, 103]],  // Replace 101, 102, 103 with actual line IDs
+    //                   [0, 0, {
+    //                       "product_id": 201,  // New product ID for a new line
+    //                       "product_qty": 5,   // Quantity for the new line
+    //                       "name": "New Component 1"  // Description for the new line
+    //                   }],
+    //                   [0, 0, {
+    //                       "product_id": 202,  // New product ID for another new line
+    //                       "product_qty": 3,   // Quantity for this line
+    //                       "name": "New Component 2"  // Description for the new line
+    //                   }]
+    //               ]
+    //           }
+    //       ]
+    //   },
+    //   "id": 1
+    // };
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+              "your_database_name",  // Replace with your actual database name
+              2,  // UID
+              "LAfacil123-.-",  // Password
+              "mrp.bom",  // Model
+              "write",  // Method to update
+              [mrpBomId],  // Replace 123 with the actual mrpBom ID you want to update
+              {
+                  "product_qty": cant,  // New quantity (hardcoded as an example)
+                  "bom_line_ids": [
+                      [6, 0, arrayIdsLineasQueSeVanAModificar],  // Replace 101, 102, 103 with actual line IDs
+                      mrpBomLinesMadre
+                      // [0, 0, {
+                      //     "product_id": 201,  // New product ID for a new line
+                      //     "product_qty": 5,   // Quantity for the new line
+                      //     "name": "New Component 1"  // Description for the new line
+                      // }],
+                      // [0, 0, {
+                      //     "product_id": 202,  // New product ID for another new line
+                      //     "product_qty": 3,   // Quantity for this line
+                      //     "name": "New Component 2"  // Description for the new line
+                      // }]
+                  ]
+              }
+          ]
+      },
+      "id": 1
+    };
+    //console.log('mrpBom que se creara silla: ',body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
 
   public deleteMrpBom(number:number,string:string,mrpBomId:number): Observable<any> {
     const body = {

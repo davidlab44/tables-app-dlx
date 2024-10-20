@@ -18,6 +18,7 @@ import { MrpBomService } from '../../service/mrp-bom.service';
 import { GranService } from '../../services/gran.service';
 import { SaleOrderDraft } from '../../interfaces/sale-order';
 import { MrpBomLine } from '../../interfaces/mrp-bom';
+import { forEach } from 'cypress/types/lodash';
 
 @Component({
   selector: 'page-tags',
@@ -163,16 +164,18 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     product_qty: 0,
     product_uom_id: 0,
   }
-  temperaturaCaliente = {
-    product_id: 0,
-    product_qty: 0,
-    product_uom_id: 0,
-  }
-  temperaturaFria = {
-    product_id: 0,
-    product_qty: 0,
-    product_uom_id: 0,
-  }
+  temperaturaCaliente:string='';
+  // temperaturaCaliente = {
+  //   product_id: 0,
+  //   product_qty: 0,
+  //   product_uom_id: 0,
+  // }
+  temperaturaFria:string='';
+  // temperaturaFria = {
+  //   product_id: 0,
+  //   product_qty: 0,
+  //   product_uom_id: 0,
+  // }
   mrpBomLinesMadre:any=[];
 
   mrpBomLinePresentacion:any=[];
@@ -326,6 +329,7 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     mrpBomline.product_qty=cantidad;
     mrpBomline.product_uom_id=uom;
     this.mrpBomLineConcentracionMg.push(0,0,mrpBomline);
+    this.objectToPrint.concentracionMg=mrpBomline;
     //this.pushMrpBomLine(mrpBomline)
   }
 
@@ -340,6 +344,7 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     mrpBomline.product_qty=cantidad;
     mrpBomline.product_uom_id=uom;
     this.mrpBomLineConcentracionMl.push(0,0,mrpBomline);
+    this.objectToPrint.concentracionMl=mrpBomline;
     //this.pushMrpBomLine(mrpBomline)
   }
 
@@ -354,6 +359,7 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     mrpBomline.product_qty=cantidad;
     mrpBomline.product_uom_id=uom;
     this.mrpBomLineConcentracionUi.push(0,0,mrpBomline);
+    this.objectToPrint.concentracionVf=mrpBomline;
     //this.pushMrpBomLine(mrpBomline)
   }
 
@@ -385,19 +391,19 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     //this.pushMrpBomLine(mrpBomline)
   }
 
-  setObservaciones(product_util_id:number,cantidad:any,uom:number): void {
-    const mrpBomline:MrpBomLine = {
-      product_id: 0,
-      product_qty: 0,
-      product_uom_id: 0,
-      str_field_5: ''
-    }
-    mrpBomline.product_id=product_util_id;
-    mrpBomline.product_qty=cantidad;
-    mrpBomline.product_uom_id=uom;
-    this.mrpBomLineConcentracionUi.push(0,0,mrpBomline);
-    //this.pushMrpBomLine(mrpBomline)
-  }
+  // setObservaciones(product_util_id:number,cantidad:any,uom:number): void {
+  //   const mrpBomline:MrpBomLine = {
+  //     product_id: 0,
+  //     product_qty: 0,
+  //     product_uom_id: 0,
+  //     str_field_5: ''
+  //   }
+  //   mrpBomline.product_id=product_util_id;
+  //   mrpBomline.product_qty=cantidad;
+  //   mrpBomline.product_uom_id=uom;
+  //   this.mrpBomLineConcentracionUi.push(0,0,mrpBomline);
+  //   //this.pushMrpBomLine(mrpBomline)
+  // }
 
   clear(){
     this.bom={
@@ -886,16 +892,18 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
       product_qty: 0,
       product_uom_id: 0,
     }
-    this.temperaturaCaliente = {
-      product_id: 0,
-      product_qty: 0,
-      product_uom_id: 0,
-    }
-    this.temperaturaFria = {
-      product_id: 0,
-      product_qty: 0,
-      product_uom_id: 0,
-    }
+    this.temperaturaCaliente='';
+    // this.temperaturaCaliente = {
+    //   product_id: 0,
+    //   product_qty: 0,
+    //   product_uom_id: 0,
+    // }
+    this.temperaturaFria='';
+    // this.temperaturaFria = {
+    //   product_id: 0,
+    //   product_qty: 0,
+    //   product_uom_id: 0,
+    // }
   }
 
   serverMrpBomList:any[]=[];
@@ -941,31 +949,38 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     });
   }
 
-  editingBom:any[]=[];
-
-  editBomMode(gran_id:number,draft:SaleOrderDraft,sol:any){
-    console.log('editBomMode draft: ',draft)
-    console.log('editBomMode sol: ',sol)
+  //editingBomId=0;
+  // editingBomProductQty=0;
+  currentClickedId: number | null = null;
+  editBomMode(gran_id:number,draft:SaleOrderDraft,sol:any,event: Event){
+    console.log('editBomMode draftx: ',draft)
+    console.log('editBomMode solx: ',sol)
+    this.currentClickedId = sol.id;
+    this.objectToPrint.granId=gran_id;
+    this.objectToPrint.draft=draft;
+    this.objectToPrint.sol=sol;
+ 
     //console.log('serverMrpBomLineList: ',this.serverMrpBomLineList)
 
     this.serverMrpBomList.forEach((item, index) => {
-        //console.log(`Índice: ${index}, Valor: ${item}`);
-        //console.log(`Índice: ${index}, Valor: ${item}`);
-        console.log('mrp Bom : ',item);
-
         if(item.int_field_1 == draft.id && item.product_tmpl_id[0]==sol.product_id[0]){
-            console.log('Eureka hay una mezcla coincide',  item)
-
+            //console.log('Eureka hay una mezcla coincide',  item)
+            //this.editingBomId=item.id;
+            this.objectToPrint.mrpBom=item;
+            // this.editingBomProductQty=item.product_qty;
+            this.selectedProductCantidad=item.product_qty;
             this.serverMrpBomLineList.forEach((bomLine, indice) => {
               //console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
               if(bomLine.bom_id[0]==item.id){
-                console.log('la bomLine leticia es: ',bomLine)
+                //console.log('Eureka esta es una de las lineas de la mrpBom',  item)
+                //console.log('la bomLine leticia es: ',bomLine)
+                this.objectToPrint.objectToPrintMrpBomLines.push(bomLine);
                 if(bomLine.product_id[0]==265){
                   this.mrpBomlineInputPresentacion.product_id=bomLine.product_id[0];
                   this.mrpBomlineInputPresentacion.product_qty=1;
                   this.mrpBomlineInputPresentacion.product_uom_id=bomLine.product_uom_id[0];
                   this.mrpBomlineInputPresentacion.str_field_5=bomLine.product_uom_id[1];
-                  console.log('mrpBomlineInputPresentacion es: ',this.mrpBomlineInputPresentacion)
+                  //console.log('mrpBomlineInputPresentacion es: ',this.mrpBomlineInputPresentacion)
                   this.mrpBomLinePresentacion.push(0,0,this.mrpBomlineInputPresentacion);
                 }
                 if(bomLine.product_id[0]==267){
@@ -992,8 +1007,8 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
                   this.concentracionVf.product_qty=bomLine.product_qty;
                 }
               }
-            });
-            
+
+            }); 
         }
         // let miniOportunity: any={
         //   "product_id": item.id,
@@ -1008,7 +1023,96 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     // this.selectedProduct=sol;
   }
 
+  updateMrpBomHelper(){
 
+    this.setConcentracionMg(272,this.concentracionMg.product_qty,2);
+    this.setConcentracionMl(273,this.concentracionMl.product_qty,6);
+    this.setConcentracionUi(274,this.concentracionVf.product_qty,13);
+    this.setDuracionCaliente(275,this.concentracionVf.product_qty,14);
+    this.setDuracionFrio(276,this.concentracionVf.product_qty,15);
+    if(this.selectedProduct.id>0){
+      if(this.selectedProductCantidad==0){
+        alert('no se ha seleccionado ningun medicamento')
+        return
+      }
+      this.updateMrpBom();
+    }else{
+      alert('no se ha seleccionado ningun medicamento')
+    }
+  }
+
+  updateMrpBom(){
+    this.mrpBomLinesMadre.push(this.mrpBomLinePresentacion);
+    this.mrpBomLinesMadre.push(this.mrpBomLineVehicle);
+    this.mrpBomLinesMadre.push(this.mrpBomLineVia);
+    this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMg);
+    this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMl);
+    this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionUi);
+    let arrayIdsLineasQueSeVanAModificar = [];
+    this.mrpBomLinesMadre.forEach((item, index) => {
+      arrayIdsLineasQueSeVanAModificar.push(item.id);
+    });
+    if(this.objectToPrint.mrpBom.id>0){
+      this.mrpBomService.updateMrpBom(this.storedObject.id,this.storedObject.string,this.objectToPrint.mrpBom.id,this.selectedProductCantidad,arrayIdsLineasQueSeVanAModificar,this.mrpBomLinesMadre).subscribe({
+        next: (response: any) => {
+          //registrar detalleDraft
+          this.addSaleOrderLine()
+          console.log('peticion, createMrpBom response: ',response.result);
+          //this.modelA = response.result;
+        },
+        error: (error: any) => {
+          //alert('Error: ' + error);
+          console.log('Error: ' + error);
+        },
+        complete: () => {
+          //console.log('createMrpBom complete');
+          //this.agregarProductoAlaDraft(this.product_tmpl_id)
+        }
+      });
+    }else{
+      alert('id de la meezcla es Zero')
+    }
+    
+  }
+
+  objectToPrint={
+    granId:0,
+    sol:{},
+    mrpBom:{"id":0},
+    draft:{},
+    cantidad:{},
+    via:{},
+    objectToPrintMrpBomLines:[],
+    mrpBomLinesMadre:{},
+    concentracionMg:{},
+    concentracionMl:{},
+    concentracionVf:{},
+    temperaturaCaliente:'',
+    temperaturaFria:'',
+    observaciones:'',
+    qfLibera:'',
+    qfElabora:''
+  }
+
+  buildObjectToPrint(){
+    this.objectToPrint.cantidad=this.selectedProductCantidad;
+    this.objectToPrint.temperaturaCaliente=this.temperaturaCaliente;
+    this.objectToPrint.temperaturaFria=this.temperaturaFria;
+    this.objectToPrint.observaciones=this.selectedProduct.observaciones;
+    this.objectToPrint.qfLibera='Dewin Marquez';
+    this.objectToPrint.qfElabora='Dayanis Manjarres';
+    //this.objectToPrint.mrpBomLinesMadre=this.mrpBomLinesMadre;
+    this.mixes.forEach((item, index) => {
+      // if(item)
+      //1095
+    });
+    // this.objectToPrint.mrpBomId=this.editingBomId;
+    localStorage.setItem('objectToPrint', JSON.stringify(this.objectToPrint));
+    this.router.navigateByUrl('/app/tabs/about');
+    // this.router.navigate(['/app/tabs/about']).then(() => {
+    //   this.router.navigateByUrl('/app/tabs/tags');
+    // });
+  }
  
 
 
@@ -1195,41 +1299,41 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     }
   }
 
-  validateIfTemperaturaCalienteIsNumber(event: any) {
-    const pattern = /^[0-9]*$/; // Solo números
-    const inputChar = event.detail.value;
-    // Validar si el valor coincide con el patrón
-    this.isValid = pattern.test(inputChar);
-    if (!this.isValid) {
-      // Remover caracteres no válidos
-      //this.numero = inputChar.replace(/[^0-9]/g, '');
-      this.numeroTc='0';
-      this.temperaturaCaliente.product_qty=0;
-    }else{
-      if(!Number(this.numeroTc)){
-        this.temperaturaCaliente.product_qty=0
-      }
-      this.temperaturaCaliente.product_qty = Number(event.detail.value);
-    }
-  }
+  // validateIfTemperaturaCalienteIsNumber(event: any) {
+  //   const pattern = /^[0-9]*$/; // Solo números
+  //   const inputChar = event.detail.value;
+  //   // Validar si el valor coincide con el patrón
+  //   this.isValid = pattern.test(inputChar);
+  //   if (!this.isValid) {
+  //     // Remover caracteres no válidos
+  //     //this.numero = inputChar.replace(/[^0-9]/g, '');
+  //     this.numeroTc='0';
+  //     this.temperaturaCaliente.product_qty=0;
+  //   }else{
+  //     if(!Number(this.numeroTc)){
+  //       this.temperaturaCaliente.product_qty=0
+  //     }
+  //     this.temperaturaCaliente.product_qty = Number(event.detail.value);
+  //   }
+  // }
   
-  validateIfTemperaturaFriaIsNumber(event: any) {
-    const pattern = /^[0-9]*$/; // Solo números
-    const inputChar = event.detail.value;
-    // Validar si el valor coincide con el patrón
-    this.isValid = pattern.test(inputChar);
-    if (!this.isValid) {
-      // Remover caracteres no válidos
-      //this.numero = inputChar.replace(/[^0-9]/g, '');
-      this.numeroTf='0';
-      this.temperaturaFria.product_qty=0;
-    }else{
-      if(!Number(this.numeroTf)){
-        this.temperaturaFria.product_qty=0
-      }
-      this.temperaturaFria.product_qty = Number(event.detail.value);
-    }
-  }
+  // validateIfTemperaturaFriaIsNumber(event: any) {
+  //   const pattern = /^[0-9]*$/; // Solo números
+  //   const inputChar = event.detail.value;
+  //   // Validar si el valor coincide con el patrón
+  //   this.isValid = pattern.test(inputChar);
+  //   if (!this.isValid) {
+  //     // Remover caracteres no válidos
+  //     //this.numero = inputChar.replace(/[^0-9]/g, '');
+  //     this.numeroTf='0';
+  //     this.temperaturaFria.product_qty=0;
+  //   }else{
+  //     if(!Number(this.numeroTf)){
+  //       this.temperaturaFria.product_qty=0
+  //     }
+  //     this.temperaturaFria.product_qty = Number(event.detail.value);
+  //   }
+  // }
 
   filterProducts(event: KeyboardEvent){
     //console.log('event value',(event.target as HTMLInputElement).value)

@@ -74,6 +74,49 @@ export class OpportunityService {
     return this.http.post<any>(this.API_URL, body);
   }
 
+  public getProductLoteANdExpiratioDate(id:number,password:string,product_id): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "vic",
+          id,
+          password,
+          "product.product",
+          "search_read",
+          [
+            [
+              ["id", "=", product_id]  // Assuming product_id is the ID of the product you want to retrieve
+            ]
+          ],
+          [
+            "name",
+            "description",
+            "default_code",
+            "list_price",
+            "qty_available",
+            "image_1920",
+            "categ_id",
+            "create_uid",
+            "lote",                // Include 'lote' field
+            "expiration_date"      // Include 'expiration date' field
+          ],
+          {}
+        ]
+      }
+    };
+    return this.http.post<any>(this.API_URL, body);
+  }
+
+
+
+
+
+  
+  
 
   public getProductCategoryOfaParticularProduct(id:number,password:string): Observable<any> {
     const body = {

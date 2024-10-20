@@ -124,8 +124,8 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
 
 
   ngOnInit() {
-    console.log('lifecycle','ngOnInit schedule')
-    this.setSesion()
+    //console.log('lifecycle','ngOnInit schedule')
+    //this.setSesion()
     this.opportunityService.getProducts(2,'LAfacil123-.-').subscribe(
       (response:any) => {
         console.log('productos response:', response);
@@ -192,7 +192,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     }
     
 
-    if(localStorage.getItem('storedNumber') && parseInt(localStorage.getItem('storedNumber'), 0)+0 >0){
+    if(this.storedObject && parseInt(this.storedObject.id, 0)+0 >0){
       // this.retrievedNumber = parseInt(localStorage.getItem('storedNumber'), 0);
       // this.retrievedString = localStorage.getItem('storedString');
       // this.login = localStorage.getItem('login');
@@ -209,7 +209,8 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
       //   this.have_a_workspace = false;
       // }
     }else{
-      //this.router.navigateByUrl('/login');
+      //alert('no se pudo recuperar local storage    storedNumber = '+storedObject)
+      this.router.navigateByUrl('/login');
     }
   }
 
