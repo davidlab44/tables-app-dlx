@@ -10,3 +10,13 @@ export interface SaleOrderDraft {
     patient_area: string;
 }
 
+export interface SaleOrderLine {
+    id: number;
+    order_id: [number,string];
+    product_id: [number,string];
+    productUomQty: number;
+    priceUnit: number;
+    discount: number;
+}
+
+

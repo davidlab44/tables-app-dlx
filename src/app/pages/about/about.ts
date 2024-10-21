@@ -42,10 +42,13 @@ export class AboutPage implements OnInit,ViewDidEnter{
     },
     mrpBom:{
       product_tmpl_id:[0,'']
-    }
+    },
     objectToPrintMrpBomLines:[
       {id:'',product_tmpl_id:0}
-    ]
+    ],
+    temperaturaCaliente:'',
+    temperaturaFria:'',
+    observaciones:''
   } | null = null;
 
   setSesion() {
@@ -118,9 +121,6 @@ export class AboutPage implements OnInit,ViewDidEnter{
   //   };
   //   return options.toString();
   // }
-
-
-
   
 
   // getProduct(){

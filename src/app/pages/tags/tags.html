@@ -186,7 +186,7 @@
                 <ion-grid>
                   <ion-row>
                     <ion-col size="3">
-                      <ion-label position="floating">temp. > 5</ion-label>
+                      <ion-label position="floating">20° - 25°</ion-label>
                       <ion-input 
                         type="text"
                         [(ngModel)]="temperaturaCaliente" 
@@ -194,7 +194,7 @@
                       </ion-input>
                     </ion-col>
                     <ion-col size="3">
-                      <ion-label position="floating">temp. < 5</ion-label>
+                      <ion-label position="floating">2° - 8°</ion-label>
                       <ion-input 
                         type="text" 
                         [(ngModel)]="temperaturaFria" 
@@ -215,12 +215,12 @@
                   </ion-button> -->
                 </ion-col>
                 <ion-col size="5">
-                  <ion-button *ngIf="selectedProduct.observaciones.length>0 && temperaturaCaliente.length>0 && temperaturaFria.length>0" (click)="buildObjectToPrint()">
+                  <ion-button *ngIf="visibilityButtonPrint" (click)="buildObjectToPrint()">
                     <ion-icon slot="icon-only" name="print" title="clear"></ion-icon>
                   </ion-button>
                 </ion-col>
                 <ion-col size="2">
-                  <ion-button (click)="updateMrpBom()">
+                  <ion-button (click)="updateBomHelper()">
                     <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
                   </ion-button>
                 </ion-col>

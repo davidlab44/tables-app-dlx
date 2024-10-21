@@ -80,7 +80,42 @@ export class MrpBomService {
               "product_qty": cant,            
               "type": "normal",              
               "bool_field_1": false,      
-              "int_field_1": draft.id,     
+              "int_field_1": draft.id,   
+              "bom_line_ids":mrpBomLinesMadre
+            }
+          ]
+        ]
+      },
+      "id": 1
+    };
+    console.log('mrpBom que se creara yoraine: ',body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public createMrpBomConTodosLosJuguetes(number:number,string:string,producTmpltId:number,cant:number,mrpBomLinesMadre: any,draft:SaleOrderDraft,temperaturaCaliente:string,temperaturaFria:string,observaciones:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          environment.db,
+          2,           
+          "LAfacil123-.-",          
+          "mrp.bom",        
+          "create",         
+          [
+            {
+              "product_tmpl_id": producTmpltId,          
+              "product_qty": cant,            
+              "type": "normal",              
+              "bool_field_1": false,      
+              "int_field_1": draft.id,
+              "str_field_1":temperaturaCaliente,     
+              "str_field_2":temperaturaFria,     
+              "str_field_3":observaciones,     
               "bom_line_ids":mrpBomLinesMadre
             }
           ]

@@ -16,9 +16,10 @@ import { SignupPage } from '../signup/signup';
 import { SaleOrderService } from '../../services/sale-order.service';
 import { MrpBomService } from '../../service/mrp-bom.service';
 import { GranService } from '../../services/gran.service';
-import { SaleOrderDraft } from '../../interfaces/sale-order';
+import { SaleOrderDraft,SaleOrderLine } from '../../interfaces/sale-order';
 import { MrpBomLine } from '../../interfaces/mrp-bom';
 import { forEach } from 'cypress/types/lodash';
+import { ObjectToPrint } from '../../interfaces/object-to-print';
 
 @Component({
   selector: 'page-tags',
@@ -27,10 +28,7 @@ import { forEach } from 'cypress/types/lodash';
 })
 export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave {
   
-  //draft:any;
   idDraft:any;
-  // retrievedNumber:number=0;
-  // retrievedString:string='';
   login:string = '';
   email:string = '';
   name:string = '';
@@ -49,12 +47,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     patient_dni: '',
     patient_area: ''
   }
-  // draftEditing:any={
-  //   patient_name: '',
-  //   patient_type_document: 1,
-  //   patient_dni: '',
-  //   patient_area: ''
-  // }
   orderLines:any=[];
   detallesBom:any=[];
   dayIndex = 0;
@@ -91,8 +83,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   mixVisibility:boolean=false;
   filteredMixes: Opportunity[] = [];
   elementosDelPedido: any[]= [];
-  //soy_hr:boolean = false;
-  //s:boolean = false;
   storedNumber:number =0
   highlightedOpportunity:Opportunity = {
     id: 0,
@@ -275,34 +265,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     this.mrpBomLineVia.push(0,0,this.mrpBomlineInputVia);
   }
 
-  // setMrpBomLineVehiculo(event: any,product_util_id:number): void {
-  //   this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
-  //   const mrpBomline = {
-  //     product_id: 0,
-  //     product_qty: 0,
-  //     product_uom_id: 0,
-  //   }
-  //   mrpBomline.product_id=product_util_id;
-  //   mrpBomline.product_qty=1;
-  //   mrpBomline.product_uom_id=event.detail.value.id;
-  //   this.mrpBomLineVehicle.push(0,0,mrpBomline);
-  //   //this.pushMrpBomLine(mrpBomline)
-  // }
-
-  // setMrpBomLineVia(event: any,product_util_id:number): void {
-  //   this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
-  //   const mrpBomline = {
-  //     product_id: 0,
-  //     product_qty: 0,
-  //     product_uom_id: 0,
-  //   }
-  //   mrpBomline.product_id=product_util_id;
-  //   mrpBomline.product_qty=1;
-  //   mrpBomline.product_uom_id=event.detail.value.id;
-  //   this.mrpBomLineVia.push(0,0,mrpBomline);
-  //   //this.pushMrpBomLine(mrpBomline)
-  // }
-
   setMrpBomLineInfusion(event: any,product_util_id:number): void {
     this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
     const mrpBomline:MrpBomLine = {
@@ -391,20 +353,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     //this.pushMrpBomLine(mrpBomline)
   }
 
-  // setObservaciones(product_util_id:number,cantidad:any,uom:number): void {
-  //   const mrpBomline:MrpBomLine = {
-  //     product_id: 0,
-  //     product_qty: 0,
-  //     product_uom_id: 0,
-  //     str_field_5: ''
-  //   }
-  //   mrpBomline.product_id=product_util_id;
-  //   mrpBomline.product_qty=cantidad;
-  //   mrpBomline.product_uom_id=uom;
-  //   this.mrpBomLineConcentracionUi.push(0,0,mrpBomline);
-  //   //this.pushMrpBomLine(mrpBomline)
-  // }
-
   clear(){
     this.bom={
       id: 0,
@@ -450,11 +398,11 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     observaciones: ''
   }
 
+  //pasa la mix completa
   highlightedProduct(mix:Mix){
     this.selectedProduct=mix;
     console.log('seleccionado',this.selectedProduct)
   }
-
 
   //selectedBaseName: number;
 
@@ -478,29 +426,11 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
 
 
 
-
   //==================================
   // GranDraft
   // Crear la GranDraft
   //==================================
 
-  // createGran(){
-  //   this.granService.createGran(this.storedObject.id,this.storedObject.string).subscribe({
-  //     next: (response: any) => {
-  //       //console.log('id de la gran creada ',response.result);
-  //       this.granId=response.result;
-  //       //console.log('id pure de la gran creada ',this.granId);
-  //       this.createDraft();
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //     },
-  //     complete: () => {
-  //       //console.log('gran complete');
-  //     }
-  //   });
-  // }
 
   getGranWhereBoolFalse(){
     this.granService.get_records_where_state_tags(this.storedObject.id,this.storedObject.string).subscribe({
@@ -528,26 +458,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
       }
     });
   }
-  
-  // createDraft(){
-  //   this.saleOrderService.createQuotation(this.storedObject.id,this.storedObject.string,this.draftLocal,this.orderLines,this.granId).subscribe({
-  //     next: (response: any) => {
-  //       //console.log('id de la draft creada ',response);
-  //       if(response.result>0){
-  //         this.getDraftsBelongToThisGran(this.granId);
-  //       }else{
-  //         alert('unable to create draft after grand')
-  //       }
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //     },
-  //     complete: () => {
-  //       //console.log('modelA complete');
-  //     }
-  //   });
-  // }
 
   visibilityButtonConfirm=true;
   doubleCheck(){
@@ -733,23 +643,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     });
   }
 
-  // deleteSaleOrderLineByDraftAndProduct(draftId:number,productId:any){
-  //   this.saleOrderService.getIdsToDelete(this.storedObject.id,this.storedObject.string,draftId,productId).subscribe({
-  //     next: (response: any) => {
-  //       //this.drafts=response.result;
-  //       console.log('saleOrderService.getIdsToDelete response:  ',response);
-  //       //this.modelA = response.result;
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //     },
-  //     complete: () => {
-  //       //console.log('deleteMrpBom complete');
-  //     }
-  //   });
-  // }
-
   deleteOrderLineAndMrpBom(granId:number,dr:SaleOrderDraft,sol:any){
     console.log('sol es: ',sol)
     console.log('order_id: ',sol.order_id[0])
@@ -817,16 +710,18 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMg);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMl);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionUi);
-    this.mrpBomService.createMrpBom(this.storedObject.id,this.storedObject.string,this.selectedProduct.product_tmpl_id[0],this.selectedProductCantidad,this.mrpBomLinesMadre,this.draftLocal).subscribe({
+    this.mrpBomService.createMrpBomConTodosLosJuguetes(this.storedObject.id,this.storedObject.string,this.selectedProduct.product_tmpl_id[0],this.selectedProductCantidad,this.mrpBomLinesMadre,this.draftLocal,this.temperaturaCaliente,this.temperaturaFria,this.selectedProduct.observaciones).subscribe({
       next: (response: any) => {
         //registrar detalleDraft
-        this.addSaleOrderLine()
+        //PROBAR HASTA AQUI
+        //this.addSaleOrderLine()
         console.log('peticion, createMrpBom response: ',response.result);
         //this.modelA = response.result;
       },
       error: (error: any) => {
         //alert('Error: ' + error);
         console.log('Error: ' + error);
+        alert('no se pudo editar mrpBom')
       },
       complete: () => {
         //console.log('createMrpBom complete');
@@ -905,13 +800,47 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     //   product_uom_id: 0,
     // }
   }
+  clearController(){
+    this.objectToPrint={
+      granId:0,
+      sol:{
+        id: 0,
+        order_id: [0,''],
+        product_id: [0,''],
+        productUomQty: 0,
+        priceUnit: 0,
+        discount: 0
+      },
+      mrpBomId:0,
+      mrpBom:{},
+      draft:{
+        id: 0,
+        int_field_1: 0,
+        patient_name: '',
+        patient_type_document: 0,
+        patient_dni: '',
+        patient_area: ''
+      },
+      cantidad:{},
+      via:{},
+      objectToPrintMrpBomLines:[],
+      mrpBomLinesMadre:{},
+      concentracionMg:{},
+      concentracionMl:{},
+      concentracionVf:{},
+      temperaturaCaliente:'',
+      temperaturaFria:'',
+      observaciones:'',
+      qfLibera:'',
+      qfElabora:''
+    }
+  }
 
   serverMrpBomList:any[]=[];
   getMrpBoms(){
     this.mrpBomService.getMrpBoms(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
         this.serverMrpBomList=response.result;
-
         //console.log('serverMrpBomList response : ',response);
         console.log('serverMrpBomList response result : ',response.result);
         //console.log('getMrpBomLines: ',this.serverMrpBomLineList);
@@ -953,19 +882,20 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   // editingBomProductQty=0;
   currentClickedId: number | null = null;
   editBomMode(gran_id:number,draft:SaleOrderDraft,sol:any,event: Event){
+    this.clearUi();
     console.log('editBomMode draftx: ',draft)
     console.log('editBomMode solx: ',sol)
     this.currentClickedId = sol.id;
     this.objectToPrint.granId=gran_id;
     this.objectToPrint.draft=draft;
     this.objectToPrint.sol=sol;
- 
     //console.log('serverMrpBomLineList: ',this.serverMrpBomLineList)
-
     this.serverMrpBomList.forEach((item, index) => {
         if(item.int_field_1 == draft.id && item.product_tmpl_id[0]==sol.product_id[0]){
             //console.log('Eureka hay una mezcla coincide',  item)
             //this.editingBomId=item.id;
+            //this.highlightedProduct
+            this.objectToPrint.mrpBomId=item.id;
             this.objectToPrint.mrpBom=item;
             // this.editingBomProductQty=item.product_qty;
             this.selectedProductCantidad=item.product_qty;
@@ -1006,93 +936,124 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
                 if(bomLine.product_id[0]==274){
                   this.concentracionVf.product_qty=bomLine.product_qty;
                 }
+                //hacer visible el boton de impresion 
+                if(this.selectedProduct.observaciones.length>0 && this.temperaturaCaliente.length>0 && this.temperaturaFria.length>0){
+                  this.visibilityButtonPrint=true;
+                }
               }
 
             }); 
         }
-        // let miniOportunity: any={
-        //   "product_id": item.id,
-        //   "product_uom_qty": 1,
-        //   "price_unit": item.list_price
-        // }
-        // this.singleMrpBomLine.push(0,0,miniOportunity)
-        // this.orderLines.push(this.singleMrpBomLine)
-        // this.singleMrpBomLine=[];
       });
-    // this.draftLocal=draft
-    // this.selectedProduct=sol;
+
+    console.log('MrpBom ',this.objectToPrint.mrpBom)  
+    console.log('this.objectToPrint.objectToPrintMrpBomLines ',this.objectToPrint.objectToPrintMrpBomLines)  
   }
 
-  updateMrpBomHelper(){
+  visibilityButtonPrint:boolean=false;
 
+  updateBomHelper(){
+    //en vez de editar /put lo que hago es eliminar la bom vieja y su lineas y crear una nueva, es mas eficiente y menos riesgoso
+    //delete bom
+    const bomId:number=this.objectToPrint.mrpBomId
+    this.mrpBomService.deleteMrpBom(this.storedObject.id,this.storedObject.string,bomId).subscribe({
+      next: (response: any) => {
+        console.log('deleteMrpBom : ',response.result);
+        if(response.result==true){
+          this.updateCreateMrpBomHelper();
+        }
+        //console.log('getMrpBomLines: ',this.serverMrpBomLineList);
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('getDrafts complete');
+      }
+    });
+  }
+
+  updateCreateMrpBomHelper(){
     this.setConcentracionMg(272,this.concentracionMg.product_qty,2);
     this.setConcentracionMl(273,this.concentracionMl.product_qty,6);
     this.setConcentracionUi(274,this.concentracionVf.product_qty,13);
     this.setDuracionCaliente(275,this.concentracionVf.product_qty,14);
     this.setDuracionFrio(276,this.concentracionVf.product_qty,15);
-    if(this.selectedProduct.id>0){
+    const productId=this.objectToPrint.sol.product_id[0];
+    if(this.objectToPrint.sol.product_id[0]>0){
       if(this.selectedProductCantidad==0){
-        alert('no se ha seleccionado ningun medicamento')
+        alert('no se ha seleccionado ningun medicamento2')
         return
       }
-      this.updateMrpBom();
+      this.updateCreateMrpBom();
     }else{
-      alert('no se ha seleccionado ningun medicamento')
+      alert('no se ha seleccionado ningun medicamento2')
     }
   }
 
-  updateMrpBom(){
+  updateCreateMrpBom(){
     this.mrpBomLinesMadre.push(this.mrpBomLinePresentacion);
     this.mrpBomLinesMadre.push(this.mrpBomLineVehicle);
     this.mrpBomLinesMadre.push(this.mrpBomLineVia);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMg);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMl);
     this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionUi);
-    let arrayIdsLineasQueSeVanAModificar = [];
-    this.mrpBomLinesMadre.forEach((item, index) => {
-      arrayIdsLineasQueSeVanAModificar.push(item.id);
+    this.mrpBomService.createMrpBomConTodosLosJuguetes(this.storedObject.id,this.storedObject.string,this.objectToPrint.sol.order_id[0],this.selectedProductCantidad,this.mrpBomLinesMadre,this.objectToPrint.draft,this.temperaturaCaliente,this.temperaturaFria,this.selectedProduct.observaciones).subscribe({
+      next: (response: any) => {
+        //registrar detalleDraft
+        //PROBAR HASTA AQUI
+        //this.addSaleOrderLine()
+        console.log('peticion, createMrpBom response: ',response.result);
+        console.log('peticion, createMrpBom response: ',response.result);
+        //this.modelA = response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+        alert('no se pudo editar mrpBom')
+      },
+      complete: () => {
+        //console.log('createMrpBom complete');
+        //this.agregarProductoAlaDraft(this.product_tmpl_id)
+      }
     });
-    if(this.objectToPrint.mrpBom.id>0){
-      this.mrpBomService.updateMrpBom(this.storedObject.id,this.storedObject.string,this.objectToPrint.mrpBom.id,this.selectedProductCantidad,arrayIdsLineasQueSeVanAModificar,this.mrpBomLinesMadre).subscribe({
-        next: (response: any) => {
-          //registrar detalleDraft
-          this.addSaleOrderLine()
-          console.log('peticion, createMrpBom response: ',response.result);
-          //this.modelA = response.result;
-        },
-        error: (error: any) => {
-          //alert('Error: ' + error);
-          console.log('Error: ' + error);
-        },
-        complete: () => {
-          //console.log('createMrpBom complete');
-          //this.agregarProductoAlaDraft(this.product_tmpl_id)
-        }
-      });
-    }else{
-      alert('id de la meezcla es Zero')
-    }
-    
   }
 
-  objectToPrint={
-    granId:0,
-    sol:{},
-    mrpBom:{"id":0},
-    draft:{},
-    cantidad:{},
-    via:{},
-    objectToPrintMrpBomLines:[],
-    mrpBomLinesMadre:{},
-    concentracionMg:{},
-    concentracionMl:{},
-    concentracionVf:{},
-    temperaturaCaliente:'',
-    temperaturaFria:'',
-    observaciones:'',
-    qfLibera:'',
-    qfElabora:''
-  }
+  objectToPrint: ObjectToPrint = {
+    granId: 0,
+    sol: {
+      id: 0,
+      order_id: [0,''],
+      product_id: [0,''],
+      productUomQty: 0,
+      priceUnit: 0,
+      discount: 0
+    },
+    mrpBomId: 0,
+    mrpBom: {},
+    draft: {
+      id: 0,
+      int_field_1: 0,
+      patient_name: '',
+      patient_type_document: 0,
+      patient_dni: '',
+      patient_area: ''
+    },
+    cantidad: {},
+    via: {},
+    objectToPrintMrpBomLines: [],
+    mrpBomLinesMadre: {},
+    concentracionMg: {},
+    concentracionMl: {},
+    concentracionVf: {},
+    temperaturaCaliente: '',
+    temperaturaFria: '',
+    observaciones: '',
+    qfLibera: '',
+    qfElabora: ''
+};
+
 
   buildObjectToPrint(){
     this.objectToPrint.cantidad=this.selectedProductCantidad;
@@ -1109,9 +1070,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     // this.objectToPrint.mrpBomId=this.editingBomId;
     localStorage.setItem('objectToPrint', JSON.stringify(this.objectToPrint));
     this.router.navigateByUrl('/app/tabs/about');
-    // this.router.navigate(['/app/tabs/about']).then(() => {
-    //   this.router.navigateByUrl('/app/tabs/tags');
-    // });
   }
  
 
@@ -1235,13 +1193,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
 
 
 
-
-
-
-
-
-
-
   //==============================
   // validaciones UI
   //=============================
@@ -1299,42 +1250,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     }
   }
 
-  // validateIfTemperaturaCalienteIsNumber(event: any) {
-  //   const pattern = /^[0-9]*$/; // Solo números
-  //   const inputChar = event.detail.value;
-  //   // Validar si el valor coincide con el patrón
-  //   this.isValid = pattern.test(inputChar);
-  //   if (!this.isValid) {
-  //     // Remover caracteres no válidos
-  //     //this.numero = inputChar.replace(/[^0-9]/g, '');
-  //     this.numeroTc='0';
-  //     this.temperaturaCaliente.product_qty=0;
-  //   }else{
-  //     if(!Number(this.numeroTc)){
-  //       this.temperaturaCaliente.product_qty=0
-  //     }
-  //     this.temperaturaCaliente.product_qty = Number(event.detail.value);
-  //   }
-  // }
-  
-  // validateIfTemperaturaFriaIsNumber(event: any) {
-  //   const pattern = /^[0-9]*$/; // Solo números
-  //   const inputChar = event.detail.value;
-  //   // Validar si el valor coincide con el patrón
-  //   this.isValid = pattern.test(inputChar);
-  //   if (!this.isValid) {
-  //     // Remover caracteres no válidos
-  //     //this.numero = inputChar.replace(/[^0-9]/g, '');
-  //     this.numeroTf='0';
-  //     this.temperaturaFria.product_qty=0;
-  //   }else{
-  //     if(!Number(this.numeroTf)){
-  //       this.temperaturaFria.product_qty=0
-  //     }
-  //     this.temperaturaFria.product_qty = Number(event.detail.value);
-  //   }
-  // }
-
   filterProducts(event: KeyboardEvent){
     //console.log('event value',(event.target as HTMLInputElement).value)
     const filterName = (event.target as HTMLInputElement).value; 
@@ -1388,29 +1303,146 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
 
 
 
-  // eliminarDraft(draftId:number){
-  //   //############################
-  //   //ELIMINAR LOS DETALLES ASOCIADOS PRIMERAMENTE
 
-  //   this.saleOrderService.deleteDraftById(this.storedObject.id,this.storedObject.string,draftId).subscribe({
+
+
+
+
+
+  // validateIfTemperaturaCalienteIsNumber(event: any) {
+  //   const pattern = /^[0-9]*$/; // Solo números
+  //   const inputChar = event.detail.value;
+  //   // Validar si el valor coincide con el patrón
+  //   this.isValid = pattern.test(inputChar);
+  //   if (!this.isValid) {
+  //     // Remover caracteres no válidos
+  //     //this.numero = inputChar.replace(/[^0-9]/g, '');
+  //     this.numeroTc='0';
+  //     this.temperaturaCaliente.product_qty=0;
+  //   }else{
+  //     if(!Number(this.numeroTc)){
+  //       this.temperaturaCaliente.product_qty=0
+  //     }
+  //     this.temperaturaCaliente.product_qty = Number(event.detail.value);
+  //   }
+  // }
+  
+  // validateIfTemperaturaFriaIsNumber(event: any) {
+  //   const pattern = /^[0-9]*$/; // Solo números
+  //   const inputChar = event.detail.value;
+  //   // Validar si el valor coincide con el patrón
+  //   this.isValid = pattern.test(inputChar);
+  //   if (!this.isValid) {
+  //     // Remover caracteres no válidos
+  //     //this.numero = inputChar.replace(/[^0-9]/g, '');
+  //     this.numeroTf='0';
+  //     this.temperaturaFria.product_qty=0;
+  //   }else{
+  //     if(!Number(this.numeroTf)){
+  //       this.temperaturaFria.product_qty=0
+  //     }
+  //     this.temperaturaFria.product_qty = Number(event.detail.value);
+  //   }
+  // }
+
+  // de aqui en adelante a las mezclas se le conoce como mix y a los medicamentos base como base (en el codigo del frontend)
+  //draft:any;
+  // retrievedNumber:number=0;
+  // retrievedString:string='';
+  // draftEditing:any={
+  //   patient_name: '',
+  //   patient_type_document: 1,
+  //   patient_dni: '',
+  //   patient_area: ''
+  // }
+  //soy_hr:boolean = false;
+  //s:boolean = false;
+
+  // setMrpBomLineVehiculo(event: any,product_util_id:number): void {
+  //   this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
+  //   const mrpBomline = {
+  //     product_id: 0,
+  //     product_qty: 0,
+  //     product_uom_id: 0,
+  //   }
+  //   mrpBomline.product_id=product_util_id;
+  //   mrpBomline.product_qty=1;
+  //   mrpBomline.product_uom_id=event.detail.value.id;
+  //   this.mrpBomLineVehicle.push(0,0,mrpBomline);
+  //   //this.pushMrpBomLine(mrpBomline)
+  // }
+
+  // setMrpBomLineVia(event: any,product_util_id:number): void {
+  //   this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
+  //   const mrpBomline = {
+  //     product_id: 0,
+  //     product_qty: 0,
+  //     product_uom_id: 0,
+  //   }
+  //   mrpBomline.product_id=product_util_id;
+  //   mrpBomline.product_qty=1;
+  //   mrpBomline.product_uom_id=event.detail.value.id;
+  //   this.mrpBomLineVia.push(0,0,mrpBomline);
+  //   //this.pushMrpBomLine(mrpBomline)
+  // }
+
+  // setObservaciones(product_util_id:number,cantidad:any,uom:number): void {
+  //   const mrpBomline:MrpBomLine = {
+  //     product_id: 0,
+  //     product_qty: 0,
+  //     product_uom_id: 0,
+  //     str_field_5: ''
+  //   }
+  //   mrpBomline.product_id=product_util_id;
+  //   mrpBomline.product_qty=cantidad;
+  //   mrpBomline.product_uom_id=uom;
+  //   this.mrpBomLineConcentracionUi.push(0,0,mrpBomline);
+  //   //this.pushMrpBomLine(mrpBomline)
+  // }
+
+  // createGran(){
+  //   this.granService.createGran(this.storedObject.id,this.storedObject.string).subscribe({
   //     next: (response: any) => {
-  //       //this.drafts=response.result;
-  //       console.log('deleteDraftById ',response);
-  //       //this.modelA = response.result;
+  //       //console.log('id de la gran creada ',response.result);
+  //       this.granId=response.result;
+  //       //console.log('id pure de la gran creada ',this.granId);
+  //       this.createDraft();
   //     },
   //     error: (error: any) => {
   //       //alert('Error: ' + error);
   //       console.log('Error: ' + error);
   //     },
   //     complete: () => {
-  //       console.log('getDrafts complete');
+  //       //console.log('gran complete');
   //     }
   //   });
+  // }
+  
+  // createDraft(){
+  //   this.saleOrderService.createQuotation(this.storedObject.id,this.storedObject.string,this.draftLocal,this.orderLines,this.granId).subscribe({
+  //     next: (response: any) => {
+  //       //console.log('id de la draft creada ',response);
+  //       if(response.result>0){
+  //         this.getDraftsBelongToThisGran(this.granId);
+  //       }else{
+  //         alert('unable to create draft after grand')
+  //       }
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       //console.log('modelA complete');
+  //     }
+  //   });
+  // }
 
-  //   this.mrpBomService.deleteMrpBom(this.storedObject.id,this.storedObject.string,draftId).subscribe({
+  // deleteSaleOrderLineByDraftAndProduct(draftId:number,productId:any){
+  //   this.saleOrderService.getIdsToDelete(this.storedObject.id,this.storedObject.string,draftId,productId).subscribe({
   //     next: (response: any) => {
   //       //this.drafts=response.result;
-  //       console.log('deleteMrpBom ',response);
+  //       console.log('saleOrderService.getIdsToDelete response:  ',response);
   //       //this.modelA = response.result;
   //     },
   //     error: (error: any) => {
@@ -1421,216 +1453,54 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   //       //console.log('deleteMrpBom complete');
   //     }
   //   });
-
   // }
-
-
-
-  // asignaciones paciente
-  // setPatient(){
-  //   if(this.patient.name.length>2 && this.patient.dni.length>1){
-  //     this.isPatientFilled =true;
-  //     this.createGran();
+  // updateMrpBomHelper(){
+  //   this.setConcentracionMg(272,this.concentracionMg.product_qty,2);
+  //   this.setConcentracionMl(273,this.concentracionMl.product_qty,6);
+  //   this.setConcentracionUi(274,this.concentracionVf.product_qty,13);
+  //   this.setDuracionCaliente(275,this.concentracionVf.product_qty,14);
+  //   this.setDuracionFrio(276,this.concentracionVf.product_qty,15);
+  //   if(this.selectedProduct.id>0){
+  //     if(this.selectedProductCantidad==0){
+  //       alert('no se ha seleccionado ningun medicamento')
+  //       return
+  //     }
+  //     this.updateMrpBom();
   //   }else{
-  //     alert('Faltan datos importantes')
+  //     alert('no se ha seleccionado ningun medicamento')
   //   }
   // }
 
-  // setTipoDoc(id:number){
-  //   this.patient.type=id
-  // }
-
-  // asignaciones bom
-  //fill lines: vehiculo,vias,presentacion y t.infusion
-
-
-
-
-  // concentracionMgQty=0
-  // setConcentracionMg(product_util_id:number,cantidad:any): void {
-  //   cantidad=Number(cantidad)
-  //   this.concentracionMgQty=cantidad;
-  // }
-
-  // concentracionMlQty=0
-  // setConcentracionMl(product_util_id:number,cantidad:any): void {
-  //   cantidad=Number(cantidad)
-  //   this.concentracionMlQty=cantidad;
-  // }
-
-  // concentracionUiQty=0
-  // setConcentracionUi(product_util_id:number,cantidad:any): void {
-  //   cantidad=Number(cantidad)
-  //   this.concentracionUiQty=cantidad;
-  // }
-
-  //seleccionar el active product selected de esta manera mas pro
-  //event.detail.value.id
-  //cuando se cambia de color a rojo 
-  //seleccionarlos asi  event.detail.value.id
-  //para ir haciendo las cosas mas angularosamente y mas ionicamente
-
-
-
-
-  // consultarSiHayGrandInModifyingState(){
-  //   this.saleOrderService.createQuotation(this.storedObject.id,this.storedObject.string,this.patient,this.orderLines).subscribe({
-  //     next: (response: any) => {
-  //       this.grandList =response.result;
-  //       console.log('consultarSiHayGrandInModifyingState ',response.result);
-  //       // console.log('id de la draft creada ',response.result);
-  //       // if(Number(response.result) ){
-  //       //   localStorage.setItem('draftId',response.result)
-  //       // }else{
-  //       //   alert('no se ha podido crear la orden')
-  //       // }
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //     },
-  //     complete: () => {
-  //       console.log('grandList complete');
-  //       // if(this.grandList.length>0){
-  //       //   this.grandList.forEach((item, index) => {
-  //       //     if(!item.bool_field_1){
-  //       //       this.granId = item.id
-  //       //     }else('todas las ordenes de pedido estan es estado: QF')
-  //       //   });
-  //       // }else{
-  //       //   alert('cannot find any gran-list')
-  //       // }
-  //     }
+  // updateMrpBom(){
+  //   this.mrpBomLinesMadre.push(this.mrpBomLinePresentacion);
+  //   this.mrpBomLinesMadre.push(this.mrpBomLineVehicle);
+  //   this.mrpBomLinesMadre.push(this.mrpBomLineVia);
+  //   this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMg);
+  //   this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMl);
+  //   this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionUi);
+  //   let arrayIdsLineasQueSeVanAModificar = [];
+  //   this.mrpBomLinesMadre.forEach((item, index) => {
+  //     arrayIdsLineasQueSeVanAModificar.push(item.id);
   //   });
-  // }
-
-
-
-  // getDrafts(){
-  //   this.saleOrderService.getDrafts(this.storedObject.id,this.storedObject.string).subscribe({
-  //     next: (response: any) => {
-  //       this.drafts=response.result;
-  //       console.log('getDrafts ',this.drafts);
-  //       //this.modelA = response.result;
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //     },
-  //     complete: () => {
-  //       console.log('getDrafts complete');
-  //     }
-  //   });
-  // }
-
-  // agregarProductoAlaDraft(product_tmpl_id:number){
-  //   this.saleOrderService.addSaleOrderLine(this.storedObject.id,this.storedObject.string,product_tmpl_id,this.mrpBomLinesMadre).subscribe({
-  //     next: (response: any) => {
-  //       //this.modelA = response.result;
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //     },
-  //     complete: () => {
-  //       console.log('modelA complete');
-  //       this.agregarProductoAlaDraft(this.product_tmpl_id)
-  //     }
-  //   });
-  // }
-
-  // eliminarMrpBom(){
-  //   this.product_tmpl_id=39
-  //   this.mrpBomService.eliminarMrpBom(this.storedObject.id,this.storedObject.string,this.product_tmpl_id,this.mrpBomLinesMadre).subscribe({
-  //     next: (response: any) => {
-  //       console.log('peticion, createMrpBom que se creo es: ',response.result);
-  //       //this.modelA = response.result;
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //     },
-  //     complete: () => {
-  //       //console.log('createMrpBom complete');
-  //       this.agregarProductoAlaDraft(this.product_tmpl_id)
-  //     }
-  //   });
-  // }
-  
-  // removerProductoDelaDraft(product_tmpl_id:number){
-  //   this.saleOrderService.removerProductoDelaDraft(this.storedObject.id,this.storedObject.string,this.product_tmpl_id,this.mrpBomLinesMadre).subscribe({
-  //     next: (response: any) => {
-  //       //this.modelA = response.result;
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //     },
-  //     complete: () => {
-  //       console.log('modelA complete');
-  //     }
-  //   });
-  // }
-
-
-  // // update draft details
-  // agregarElementoAlPedido(){
-  //   console.log("elementosdelpedido length", this.elementosDelPedido.length)
-  //   this.elementosModificados = this.elementosDelPedido.filter(item => item.id == this.bom.id);
-  //   console.log("elementosModificados length", this.elementosModificados.length)
-  //   if(this.elementosModificados.length>0){
-  //     this.elementosDelPedido=this.elementosDelPedido.filter(item => item.id !== this.bom.id);
+  //   if(this.objectToPrint.mrpBom.id>0){
+  //     this.mrpBomService.updateMrpBom(this.storedObject.id,this.storedObject.string,this.objectToPrint.mrpBom.id,this.selectedProductCantidad,arrayIdsLineasQueSeVanAModificar,this.mrpBomLinesMadre,this.temperaturaCaliente,this.temperaturaFria,this.selectedProduct.observaciones).subscribe({
+  //       next: (response: any) => {
+  //         //registrar detalleDraft
+  //         this.addSaleOrderLine()
+  //         console.log('peticion, createMrpBom response: ',response.result);
+  //         //this.modelA = response.result;
+  //       },
+  //       error: (error: any) => {
+  //         //alert('Error: ' + error);
+  //         console.log('Error: ' + error);
+  //       },
+  //       complete: () => {
+  //         //console.log('createMrpBom complete');
+  //         //this.agregarProductoAlaDraft(this.product_tmpl_id)
+  //       }
+  //     });
+  //   }else{
+  //     alert('id de la mezcla es Zero')
   //   }
-  //   this.elementosDelPedido.push(this.bom);
-  //   console.log("lista de elementosDelPedido", this.elementosDelPedido)
-  // }
-
-
-  // setMixAtributes(mix:any){
-  //   const id = mix.id;
-  //   console.log('mix id',mix.id)
-  //   // Remove the element with id 41
-  //   this.elementosDelPedido = this.elementosDelPedido.filter(item => item.id !== id);
-  //   this.elementosDelPedido.push(this.mix);
-
-  //   this.mix = {
-  //     id: 0,
-  //     name: '',
-  //     description: '',
-  //     create_uid: [0, ''],
-  //     categ_id: [0, ''],
-  //     default_code: false,
-  //     list_price: 0,
-  //     qty_available: 0,
-  //     image_1920: false,
-  //     presentacion: 0,
-  //     vehicle: 0,
-  //     volumen_final: 0,
-  //     concentracion_mg: 0
-  //   }
-  //   this.mixVisibility=false;
-  // }
-
-
-  // highlightThisOpportunity(opportunity:Opportunity){
-  //   this.highlightedOpportunity =opportunity;
-  //   console.log("prueba")
-  // }
-
-
-
-
-  // enviarPedido(){
-  //   this.saleOrderService.createQuotation(this.retrievedNumber,this.retrievedString,this.draftInfo,this.orderLines).subscribe({
-  //     next: (response: any) => {
-  //       //this.modelA = response.result;
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //     },
-  //     complete: () => {
-  //       console.log('modelA complete');
-  //     }
-  //   });
+    
   // }
