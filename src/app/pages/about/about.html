@@ -44,7 +44,7 @@
     </ion-row>
     <ion-row>
       <ion-col size="12" style="text-align: center;border:solid 1px #585858;">
-        <span>DACARBAZINA 100mg - Vitalis {{objectToPrint?.mrpBom.product_tmpl_id[1]}}</span>
+        <span>{{objectToPrint?.mrpBom.product_tmpl_id[1]}}</span>
       </ion-col>
     </ion-row>
     <ion-row>
@@ -72,11 +72,16 @@
         <span>Vehiculo:</span>
       </ion-col>
       <ion-col size="3" style="border:solid 1px #585858;">
-          <div *ngFor="let singleBomLine of objectToPrint?.objectToPrintMrpBomLines">
+        <div>
+          <div>
+            <span>{{objectToPrint?.mrpBomLineVehiculo.str_field_5}}</span>
+          </div>
+        </div>
+          <!-- <div *ngFor="let singleBomLine of objectToPrint?.objectToPrintMrpBomLines">
             <div *ngIf="singleBomLine.product_id[0]==267">
               <span>{{singleBomLine.product_uom_id[1]}}</span>
             </div>
-          </div>
+          </div> -->
       </ion-col>
     </ion-row>
     <ion-row>
@@ -90,11 +95,12 @@
         <span>Via Administración:</span>
       </ion-col>
       <ion-col size="3" style="border:solid 1px #585858;">
-        <div *ngFor="let singleBomLine of objectToPrint?.objectToPrintMrpBomLines">
+        <span>{{objectToPrint?.mrpBomLineVia.str_field_5}}</span>
+        <!-- <div *ngFor="let singleBomLine of objectToPrint?.objectToPrintMrpBomLines">
           <div *ngIf="singleBomLine.product_id[0]==266">
             <span>{{singleBomLine.product_uom_id[1]}}</span>
           </div>
-        </div>
+        </div> -->
       </ion-col>
     </ion-row>
     <ion-row style="border:solid 1px #585858;">
@@ -102,13 +108,13 @@
         <span>F. limite uso 2° - 8°</span>
       </ion-col>
       <ion-col size="3" style="border:solid 1px #585858;">
-        <span>{{objectToPrint?.temperaturaFria}}</span>
+        <span>{{objectToPrint?.mrpBom.str_field_2}}</span>
       </ion-col>
       <ion-col size="3" style="border:solid 1px #585858;">
         <span>F. limite uso 20° - 25°</span>
       </ion-col>
       <ion-col size="3" style="border:solid 1px #585858;">
-        <span>{{objectToPrint?.temperaturaCaliente}}</span>
+        <span>{{objectToPrint?.mrpBom.str_field_1}}</span>
       </ion-col>
     </ion-row>
     <ion-row>
@@ -121,7 +127,7 @@
         <span>Observaciones:</span>
       </ion-col>
       <ion-col size="6" style="border:solid 1px #585858;">
-        
+        <span>{{objectToPrint?.mrpBom.str_field_1}}</span>
       </ion-col>
     </ion-row>
     <ion-row>

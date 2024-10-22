@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { PopoverController, ViewDidEnter } from '@ionic/angular';
 
 import { PopoverPage } from '../about-popover/about-popover';
+import { ObjectToPrint } from '../../interfaces/object-to-print';
 
 @Component({
   selector: 'page-about',
@@ -36,20 +37,153 @@ export class AboutPage implements OnInit,ViewDidEnter{
   //   }
   // }
 
-  objectToPrint: {
+
+  // objectToPrint: {
+  //   draft: {
+  //     patient_name:''
+  //   },
+  //   mrpBom:{
+  //     product_tmpl_id:[0,'']
+  //   },
+  //   objectToPrintMrpBomLines:[
+  //     {id:'',product_tmpl_id:0}
+  //   ],
+  //   temperaturaCaliente:'',
+  //   temperaturaFria:'',
+  //   observaciones:''
+  // } | null = null;
+
+
+  objectToPrint: ObjectToPrint = {
+    granId: 0,
+    sol: {
+      id: 0,
+      order_id: [0, ''],
+      product_id: [0, ''],
+      productUomQty: 0,
+      priceUnit: 0,
+      discount: 0
+    },
+    mrpBom: {
+      id: 0,
+      analytic_distribution: false,
+      analytic_distribution_search: false,
+      analytic_precision: 0,
+      message_is_follower: false,
+      message_follower_ids: [],
+      message_partner_ids: [],
+      message_ids: [],
+      has_message: false,
+      message_needaction: false,
+      message_needaction_counter: 0,
+      message_has_error: false,
+      message_has_error_counter: 0,
+      message_attachment_count: 0,
+      website_message_ids: [],
+      message_has_sms_error: false,
+      code: false,
+      active: false,
+      type: '',
+      product_tmpl_id: [0, ''],
+      product_id: [0, ''],
+      bom_line_ids: [],
+      byproduct_ids: [],
+      product_qty: 0,
+      product_uom_id: [0, ''],
+      product_uom_category_id: [0, ''],
+      sequence: 0,
+      operation_ids: [],
+      ready_to_produce: '',
+      picking_type_id: false,
+      company_id: [0, ''],
+      consumption: '',
+      possible_product_template_attribute_value_ids: [],
+      allow_operation_dependencies: false,
+      produce_delay: 0,
+      days_to_prepare_mo: 0,
+      display_name: '',
+      create_uid: [0, ''],
+      create_date: '',
+      write_uid: [0, ''],
+      write_date: '',
+      analytic_distribution_text: false,
+      analytic_account_ids: [],
+      str_field_1: '',
+      str_field_2: '',
+      str_field_3: '',
+      str_field_4: '',
+      str_field_5: '',
+      bool_field_1: false,
+      bool_field_2: false,
+      bool_field_3: false,
+      bool_field_4: false,
+      bool_field_5: false,
+      sale_image_1920: false,
+      int_field_1: 0,
+      int_field_2: 0,
+      int_field_3: 0,
+      int_field_4: 0,
+      int_field_5: 0
+    },
     draft: {
-      patient_name:''
+      id: 0,
+      int_field_1: 0,
+      patient_name: '',
+      patient_type_document: 0,
+      patient_dni: '',
+      patient_area: ''
     },
-    mrpBom:{
-      product_tmpl_id:[0,'']
+    cantidad: {},
+    mrpBomLinesMadre: {},
+    qfLibera: '',
+    qfElabora: '',
+    mrpBomLinePresentacion: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
     },
-    objectToPrintMrpBomLines:[
-      {id:'',product_tmpl_id:0}
-    ],
-    temperaturaCaliente:'',
-    temperaturaFria:'',
-    observaciones:''
-  } | null = null;
+    mrpBomLineVia: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    mrpBomLineTinfusion: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    mrpBomLineVehiculo: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    mrpBomLineConcentracionMg: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    mrpBomLineConcentracionMl: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    mrpBomLineConcentracionUi: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    temperaturaCaliente: '',
+    temperaturaFria: '',
+    observaciones: ''
+  };
+
 
   setSesion() {
     const objectToPrint = localStorage.getItem('objectToPrint');

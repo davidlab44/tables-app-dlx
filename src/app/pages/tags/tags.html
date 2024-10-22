@@ -24,7 +24,7 @@
               </ion-button>
           </ion-col>
         </form> -->
-        <ion-item style="margin-top:-10px;">
+        <!-- <ion-item style="margin-top:-10px;">
           <ion-title style="font-size:11px;">Filtrar</ion-title>
           <ion-searchbar *ngIf="showSearchbar" showCancelButton="always" (keyup)="filterProducts($event)" (ionCancel)="showSearchbar = false" placeholder="Search"></ion-searchbar>
           <ion-buttons slot="end">
@@ -44,10 +44,11 @@
               <span *ngIf="mix.id==selectedProduct.id" style="font-size:11px;z-index:999;cursor:pointer;color: #f71818;width:100%;" (click)="highlightedProduct(mix)">{{mix.name}}</span>
               <span *ngIf="mix.id!=selectedProduct.id" style="font-size:11px;z-index:999;cursor:pointer;" (click)="highlightedProduct(mix)">{{mix.name}}</span>
           </div>
-        </div>
-        <form (ngSubmit)="createMrpBomHelper()" style="width:100%;">
+        </div> -->
+        <form (ngSubmit)="updateCreateMrpBomHelper()" style="width:100%;">
           <ion-row>
             <ion-col size="12" size-md="12">
+              <br><br>
               <ion-item style="font-size:11px;">
                 <ion-grid>
                   <ion-row>
@@ -62,24 +63,27 @@
                       </ion-select>
                     </ion-col>
                     <ion-col size="5">
+<!--                       
                       <ion-select name="presentacion" placeholder="Presentación" (ionChange)="setMrpBomLinePresentacion($event, 267)" [(ngModel)]="mrpBomlineInputPresentacion.str_field_5" style="font-size: 11px;" interface="popover">
                         <ion-select-option *ngFor="let pres of presentaciones" [value]="pres">{{ pres.name }}</ion-select-option>
                       </ion-select>
                       <label for="presentacion">{{mrpBomlineInputPresentacion.str_field_5}}</label>
-
-
-                      <!-- <ion-select (ionChange)="setMrpBomLinePresentacion($event, 267)" name="presentacion" placeholder="Presentacion" interface="popover">
+                       -->
+                      
+                      <!-- borrar viejo <ion-select (ionChange)="setMrpBomLinePresentacion($event, 267)" name="presentacion" placeholder="Presentacion" interface="popover">
                         <ion-select-option value="" disabled selected>Presentación</ion-select-option>
                         <ion-select-option *ngFor="let pres of presentaciones" [value]="pres">{{ pres.name }}</ion-select-option>
                       </ion-select> -->
                     </ion-col>
                     <ion-col size="5">
-                      <ion-select name="via" placeholder="V. administración" (ionChange)="setMrpBomLineVia($event, 266)" [(ngModel)]="mrpBomlineInputVia.str_field_5" style="font-size: 11px;" interface="popover">
+                      <!-- <ion-select name="via" placeholder="V. administración" (ionChange)="setMrpBomLineVia($event, 266)" [(ngModel)]="mrpBomlineInputVia.str_field_5" style="font-size: 11px;" interface="popover">
                         <ion-select-option *ngFor="let via of vias" [value]="via">{{ via.name }}</ion-select-option>
                       </ion-select>
-                      <label for="via">{{mrpBomlineInputVia.str_field_5}}</label>
+                      <label for="via">{{mrpBomlineInputVia.str_field_5}}</label> -->
 
-                      <!-- <ion-select (ionChange)="setMrpBomLineVehiculo($event, 265)" name="vehiculo" placeholder="Vehiculo" interface="popover">
+
+
+                      <!-- borrar viejo <ion-select (ionChange)="setMrpBomLineVehiculo($event, 265)" name="vehiculo" placeholder="Vehiculo" interface="popover">
                         <ion-select-option value="" disabled selected>Vehículo</ion-select-option>
                         <ion-select-option *ngFor="let vehiculo of vehiculos" [value]="vehiculo">{{ vehiculo.name }}</ion-select-option>
                       </ion-select> -->
@@ -92,16 +96,16 @@
                 <ion-grid>
                   <ion-row>
                     <ion-col size="7">
-                      <ion-select name="vehiculo" placeholder="Vehiculo" (ionChange)="setMrpBomLineVehiculo($event, 265)" [(ngModel)]="mrpBomlineInputVehiculo.str_field_5" style="font-size: 11px;" interface="popover">
+                      <!-- <ion-select name="vehiculo" placeholder="Vehiculo" (ionChange)="setMrpBomLineVehiculo($event, 265)" [(ngModel)]="objectToPrint.mrpBomlineInputVehiculo.str_field_5" style="font-size: 11px;" interface="popover">
                         <ion-select-option *ngFor="let vehiculo of vehiculos" [value]="vehiculo">{{ vehiculo.name }}</ion-select-option>
-                      </ion-select>
-                      <label for="vehiculo" style="font-size:8px;">{{mrpBomlineInputVehiculo.str_field_5}}</label>
+                      </ion-select> -->
+                      <!-- <label for="vehiculo" style="font-size:8px;">{{objectToPrint.mrpBomlineInputVehiculo.str_field_5}}</label> -->
                     </ion-col>
                     <ion-col size="5">
-                      <ion-select (ionChange)="setMrpBomLineInfusion($event, 264)" name="infusion" placeholder="T. Infusión" interface="popover">
+                      <!-- <ion-select (ionChange)="setMrpBomLineInfusion($event, 264)" name="infusion" placeholder="T. Infusión" interface="popover">
                         <ion-select-option value="" disabled selected>Tiempo</ion-select-option>
                         <ion-select-option *ngFor="let tinfu of tinfusion" [value]="tinfu">{{ tinfu.name }}</ion-select-option>
-                      </ion-select>
+                      </ion-select> -->
                     </ion-col>
                   </ion-row>
                 </ion-grid>
@@ -189,7 +193,7 @@
                       <ion-label position="floating">20° - 25°</ion-label>
                       <ion-input 
                         type="text"
-                        [(ngModel)]="temperaturaCaliente" 
+                        [(ngModel)]="objectToPrint.mrpBom.str_field_1" 
                         name="numeroTc">
                       </ion-input>
                     </ion-col>
@@ -197,17 +201,18 @@
                       <ion-label position="floating">2° - 8°</ion-label>
                       <ion-input 
                         type="text" 
-                        [(ngModel)]="temperaturaFria" 
+                        [(ngModel)]="objectToPrint.mrpBom.str_field_2" 
                         name="numeroTf">
                       </ion-input>
                     </ion-col>
                     <ion-col size="6">
                       <ion-label name="observaciones" position="floating">Observaciones</ion-label>
-                      <ion-textarea name="observaciones" [(ngModel)]="selectedProduct.observaciones" rows="2"></ion-textarea>
+                      <ion-textarea name="observaciones" [(ngModel)]="objectToPrint.mrpBom.str_field_3" rows="2"></ion-textarea>
                     </ion-col>
                   </ion-row>
                 </ion-grid>
               </ion-item>
+              <br>
               <ion-row style="margin-top: -15px;">
                 <ion-col size="5">
                   <!-- <ion-button>
@@ -229,7 +234,7 @@
           </ion-row> 
         </form>
       </ion-col>
-      <ion-col size="6" style="border:solid 1px #d5d5d5;">
+      <ion-col size="6">
         <ion-row>
           <ion-col>
             <!-- <div style="text-align: end;">
