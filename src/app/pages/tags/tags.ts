@@ -588,14 +588,14 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
 
   //selectedBaseName: number;
 
+  selectedProductCantidad:number=0;
+
   fillCantidad(event) {
     // Manejar el cambio aquí
     //console.log(event.detail.value);
     console.log('cantidad ', event.detail.value)
     this.selectedProductCantidad=event.detail.value;
   }
-
-   selectedProductCantidad:number=0;
 
   // // crear draftLine
   // fillCantidad(event: any) {
@@ -641,10 +641,7 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     });
   }
 
-  visibilityButtonConfirm=true;
-  doubleCheck(){
-    this.visibilityButtonConfirm = false;
-  }
+
 
   updateGranStateToProduction(){
     this.granService.updateGranStateToProduction(this.storedObject.id,this.storedObject.string,this.granId).subscribe({
@@ -1341,14 +1338,18 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
 
   ngOnChanges(changes: any) {
     console.log('ngOnChanges: Cambios en las propiedades de entrada:', changes);
-    alert('ngOnChanges: Cambios en las propiedades de entrada:');
+    alert('ngOnChanges: OJO se disparo Cambios en las propiedades de entrada:');
   }
-
 
 
   //###################
   //UTILS
   //###################
+
+  visibilityButtonConfirm=true;
+  doubleCheck(){
+    this.visibilityButtonConfirm = false;
+  }
 
   // clearUi(){
   //   this.mrpBomLinesMadre=[];
