@@ -27,7 +27,7 @@ export class AppComponent implements OnInit {
     },
     {
       title: 'Etiquetado',
-      url: '/app/tabs/tags',
+      url: '/app/tabs/pick',
       icon: 'document-text'
     }
   ];

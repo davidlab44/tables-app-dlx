@@ -58,6 +58,15 @@ const routes: Routes = [
         ]
       },
       {
+        path: 'pick',
+        children: [
+          {
+            path: '',
+            loadChildren: () => import('../pick/pick.module').then(m => m.PickModule)
+          }
+        ]
+      },
+      {
         path: 'about',
         children: [
           {
