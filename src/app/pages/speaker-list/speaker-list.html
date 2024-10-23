@@ -98,10 +98,10 @@
                       <label for="vehiculo" style="font-size:8px;">{{mrpBomlineInputVehiculo.str_field_5}}</label>
                     </ion-col>
                     <ion-col size="5">
-                      <ion-select (ionChange)="setMrpBomLineInfusion($event, 264)" name="infusion" placeholder="T. Infusión" interface="popover">
+                      <!-- <ion-select (ionChange)="setMrpBomLineInfusion($event, 264)" name="infusion" placeholder="T. Infusión" interface="popover">
                         <ion-select-option value="" disabled selected>Tiempo</ion-select-option>
                         <ion-select-option *ngFor="let tinfu of tinfusion" [value]="tinfu">{{ tinfu.name }}</ion-select-option>
-                      </ion-select>
+                      </ion-select> -->
                     </ion-col>
                   </ion-row>
                 </ion-grid>
@@ -216,7 +216,7 @@
                   <tr style="width:100%; background-color: #d5d5d5;cursor:pointer;">
                     <td style="width:5%;">
                       <br>
-                      <span (click)="editarDraftHeaders(dr)" style="font-size:11px;">{{dr.id}}</span>
+                      <!-- <span (click)="editarDraftHeaders(dr)" style="font-size:11px;">{{dr.id}}</span> -->
                       <br>
                     </td>
                     <td style="width:45%;">
