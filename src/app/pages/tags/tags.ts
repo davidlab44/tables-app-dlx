@@ -102,17 +102,17 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   elementosModificados:Mix[]=[];
   granId:number=0;
   old:boolean=false;
-  results = [
-    { "id": 38, "name": "SSN 0.9% x 25 mL" },
-    { "id": 39, "name": "SSN 0.9% x 50 mL" },
-    { "id": 40, "name": "SSN 0.9% x 100 mL" },
-    { "id": 41, "name": "SSN 0.9% x 250 mL" },
-    { "id": 42, "name": "SSN 0.9% x 500 mL" },
-    { "id": 43, "name": "D.A.D 5% x 250 mL" },
-    { "id": 44, "name": "D.A.D 5% x 500 mL" },
-    { "id": 45, "name": "SSN 0.9% Jeringa Prellenada" },
-    { "id": 46, "name": "Lactato de Ringer x 500mL" }
-  ];
+  // results = [
+  //   { "id": 38, "name": "SSN 0.9% x 25 mL" },
+  //   { "id": 39, "name": "SSN 0.9% x 50 mL" },
+  //   { "id": 40, "name": "SSN 0.9% x 100 mL" },
+  //   { "id": 41, "name": "SSN 0.9% x 250 mL" },
+  //   { "id": 42, "name": "SSN 0.9% x 500 mL" },
+  //   { "id": 43, "name": "D.A.D 5% x 250 mL" },
+  //   { "id": 44, "name": "D.A.D 5% x 500 mL" },
+  //   { "id": 45, "name": "SSN 0.9% Jeringa Prellenada" },
+  //   { "id": 46, "name": "Lactato de Ringer x 500mL" }
+  // ];
   typosDeIdentificaciones = [
     { "id": 1, "name": "Cedula de ciudadania" },
     { "id": 2, "name": "Tarjeta de identidad" },
@@ -466,7 +466,7 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     this.objectToPrint.mrpBomLineConcentracionUi.product_id=product_util_id;
     this.objectToPrint.mrpBomLineConcentracionUi.product_qty=cantidad;
     this.objectToPrint.mrpBomLineConcentracionUi.product_uom_id=uom;
-    this.objectToPrint.mrpBomLineConcentracionUi.str_field_5='mL';
+    this.objectToPrint.mrpBomLineConcentracionUi.str_field_5='Ui';
     // const mrpBomline:MrpBomLine = {
     //   product_id: 0,
     //   product_qty: 0,
@@ -1041,24 +1041,27 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
       return
     if(!this.storedObject.string)
       return
-    if(this.objectToPrint.mrpBom.id<1)
-      return
-    this.mrpBomService.deleteMrpBom(this.storedObject.id,this.storedObject.string,this.objectToPrint.mrpBom.id).subscribe({
-      next: (response: any) => {
-        console.log('deleteMrpBom : ',response.result);
-        if(response.result==true){
-          this.updateCreateMrpBomHelper();
+    if(this.objectToPrint.mrpBom.id>1){
+      this.mrpBomService.deleteMrpBom(this.storedObject.id,this.storedObject.string,this.objectToPrint.mrpBom.id).subscribe({
+        next: (response: any) => {
+          console.log('deleteMrpBom : ',response.result);
+          if(response.result==true){
+            this.updateCreateMrpBomHelper();
+          }
+          //console.log('getMrpBomLines: ',this.serverMrpBomLineList);
+        },
+        error: (error: any) => {
+          //alert('Error: ' + error);
+          console.log('Error: ' + error);
+        },
+        complete: () => {
+          //console.log('getDrafts complete');
         }
-        //console.log('getMrpBomLines: ',this.serverMrpBomLineList);
-      },
-      error: (error: any) => {
-        //alert('Error: ' + error);
-        console.log('Error: ' + error);
-      },
-      complete: () => {
-        //console.log('getDrafts complete');
-      }
-    });
+      });
+    }else{
+      this.updateCreateMrpBomHelper();
+    }
+    //this.updateCreateMrpBomHelper();
   }
 
   updateCreateMrpBomHelper(){
@@ -1080,18 +1083,16 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   }
 
   updateCreateMrpBom(){
-    this.mrpBomLinesMadre.push(this.mrpBomLinePresentacion);
-    this.mrpBomLinesMadre.push(this.mrpBomLineVehicle);
-    this.mrpBomLinesMadre.push(this.mrpBomLineVia);
-    this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMg);
-    this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMl);
-    this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionUi);
+    // this.mrpBomLinesMadre.push();
+    // this.mrpBomLinesMadre.push(this.mrpBomLineVehicle);
+    // this.mrpBomLinesMadre.push(this.mrpBomLineVia);
+    // this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMg);
+    // this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMl);
+    // this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionUi);
 
     if(this.objectToPrint.sol.product_id[0]<1)
       return
     if(this.selectedProductCantidad<1)
-      return
-    if(this.mrpBomLinesMadre.length<1)
       return
     if(this.objectToPrint.draft.id<1)
       return
@@ -1101,14 +1102,23 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
       return
     if(this.objectToPrint.mrpBom.str_field_3.length<1)
       return
-    this.mrpBomService.createMrpBomConTodosLosJuguetes(this.storedObject.id,this.storedObject.string,this.objectToPrint.sol.product_id[0],this.selectedProductCantidad,this.mrpBomLinesMadre,this.objectToPrint.draft,this.objectToPrint.mrpBom.str_field_1,this.objectToPrint.mrpBom.str_field_2,this.objectToPrint.mrpBom.str_field_3).subscribe({
+    if(this.objectToPrint.mrpBomLinePresentacion.product_id<1)
+      return
+    if(this.objectToPrint.mrpBomLinePresentacion.product_uom_id<1)
+      return
+    if(this.objectToPrint.mrpBomLinePresentacion.str_field_5.length<1)
+      return
+    this.mrpBomService.createMrpBomConTodosLosJuguetes2(this.storedObject.id,this.storedObject.string,this.objectToPrint.sol.product_id[0],this.selectedProductCantidad,this.mrpBomLinesMadre,this.objectToPrint.draft,this.objectToPrint.mrpBom.str_field_1,this.objectToPrint.mrpBom.str_field_2,this.objectToPrint.mrpBom.str_field_3,
+      this.objectToPrint.mrpBomLinePresentacion,this.objectToPrint.mrpBomLineVehiculo,this.objectToPrint.mrpBomLineVia,
+      this.objectToPrint.mrpBomLineConcentracionMg,this.objectToPrint.mrpBomLineConcentracionMl,this.objectToPrint.mrpBomLineConcentracionUi
+      ).subscribe({
       next: (response: any) => {
         //registrar detalleDraft
         //PROBAR HASTA AQUI
         //this.addSaleOrderLine()
         console.log('peticion, createMrpBom response: ',response.result);
         console.log('peticion, createMrpBom response: ',response.result);
-        window.location.reload();
+        //window.location.reload();
         //this.modelA = response.result;
       },
       error: (error: any) => {

@@ -793,8 +793,8 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
     this.setConcentracionMg(272,this.concentracionMg.product_qty,2);
     this.setConcentracionMl(273,this.concentracionMl.product_qty,6);
     this.setConcentracionUi(274,this.concentracionVf.product_qty,13);
-    this.setDuracionCaliente(275,this.concentracionVf.product_qty,14);
-    this.setDuracionFrio(276,this.concentracionVf.product_qty,15);
+    // this.setDuracionCaliente(275,this.concentracionVf.product_qty,14);
+    // this.setDuracionFrio(276,this.concentracionVf.product_qty,15);
     if(this.selectedProduct.id>0){
       if(this.selectedProductCantidad==0){
         alert('no se ha seleccionado ningun medicamento')
