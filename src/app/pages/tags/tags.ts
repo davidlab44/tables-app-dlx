@@ -102,17 +102,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   elementosModificados:Mix[]=[];
   granId:number=0;
   old:boolean=false;
-  // results = [
-  //   { "id": 38, "name": "SSN 0.9% x 25 mL" },
-  //   { "id": 39, "name": "SSN 0.9% x 50 mL" },
-  //   { "id": 40, "name": "SSN 0.9% x 100 mL" },
-  //   { "id": 41, "name": "SSN 0.9% x 250 mL" },
-  //   { "id": 42, "name": "SSN 0.9% x 500 mL" },
-  //   { "id": 43, "name": "D.A.D 5% x 250 mL" },
-  //   { "id": 44, "name": "D.A.D 5% x 500 mL" },
-  //   { "id": 45, "name": "SSN 0.9% Jeringa Prellenada" },
-  //   { "id": 46, "name": "Lactato de Ringer x 500mL" }
-  // ];
   typosDeIdentificaciones = [
     { "id": 1, "name": "Cedula de ciudadania" },
     { "id": 2, "name": "Tarjeta de identidad" },
@@ -120,10 +109,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     { "id": 4, "name": "Pasaporte" },
     { "id": 5, "name": "Otro" },
   ];
-  // volumenesFinales = [
-  //   { "id": 1, "name": "mL" },
-  //   { "id": 2, "name": "UI" }
-  // ];
   baseNameCants = [
     { "id": 1, "name": "1" },
     { "id": 2, "name": "2" },
@@ -155,19 +140,8 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     product_uom_id: 0,
   }
   temperaturaCaliente:string='';
-  // temperaturaCaliente = {
-  //   product_id: 0,
-  //   product_qty: 0,
-  //   product_uom_id: 0,
-  // }
   temperaturaFria:string='';
-  // temperaturaFria = {
-  //   product_id: 0,
-  //   product_qty: 0,
-  //   product_uom_id: 0,
-  // }
   mrpBomLinesMadre:any=[];
-
   mrpBomLinePresentacion:any=[];
   mrpBomLineVehicle:any=[];
   mrpBomLineInfusion:any=[];
@@ -175,7 +149,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   mrpBomLineConcentracionMg:any=[];
   mrpBomLineConcentracionMl:any=[];
   mrpBomLineConcentracionUi:any=[];
-
   opcionSeleccionada: any = null;
   orderLine: any={
     "product_id": 0,
@@ -335,12 +308,10 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     this.setSesion();
     this.getRemoteProducts();
     this.getGranWhereStateTags();
-    //this.selectedProductCantidad = 3;
   }
 
   ionViewDidEnter() {
     this.setSesion();
-    //this.getDrafts();
   }
 
 
@@ -349,60 +320,26 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   //===============================
   // asignaciones
   //===============================
-  // mrpBomlineInputPresentacion:MrpBomLine = {
-  //   product_id: 0,
-  //   product_qty: 0,
-  //   product_uom_id: 0,
-  //   str_field_5: '',
-  // }
+
   setMrpBomLinePresentacion(event: any,product_util_id:number): void {
     this.objectToPrint.mrpBomLinePresentacion.product_id=product_util_id
     this.objectToPrint.mrpBomLinePresentacion.product_qty=1;
     this.objectToPrint.mrpBomLinePresentacion.product_uom_id=event.detail.value.id;
     this.objectToPrint.mrpBomLinePresentacion.str_field_5=event.detail.value.name;
-    // this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
-    // this.mrpBomlineInputPresentacion.product_id=product_util_id;
-    // this.mrpBomlineInputPresentacion.product_qty=1;
-    // this.mrpBomlineInputPresentacion.product_uom_id=event.detail.value.id;
-    // this.mrpBomlineInputPresentacion.str_field_5=event.detail.value.name;
-    // this.mrpBomLinePresentacion.push(0,0,this.mrpBomlineInputPresentacion);
   }
 
-  // mrpBomlineInputVehiculo:MrpBomLine = {
-  //   product_id: 0,
-  //   product_qty: 0,
-  //   product_uom_id: 0,
-  //   str_field_5: '',
-  // }
   setMrpBomLineVehiculo(event: any,product_util_id:number): void {
     this.objectToPrint.mrpBomLineVehiculo.product_id=product_util_id;
     this.objectToPrint.mrpBomLineVehiculo.product_qty=1;
     this.objectToPrint.mrpBomLineVehiculo.product_uom_id=event.detail.value.id;
     this.objectToPrint.mrpBomLineVehiculo.str_field_5=event.detail.value.name;
-    // this.mrpBomlineInputVehiculo.product_id=product_util_id;
-    // this.mrpBomlineInputVehiculo.product_qty=1;
-    // this.mrpBomlineInputVehiculo.product_uom_id=event.detail.value.id;
-    // this.mrpBomlineInputVehiculo.str_field_5=event.detail.value.name;
-    // this.mrpBomLineVehicle.push(0,0,this.mrpBomlineInputVehiculo);
   }
 
-  // mrpBomlineInputVia:MrpBomLine = {
-  //   product_id: 0,
-  //   product_qty: 0,
-  //   product_uom_id: 0,
-  //   str_field_5: '',
-  // }
   setMrpBomLineVia(event: any,product_util_id:number): void {
     this.objectToPrint.mrpBomLineVia.product_id=product_util_id;
     this.objectToPrint.mrpBomLineVia.product_qty=1;
     this.objectToPrint.mrpBomLineVia.product_uom_id=event.detail.value.id;
     this.objectToPrint.mrpBomLineVia.str_field_5=event.detail.value.name;
-    // console.log('event ',event)
-    // this.mrpBomlineInputVia.product_id=product_util_id;
-    // this.mrpBomlineInputVia.product_qty=1;
-    // this.mrpBomlineInputVia.product_uom_id=event.detail.value.id;
-    // this.mrpBomlineInputVia.str_field_5=event.detail.value.name;
-    // this.mrpBomLineVia.push(0,0,this.mrpBomlineInputVia);
   }
 
   setMrpBomLineInfusion(event: any,product_util_id:number): void {
@@ -410,18 +347,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     this.objectToPrint.mrpBomLineTinfusion.product_qty=1;
     this.objectToPrint.mrpBomLineTinfusion.product_uom_id=event.detail.value.id;
     this.objectToPrint.mrpBomLineTinfusion.str_field_5=event.detail.value.name;
-    // this.opcionSeleccionada = event.detail.value; // Obtener el objeto completo
-    // const mrpBomline:MrpBomLine = {
-    //   product_id: 0,
-    //   product_qty: 0,
-    //   product_uom_id: 0,
-    //   str_field_5: 'T. infusion'
-    // }
-    // mrpBomline.product_id=product_util_id;
-    // mrpBomline.product_qty=1;
-    // mrpBomline.product_uom_id=event.detail.value.id;
-    // this.mrpBomLineInfusion.push(0,0,mrpBomline);
-    //this.pushMrpBomLine(mrpBomline)
   }
 
   setConcentracionMg(product_util_id:number,cantidad:any,uom:number): void {
@@ -429,18 +354,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     this.objectToPrint.mrpBomLineConcentracionMg.product_qty=cantidad;
     this.objectToPrint.mrpBomLineConcentracionMg.product_uom_id=uom;
     this.objectToPrint.mrpBomLineConcentracionMg.str_field_5='Mg';
-    // const mrpBomline:MrpBomLine = {
-    //   product_id: 0,
-    //   product_qty: 0,
-    //   product_uom_id: 0,
-    //   str_field_5: 'Mg'
-    // }
-    // mrpBomline.product_id=product_util_id;
-    // mrpBomline.product_qty=cantidad;
-    // mrpBomline.product_uom_id=uom;
-    // this.mrpBomLineConcentracionMg.push(0,0,mrpBomline);
-    // this.objectToPrint.concentracionMg=mrpBomline;
-    // //this.pushMrpBomLine(mrpBomline)
   }
 
   setConcentracionMl(product_util_id:number,cantidad:any,uom:number): void {
@@ -448,18 +361,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     this.objectToPrint.mrpBomLineConcentracionMl.product_qty=cantidad;
     this.objectToPrint.mrpBomLineConcentracionMl.product_uom_id=uom;
     this.objectToPrint.mrpBomLineConcentracionMl.str_field_5='mL';
-    // const mrpBomline:MrpBomLine = {
-    //   product_id: 0,
-    //   product_qty: 0,
-    //   product_uom_id: 0,
-    //   str_field_5: 'mL'
-    // }
-    // mrpBomline.product_id=product_util_id;
-    // mrpBomline.product_qty=cantidad;
-    // mrpBomline.product_uom_id=uom;
-    // this.mrpBomLineConcentracionMl.push(0,0,mrpBomline);
-    // this.objectToPrint.concentracionMl=mrpBomline;
-    //this.pushMrpBomLine(mrpBomline)
   }
 
   setConcentracionUi(product_util_id:number,cantidad:any,uom:number): void {
@@ -467,144 +368,15 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     this.objectToPrint.mrpBomLineConcentracionUi.product_qty=cantidad;
     this.objectToPrint.mrpBomLineConcentracionUi.product_uom_id=uom;
     this.objectToPrint.mrpBomLineConcentracionUi.str_field_5='Ui';
-    // const mrpBomline:MrpBomLine = {
-    //   product_id: 0,
-    //   product_qty: 0,
-    //   product_uom_id: 0,
-    //   str_field_5: ''
-    // }
-    // mrpBomline.product_id=product_util_id;
-    // mrpBomline.product_qty=cantidad;
-    // mrpBomline.product_uom_id=uom;
-    // this.mrpBomLineConcentracionUi.push(0,0,mrpBomline);
-    // this.objectToPrint.concentracionVf=mrpBomline;
-    //this.pushMrpBomLine(mrpBomline)
   }
 
-  // setDuracionFrio(product_util_id:number,cantidad:any,uom:number): void {
-  //   this.objectToPrint.mrpBomLineTemperaturaFria.product_id=product_util_id;
-  //   this.objectToPrint.mrpBomLineTemperaturaFria.product_qty=cantidad;
-  //   this.objectToPrint.mrpBomLineTemperaturaFria.product_uom_id=uom;
-  //   this.objectToPrint.mrpBomLineTemperaturaFria.str_field_5='mL';
-  //   // const mrpBomline:MrpBomLine = {
-  //   //   product_id: 0,
-  //   //   product_qty: 0,
-  //   //   product_uom_id: 0,
-  //   //   str_field_5: ''
-  //   // }
-  //   // mrpBomline.product_id=product_util_id;
-  //   // mrpBomline.product_qty=cantidad;
-  //   // mrpBomline.product_uom_id=uom;
-  //   // this.mrpBomLineConcentracionUi.push(0,0,mrpBomline);
-  //   //this.pushMrpBomLine(mrpBomline)
-  // }
-
-  // setDuracionCaliente(product_util_id:number,cantidad:any,uom:number): void {
-  //   this.objectToPrint.mrpBomLineTemperaturaCaliente.product_id=product_util_id;
-  //   this.objectToPrint.mrpBomLineTemperaturaCaliente.product_qty=cantidad;
-  //   this.objectToPrint.mrpBomLineTemperaturaCaliente.product_uom_id=uom;
-  //   this.objectToPrint.mrpBomLineTemperaturaCaliente.str_field_5='mL';
-  //   // const mrpBomline:MrpBomLine = {
-  //   //   product_id: 0,
-  //   //   product_qty: 0,
-  //   //   product_uom_id: 0,
-  //   //   str_field_5: ''
-  //   // }
-  //   // mrpBomline.product_id=product_util_id;
-  //   // mrpBomline.product_qty=cantidad;
-  //   // mrpBomline.product_uom_id=uom;
-  //   // this.mrpBomLineConcentracionUi.push(0,0,mrpBomline);
-  //   //this.pushMrpBomLine(mrpBomline)
-  // }
-
-  // setObservaciones(product_util_id:number,cantidad:any,uom:number): void {
-  //   this.objectToPrint.bservaciones.product_id=product_util_id;
-  //   this.objectToPrint.mrpBomLineTemperaturaObservaciones.product_qty=cantidad;
-  //   this.objectToPrint.mrpBomLineTemperaturaObservaciones.product_uom_id=uom;
-  //   this.objectToPrint.mrpBomLineTemperaturaObservaciones.str_field_5='mL';
-  //   // const mrpBomline:MrpBomLine = {
-  //   //   product_id: 0,
-  //   //   product_qty: 0,
-  //   //   product_uom_id: 0,
-  //   //   str_field_5: ''
-  //   // }
-  //   // mrpBomline.product_id=product_util_id;
-  //   // mrpBomline.product_qty=cantidad;
-  //   // mrpBomline.product_uom_id=uom;
-  //   // this.mrpBomLineConcentracionUi.push(0,0,mrpBomline);
-  //   //this.pushMrpBomLine(mrpBomline)
-  // }
-
-  // clear(){
-  //   this.bom={
-  //     id: 0,
-  //     product_tmpl_id:[0,''],
-  //     name: '',
-  //     description: '',
-  //     create_uid: [0, ''],
-  //     categ_id: [0, ''],
-  //     default_code: false,
-  //     list_price: 0,
-  //     qty_available: 0,
-  //     image_1920: false,
-  //     presentacion: 0,
-  //     via_de_administracion:0,
-  //     vehicle: 0,
-  //     volumen_final: 0,
-  //     concentracion_mg: 0,
-  //     duracionFrio: undefined,
-  //     duracionCaliente: undefined,
-  //     observaciones: ''
-  //   }
-  //   this.selectedProductToHighlight=0;
-  // }
-
-  // selectedProduct:Mix={
-  //   id: 0,
-  //   product_tmpl_id: [0, ''],
-  //   name: '',
-  //   description: '',
-  //   create_uid: [0, ''],
-  //   categ_id: [0, ''],
-  //   default_code: false,
-  //   list_price: 0,
-  //   qty_available: 0,
-  //   image_1920: '',
-  //   presentacion: 0,
-  //   vehicle: 0,
-  //   via_de_administracion: 0,
-  //   volumen_final: undefined,
-  //   concentracion_mg: undefined,
-  //   duracionFrio: undefined,
-  //   duracionCaliente: undefined,
-  //   observaciones: ''
-  // }
-
-  // //pasa la mix completa
-  // highlightedProduct(mix:Mix){
-  //   this.selectedProduct=mix;
-  //   console.log('seleccionado',this.selectedProduct)
-  // }
-
-  //selectedBaseName: number;
 
   selectedProductCantidad:number=0;
 
   fillCantidad(event) {
-    // Manejar el cambio aquí
-    //console.log(event.detail.value);
     console.log('cantidad ', event.detail.value)
     this.selectedProductCantidad=event.detail.value;
   }
-
-  // // crear draftLine
-  // fillCantidad(event: any) {
-  //   console.log('cantidad ', event.detail.value)
-  //   this.selectedProductCantidad=event.detail.value;
-  // }
-
-
-
 
 
 
@@ -795,7 +567,7 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
         //this.modelA = response.result;
       },
       error: (error: any) => {
-        //alert('Error: ' + error);
+        alert('addSaleOrderLine: ' + error);
         console.log('Error: ' + error);
       },
       complete: () => {
@@ -808,12 +580,9 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     this.saleOrderService.deleteSaleOrderLineById(this.storedObject.id,this.storedObject.string,sol.id).subscribe({
       next: (response: any) => {
         console.log('deleteSaleOrderLineById: ',response.result)
-        //this.drafts=response.result;
-        //console.log('deleteSaleOrderLineById ',response);
-        //this.modelA = response.result;
       },
       error: (error: any) => {
-        //alert('Error: ' + error);
+        alert('deleteSaleOrderLineById: ' + error);
         console.log('Error: ' + error);
       },
       complete: () => {
@@ -832,11 +601,8 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
         console.log('getIdsToDelete ',response);
         this.mrpBomService.deleteIds(this.storedObject.id,this.storedObject.string,response.result).subscribe({
           next: (response: any) => {
-            //this.drafts=response.result;
-            console.log('deleteIds response david',response);
+            console.log('deleteIds response',response);
             this.deleteSaleOrderLine(granId,dr,sol)
-            //this.deleteDraftById(dr.id)
-            //this.modelA = response.result;
           },
           error: (error: any) => {
             //alert('Error: ' + error);
@@ -848,7 +614,7 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
         });
       },
       error: (error: any) => {
-        //alert('Error: ' + error);
+        alert('Error: ' + error);
         console.log('Error: ' + error);
       },
       complete: () => {
@@ -857,57 +623,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     });
 
   }
-
-
-  
-
-  //==================================== 
-  //create mrpBom
-  //====================================
-
-  // createMrpBomHelper(){
-  //   this.setConcentracionMg(272,this.concentracionMg.product_qty,2);
-  //   this.setConcentracionMl(273,this.concentracionMl.product_qty,6);
-  //   this.setConcentracionUi(274,this.concentracionVf.product_qty,13);
-  //   this.setDuracionCaliente(275,this.concentracionVf.product_qty,14);
-  //   this.setDuracionFrio(276,this.concentracionVf.product_qty,15);
-  //   if(this.selectedProduct.id>0){
-  //     if(this.selectedProductCantidad==0){
-  //       alert('no se ha seleccionado ningun medicamento')
-  //       return
-  //     }
-  //     this.createMrpBom();
-  //   }else{
-  //     alert('no se ha seleccionado ningun medicamento')
-  //   }
-  // }
-
-  // createMrpBom(){
-  //   this.mrpBomLinesMadre.push(this.mrpBomLinePresentacion);
-  //   this.mrpBomLinesMadre.push(this.mrpBomLineVehicle);
-  //   this.mrpBomLinesMadre.push(this.mrpBomLineVia);
-  //   this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMg);
-  //   this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMl);
-  //   this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionUi);
-  //   this.mrpBomService.createMrpBomConTodosLosJuguetes(this.storedObject.id,this.storedObject.string,this.selectedProduct.product_tmpl_id[0],this.selectedProductCantidad,this.mrpBomLinesMadre,this.draftLocal,this.temperaturaCaliente,this.temperaturaFria,this.selectedProduct.observaciones).subscribe({
-  //     next: (response: any) => {
-  //       //registrar detalleDraft
-  //       //PROBAR HASTA AQUI
-  //       //this.addSaleOrderLine()
-  //       console.log('peticion, createMrpBom response: ',response.result);
-  //       //this.modelA = response.result;
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //       alert('no se pudo editar mrpBom')
-  //     },
-  //     complete: () => {
-  //       //console.log('createMrpBom complete');
-  //       //this.agregarProductoAlaDraft(this.product_tmpl_id)
-  //     }
-  //   });
-  // }
 
   serverMrpBomList:any[]=[];
   getMrpBoms(){
@@ -919,7 +634,7 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
         //console.log('getMrpBomLines: ',this.serverMrpBomLineList);
       },
       error: (error: any) => {
-        //alert('Error: ' + error);
+        alert('retrievingMrpBomList : ' + error);
         console.log('Error: ' + error);
       },
       complete: () => {
@@ -939,10 +654,9 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
       next: (response: any) => {
         this.serverMrpBomLineList=response.result;
         console.log('all server MrpBomLines response : ',response.result);
-        //console.log('getMrpBomLines: ',this.serverMrpBomLineList);
       },
       error: (error: any) => {
-        //alert('Error: ' + error);
+        alert('Error: ' + error);
         console.log('Error: ' + error);
       },
       complete: () => {
@@ -952,7 +666,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   }
 
   //editingBomId=0;
-  // editingBomProductQty=0;
   currentClickedId: number | null = null;
   editBomMode(gran_id:number,draft:SaleOrderDraft,sol:any,event: Event){
     //this.clearUi();
@@ -962,29 +675,17 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     this.objectToPrint.granId=gran_id;
     this.objectToPrint.draft=draft;
     this.objectToPrint.sol=sol;
-    //console.log('serverMrpBomLineList: ',this.serverMrpBomLineList)
     this.serverMrpBomList.forEach((item, index) => {
-      //console.log('item',item);
-      //console.log('item2',item);
       if(item.int_field_1 == draft.id && item.product_tmpl_id[0]==sol.product_id[0]){
-          //console.log('Eureka hay una mezcla coincide',  item)
-          //this.editingBomId=item.id;
-          //this.highlightedProduct
           this.objectToPrint.mrpBom=item;
-          // this.editingBomProductQty=item.product_qty;
           this.selectedProductCantidad=item.product_qty;
           this.serverMrpBomLineList.forEach((bomLine, indice) => {
-            //console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
             if(bomLine.bom_id[0]==item.id){
               if(bomLine.product_id[0]==265){
                 this.objectToPrint.mrpBomLinePresentacion.product_id=bomLine.product_id[0];
                 this.objectToPrint.mrpBomLinePresentacion.product_qty=1;
                 this.objectToPrint.mrpBomLinePresentacion.product_uom_id=bomLine.product_uom_id[0];
                 this.objectToPrint.mrpBomLinePresentacion.str_field_5=bomLine.product_uom_id[1];
-                //console.log('mrpBomlineInputPresentacion es: ',this.mrpBomlineInputPresentacion)
-                //this.mrpBomLinePresentacion.push(0,0,this.mrpBomlineInputPresentacion);
-                //this.objectToPrint.mrpBomLinePresentacion=this.mrpBomlineInputPresentacion;
-                //this.objectToPrint.mrpBomLines.presentacion=this.mrpBomlineInputPresentacion;
               }
               if(bomLine.product_id[0]==267){
                 this.objectToPrint.mrpBomLineVehiculo.product_id=bomLine.product_id[0];
@@ -1097,48 +798,29 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
       this.objectToPrint.mrpBomLineConcentracionMg,this.objectToPrint.mrpBomLineConcentracionMl,this.objectToPrint.mrpBomLineConcentracionUi
       ).subscribe({
       next: (response: any) => {
-        //registrar detalleDraft
-        //PROBAR HASTA AQUI
-        //this.addSaleOrderLine()
         console.log('peticion, createMrpBom response: ',response.result);
         console.log('peticion, createMrpBom response: ',response.result);
-        //window.location.reload();
-        //this.modelA = response.result;
+        window.location.reload();
       },
       error: (error: any) => {
-        //alert('Error: ' + error);
         console.log('Error: ' + error);
         alert('no se pudo editar mrpBom')
       },
       complete: () => {
         //console.log('createMrpBom complete');
-        //this.agregarProductoAlaDraft(this.product_tmpl_id)
       }
     });
   }
-
 
   buildObjectToPrint(){
     this.objectToPrint.cantidad=this.selectedProductCantidad;
     this.objectToPrint=this.objectToPrint;
     this.objectToPrint.qfLibera='Dewin Marquez';
     this.objectToPrint.qfElabora='Dayanis Manjarres';
-    //this.objectToPrint.mrpBomLinesMadre=this.mrpBomLinesMadre;
-    // this.mixes.forEach((item, index) => {
-    //   // if(item)
-    //   //1095
-    // });
-    // this.objectToPrint.mrpBomId=this.editingBomId;
     localStorage.setItem('objectToPrint', JSON.stringify(this.objectToPrint));
     this.router.navigateByUrl('/app/tabs/about');
   }
  
-
-
-
-
-
-
 
 
 
@@ -1234,9 +916,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     //console.log('stroredObject es: ',this.storedObject)
     this.saleOrderService.getDraftByID(this.storedObject.id,this.storedObject.string,Number(localStorage.getItem('draftId'))).subscribe({
       next: (response: any) => {
-        //this.modelA = response.result;
-        //console.log('getDraftByID response',response);
-        //console.log('getDraftByID response2',response.result);
         this.draftLocal=response.result;
       },
       error: (error: any) => {
@@ -1249,8 +928,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     });
   }
   
-
-
 
 
   //==============================
