@@ -58,6 +58,7 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   mixes: Opportunity[] = [];
   vehiculos: Vehicle[] = [];
   presentaciones: Vehicle[] = [];
+  tinfus: Vehicle[] = [];
   vias: Vehicle[] = [];
   tinfusion: Vehicle[] = [];
   bom:Mix = {
@@ -121,7 +122,9 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   numeroVf: string;
   numeroTc: string;
   numeroTf: string;
+  numeroinfusion: string;
   isValid: boolean = true;
+  isTinfusionValid: boolean = true;
   isMlValid: boolean = true;
   isVfValid: boolean = true;
   concentracionMg = {
@@ -342,11 +345,18 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     this.objectToPrint.mrpBomLineVia.str_field_5=event.detail.value.name;
   }
 
-  setMrpBomLineInfusion(event: any,product_util_id:number): void {
+  // setMrpBomLineTinfusion(event: any,product_util_id:number): void {
+  //   this.objectToPrint.mrpBomLineTinfusion.product_id=product_util_id;
+  //   this.objectToPrint.mrpBomLineTinfusion.product_qty=1;
+  //   this.objectToPrint.mrpBomLineTinfusion.product_uom_id=event.detail.value.id;
+  //   this.objectToPrint.mrpBomLineTinfusion.str_field_5=event.detail.value.name;
+  // }
+
+  setMrpBomLineTinfusion(product_util_id:number,cantidad:any,uom:number): void {
     this.objectToPrint.mrpBomLineTinfusion.product_id=product_util_id;
-    this.objectToPrint.mrpBomLineTinfusion.product_qty=1;
-    this.objectToPrint.mrpBomLineTinfusion.product_uom_id=event.detail.value.id;
-    this.objectToPrint.mrpBomLineTinfusion.str_field_5=event.detail.value.name;
+    this.objectToPrint.mrpBomLineTinfusion.product_qty=cantidad;
+    this.objectToPrint.mrpBomLineTinfusion.product_uom_id=uom;
+    this.objectToPrint.mrpBomLineTinfusion.str_field_5='Horas';
   }
 
   setConcentracionMg(product_util_id:number,cantidad:any,uom:number): void {
@@ -677,50 +687,51 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     this.objectToPrint.sol=sol;
     this.serverMrpBomList.forEach((item, index) => {
       if(item.int_field_1 == draft.id && item.product_tmpl_id[0]==sol.product_id[0]){
-          this.objectToPrint.mrpBom=item;
-          this.selectedProductCantidad=item.product_qty;
-          this.serverMrpBomLineList.forEach((bomLine, indice) => {
-            if(bomLine.bom_id[0]==item.id){
-              if(bomLine.product_id[0]==265){
-                this.objectToPrint.mrpBomLinePresentacion.product_id=bomLine.product_id[0];
-                this.objectToPrint.mrpBomLinePresentacion.product_qty=1;
-                this.objectToPrint.mrpBomLinePresentacion.product_uom_id=bomLine.product_uom_id[0];
-                this.objectToPrint.mrpBomLinePresentacion.str_field_5=bomLine.product_uom_id[1];
-              }
-              if(bomLine.product_id[0]==267){
-                this.objectToPrint.mrpBomLineVehiculo.product_id=bomLine.product_id[0];
-                this.objectToPrint.mrpBomLineVehiculo.product_qty=1;
-                this.objectToPrint.mrpBomLineVehiculo.product_uom_id=bomLine.product_uom_id[0];
-                this.objectToPrint.mrpBomLineVehiculo.str_field_5=bomLine.product_uom_id[1];
-                //this.mrpBomLineVehicle.push(0,0,this.mrpBomlineInputVehiculo);
-              }
-              if(bomLine.product_id[0]==266){
-                this.objectToPrint.mrpBomLineVia.product_id=bomLine.product_id[0];
-                this.objectToPrint.mrpBomLineVia.product_qty=1;
-                this.objectToPrint.mrpBomLineVia.product_uom_id=bomLine.product_uom_id[0];
-                this.objectToPrint.mrpBomLineVia.str_field_5=bomLine.product_uom_id[1];
-                //this.mrpBomLineVia.push(0,0,this.mrpBomlineInputVia);
-              }
-              if(bomLine.product_id[0]==272){
-                this.concentracionMg.product_qty=bomLine.product_qty;
-              }
-              if(bomLine.product_id[0]==273){
-                this.concentracionMl.product_qty=bomLine.product_qty;
-              }
-              if(bomLine.product_id[0]==274){
-                this.concentracionVf.product_qty=bomLine.product_qty;
-              }
-              //hacer visible el boton de impresion 
-              if(this.objectToPrint.mrpBom.str_field_1.length>0 
-                && this.objectToPrint.mrpBom.str_field_2.length>0
-                && this.objectToPrint.mrpBom.str_field_3.length>0){
-                this.visibilityButtonPrint=true;
-              }
+        this.objectToPrint.mrpBom=item;
+        this.selectedProductCantidad=item.product_qty;
+        this.serverMrpBomLineList.forEach((bomLine, indice) => {
+          if(bomLine.bom_id[0]==item.id){
+            if(bomLine.product_id[0]==265){
+              this.objectToPrint.mrpBomLinePresentacion.product_id=bomLine.product_id[0];
+              this.objectToPrint.mrpBomLinePresentacion.product_qty=1;
+              this.objectToPrint.mrpBomLinePresentacion.product_uom_id=bomLine.product_uom_id[0];
+              this.objectToPrint.mrpBomLinePresentacion.str_field_5=bomLine.product_uom_id[1];
             }
+            if(bomLine.product_id[0]==267){
+              this.objectToPrint.mrpBomLineVehiculo.product_id=bomLine.product_id[0];
+              this.objectToPrint.mrpBomLineVehiculo.product_qty=1;
+              this.objectToPrint.mrpBomLineVehiculo.product_uom_id=bomLine.product_uom_id[0];
+              this.objectToPrint.mrpBomLineVehiculo.str_field_5=bomLine.product_uom_id[1];
+              //this.mrpBomLineVehicle.push(0,0,this.mrpBomlineInputVehiculo);
+            }
+            if(bomLine.product_id[0]==266){
+              this.objectToPrint.mrpBomLineVia.product_id=bomLine.product_id[0];
+              this.objectToPrint.mrpBomLineVia.product_qty=1;
+              this.objectToPrint.mrpBomLineVia.product_uom_id=bomLine.product_uom_id[0];
+              this.objectToPrint.mrpBomLineVia.str_field_5=bomLine.product_uom_id[1];
+              //this.mrpBomLineVia.push(0,0,this.mrpBomlineInputVia);
+            }
+            if(bomLine.product_id[0]==264){
+              this.objectToPrint.mrpBomLineTinfusion.product_qty=bomLine.product_qty;
+            }
+            if(bomLine.product_id[0]==272){
+              this.concentracionMg.product_qty=bomLine.product_qty;
+            }
+            if(bomLine.product_id[0]==273){
+              this.concentracionMl.product_qty=bomLine.product_qty;
+            }
+            if(bomLine.product_id[0]==274){
+              this.concentracionVf.product_qty=bomLine.product_qty;
+            }
+            //hacer visible el boton de impresion 
+            if(this.objectToPrint.mrpBom.str_field_1.length>0 
+              && this.objectToPrint.mrpBom.str_field_2.length>0
+              && this.objectToPrint.mrpBom.str_field_3.length>0){
+              this.visibilityButtonPrint=true;
+            }
+          }
 
-          }); 
-      }else{
-        alert('no se hea encontrado ninguna bom que coincida ')
+        }); 
       }
     });
     console.log('MrpBomx ',this.objectToPrint.mrpBom);
@@ -756,12 +767,14 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     }else{
       this.updateCreateMrpBomHelper();
     }
+
   }
 
   updateCreateMrpBomHelper(){
     this.setConcentracionMg(272,this.concentracionMg.product_qty,2);
     this.setConcentracionMl(273,this.concentracionMl.product_qty,6);
     this.setConcentracionUi(274,this.concentracionVf.product_qty,13);
+    this.setMrpBomLineTinfusion(264,this.objectToPrint.mrpBomLineTinfusion.product_qty,9);
     const productId=this.objectToPrint.sol.product_id[0];
     if(this.objectToPrint.sol.product_id[0]>0){
       if(this.selectedProductCantidad==0){
@@ -794,7 +807,7 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     if(this.objectToPrint.mrpBomLinePresentacion.str_field_5.length<1)
       return
     this.mrpBomService.createMrpBomConTodosLosJuguetes2(this.storedObject.id,this.storedObject.string,this.objectToPrint.sol.product_id[0],this.selectedProductCantidad,this.mrpBomLinesMadre,this.objectToPrint.draft,this.objectToPrint.mrpBom.str_field_1,this.objectToPrint.mrpBom.str_field_2,this.objectToPrint.mrpBom.str_field_3,
-      this.objectToPrint.mrpBomLinePresentacion,this.objectToPrint.mrpBomLineVehiculo,this.objectToPrint.mrpBomLineVia,
+      this.objectToPrint.mrpBomLinePresentacion,this.objectToPrint.mrpBomLineVehiculo,this.objectToPrint.mrpBomLineVia,this.objectToPrint.mrpBomLineTinfusion,
       this.objectToPrint.mrpBomLineConcentracionMg,this.objectToPrint.mrpBomLineConcentracionMl,this.objectToPrint.mrpBomLineConcentracionUi
       ).subscribe({
       next: (response: any) => {
@@ -881,6 +894,18 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
       (response:any) => {
         //console.log('presentacion response:', response);
         this.presentaciones=response.result;
+      },
+      (error) => {
+        console.error('presentacion-error:', error);
+      }
+    );
+  }
+
+  getTinfus(){
+    this.opportunityService.getWomRelatedToACategory(this.storedObject.id,this.storedObject.string,9).subscribe(
+      (response:any) => {
+        //console.log('presentacion response:', response);
+        this.tinfus=response.result;
       },
       (error) => {
         console.error('presentacion-error:', error);
@@ -984,6 +1009,24 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
         this.concentracionVf.product_qty=0
       }
       this.concentracionVf.product_qty = Number(event.detail.value);
+    }
+  }
+
+  validateifInfusionIsNumber(event: any) {
+    const pattern = /^[0-9]*$/; // Solo números
+    const inputChar = event.detail.value;
+    // Validar si el valor coincide con el patrón
+    this.isTinfusionValid = pattern.test(inputChar);
+    if (!this.isTinfusionValid) {
+      // Remover caracteres no válidos
+      //this.numero = inputChar.replace(/[^0-9]/g, '');
+      this.numeroinfusion='0';
+      this.objectToPrint.mrpBomLineTinfusion.product_qty=0;
+    }else{
+      if(!Number(this.numeroinfusion)){
+        this.objectToPrint.mrpBomLineTinfusion.product_qty=0
+      }
+      this.objectToPrint.mrpBomLineTinfusion.product_qty = Number(event.detail.value);
     }
   }
 

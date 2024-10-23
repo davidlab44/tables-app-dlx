@@ -129,7 +129,7 @@ export class MrpBomService {
   }
 
 
-  public createMrpBomConTodosLosJuguetes2(number:number,string:string,producTmpltId:number,cant:number,mrpBomLinesMadre: any,draft:SaleOrderDraft,temperaturaCaliente:string,temperaturaFria:string,observaciones:string,presentacion:any,vehiculo:any,via:any,mg:any,ml:any,ui:any): Observable<any> {
+  public createMrpBomConTodosLosJuguetes2(number:number,string:string,producTmpltId:number,cant:number,mrpBomLinesMadre: any,draft:SaleOrderDraft,temperaturaCaliente:string,temperaturaFria:string,observaciones:string,presentacion:any,vehiculo:any,via:any,tinfusion,mg:any,ml:any,ui:any): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
@@ -156,6 +156,7 @@ export class MrpBomService {
                 [0, 0, presentacion],
                 [0, 0, vehiculo],
                 [0, 0, via],
+                [0, 0, tinfusion],
                 [0, 0, mg],
                 [0, 0, ml],
                 [0, 0, ui]
