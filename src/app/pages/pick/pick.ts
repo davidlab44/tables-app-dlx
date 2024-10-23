@@ -28,6 +28,10 @@ import { ObjectToPrint } from '../../interfaces/object-to-print';
 })
 export class PickPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave {
 
+
+  showSearchbar=false;
+  ios=false;
+
   constructor(public confData: ConferenceData,
     private opportunityService: OpportunityService,
     private saleOrderService:SaleOrderService,
