@@ -976,9 +976,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
           this.serverMrpBomLineList.forEach((bomLine, indice) => {
             //console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
             if(bomLine.bom_id[0]==item.id){
-              //console.log('Eureka esta es una de las lineas de la mrpBom',  item)
-              //console.log('la bomLine leticia es: ',bomLine)
-              //this.objectToPrint.objectToPrintMrpBomLines.push(bomLine);
               if(bomLine.product_id[0]==265){
                 this.objectToPrint.mrpBomLinePresentacion.product_id=bomLine.product_id[0];
                 this.objectToPrint.mrpBomLinePresentacion.product_qty=1;
@@ -1022,21 +1019,19 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
 
           }); 
       }else{
-        //alert('no se hea encontrado ninguna bom que coincida ')
+        alert('no se hea encontrado ninguna bom que coincida ')
       }
     });
     console.log('MrpBomx ',this.objectToPrint.mrpBom);
     console.log('Vehiculo ',this.objectToPrint.mrpBomLineVehiculo);  
     console.log('Via ',this.objectToPrint.mrpBomLineVia);  
     console.log('Concentracion mg: ',this.objectToPrint.mrpBomLineConcentracionMg);
-    //console.log('this.objectToPrint.objectToPrintMrpBomLines ',this.objectToPrint.objectToPrintMrpBomLines)  
   }
 
   visibilityButtonPrint:boolean=false;
 
   updateBomHelper(){
     //en vez de editar /put lo que hago es eliminar la bom vieja y su lineas y crear una nueva, es mas eficiente y menos riesgoso
-    //delete bom
     if(!this.storedObject.id)
       return
     if(!this.storedObject.string)
@@ -1048,10 +1043,9 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
           if(response.result==true){
             this.updateCreateMrpBomHelper();
           }
-          //console.log('getMrpBomLines: ',this.serverMrpBomLineList);
         },
         error: (error: any) => {
-          //alert('Error: ' + error);
+          alert('Error: ' + error);
           console.log('Error: ' + error);
         },
         complete: () => {
@@ -1061,15 +1055,12 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     }else{
       this.updateCreateMrpBomHelper();
     }
-    //this.updateCreateMrpBomHelper();
   }
 
   updateCreateMrpBomHelper(){
     this.setConcentracionMg(272,this.concentracionMg.product_qty,2);
     this.setConcentracionMl(273,this.concentracionMl.product_qty,6);
     this.setConcentracionUi(274,this.concentracionVf.product_qty,13);
-    //this.setDuracionCaliente(275,this.concentracionVf.product_qty,14);
-    //this.setDuracionFrio(276,this.concentracionVf.product_qty,15);
     const productId=this.objectToPrint.sol.product_id[0];
     if(this.objectToPrint.sol.product_id[0]>0){
       if(this.selectedProductCantidad==0){
@@ -1083,13 +1074,6 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   }
 
   updateCreateMrpBom(){
-    // this.mrpBomLinesMadre.push();
-    // this.mrpBomLinesMadre.push(this.mrpBomLineVehicle);
-    // this.mrpBomLinesMadre.push(this.mrpBomLineVia);
-    // this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMg);
-    // this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionMl);
-    // this.mrpBomLinesMadre.push(this.mrpBomLineConcentracionUi);
-
     if(this.objectToPrint.sol.product_id[0]<1)
       return
     if(this.selectedProductCantidad<1)
