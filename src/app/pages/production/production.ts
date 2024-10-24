@@ -552,7 +552,6 @@ export class ProductionPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWil
 
 
 
-
   //###########################
   //draft detalles
   //###########################
