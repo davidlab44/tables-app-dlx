@@ -17,7 +17,7 @@ import { SaleOrderService } from '../../services/sale-order.service';
 import { MrpBomService } from '../../service/mrp-bom.service';
 import { GranService } from '../../services/gran.service';
 import { SaleOrderDraft,SaleOrderLine } from '../../interfaces/sale-order';
-import { MrpBomLine } from '../../interfaces/mrp-bom';
+import { MrpBom, MrpBomLine } from '../../interfaces/mrp-bom';
 import { forEach } from 'cypress/types/lodash';
 import { ObjectToPrint } from '../../interfaces/object-to-print';
 
@@ -552,6 +552,7 @@ export class ProductionPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWil
 
 
 
+
   //###########################
   //draft detalles
   //###########################
@@ -632,7 +633,7 @@ export class ProductionPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWil
 
   }
 
-  serverMrpBomList:any[]=[];
+  serverMrpBomList:MrpBom[]=[];
   getMrpBoms(){
     this.mrpBomService.getMrpBoms(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
