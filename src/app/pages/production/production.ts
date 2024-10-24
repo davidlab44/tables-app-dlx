@@ -310,7 +310,7 @@ export class ProductionPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWil
   ngOnInit() {
     this.setSesion();
     this.getRemoteProducts();
-    this.getGranWhereStateTags();
+    //this.getGranWhereStateTags();
   }
 
   ionViewDidEnter() {
@@ -396,32 +396,32 @@ export class ProductionPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWil
   //==================================
 
 
-  getGranWhereStateTags(){
-    this.granService.get_records_where_state_tags(this.storedObject.id,this.storedObject.string).subscribe({
-     next: (response: any) => {
-        this.grandList = response.result;
-        //console.log('List complete',this.grandList); // Log on successful response
-        if(this.grandList.length>0){
-          let idGrant=0
-          this.grandList.forEach((item, index) => {
-            idGrant=item.id
-          });
-          this.getDraftsBelongToThisGran(idGrant);
-        }else{
-          console.log('cannot find any gran-list => creating one!');
-          alert('no hay ordenes para etiquetado');
-          //this.createGran();
-        }
-      },
-      error: (error: any) => {
-        console.log('Error: ' + error);
-        console.log('List complete'); // Log on error
-      },
-      complete: () => {
-        // You can omit this if you are logging in next and error
-      }
-    });
-  }
+  // getGranWhereStateTags(){
+  //   this.granService.get_records_where_state_tags(this.storedObject.id,this.storedObject.string).subscribe({
+  //    next: (response: any) => {
+  //       this.grandList = response.result;
+  //       //console.log('List complete',this.grandList); // Log on successful response
+  //       if(this.grandList.length>0){
+  //         let idGrant=0
+  //         this.grandList.forEach((item, index) => {
+  //           idGrant=item.id
+  //         });
+  //         this.getDraftsBelongToThisGran(idGrant);
+  //       }else{
+  //         console.log('cannot find any gran-list => creating one!');
+  //         alert('no hay ordenes para etiquetado');
+  //         //this.createGran();
+  //       }
+  //     },
+  //     error: (error: any) => {
+  //       console.log('Error: ' + error);
+  //       console.log('List complete'); // Log on error
+  //     },
+  //     complete: () => {
+  //       // You can omit this if you are logging in next and error
+  //     }
+  //   });
+  // }
 
 
 
@@ -548,7 +548,6 @@ export class ProductionPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWil
 
   }
 
-
   
 
 
@@ -572,7 +571,7 @@ export class ProductionPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWil
         console.log('addSaleOrderLine: ',response.result);
         //console.log('addSaleOrderLine response mili2: ',response.result);
         //registrar detalleDraft
-        this.getGranWhereStateTags();
+        this.getDraftsBelongToThisGran(this.objectToPrint.granId);
         //this.clearUi();
         //this.modelA = response.result;
       },
@@ -858,7 +857,26 @@ export class ProductionPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWil
     }else{
       this.router.navigateByUrl('/login');
     }
+    this.setSession2();
   }
+
+  setSession2(){
+    const objectToPrint = localStorage.getItem('objectToPrint');
+    if (objectToPrint) {
+      try {
+        this.objectToPrint = JSON.parse(objectToPrint);
+        console.log('objectToPrint: ', this.objectToPrint);
+        this.getDraftsBelongToThisGran(this.objectToPrint.granId);
+
+      } catch (error) {
+        console.error('Error parsing objectToPrint:', error);
+        //this.objectToPrint = ; // Set to an empty object if parsing fails
+      }
+    } else {
+      //this.objectToPrint = {}; // Initialize as empty if not found
+    }
+  }
+
 
   getRemoteProducts(){
     this.opportunityService.getProductTypeConsumable(this.storedObject.id,this.storedObject.string).subscribe(

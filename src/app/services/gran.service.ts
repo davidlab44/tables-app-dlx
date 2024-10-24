@@ -102,6 +102,35 @@ export class GranService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
+  public get_records_where_state_production(number:number,string:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+              environment.db,            
+              number,                       
+              string,                 
+              "a",                     
+              "search_read",
+              [[["str_field_1", "=", "production"]]],              {
+                  "fields": [
+                      "id", "q", "u", "str_field_1", "str_field_2", "str_field_3",
+                      "int_field_1", "int_field_2", "int_field_3",
+                      "bool_field_1", "bool_field_2", "bool_field_3",
+                      "image_1920", "create_date", "write_date"
+                  ]
+              }
+          ]
+      },
+      "id": 1
+    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
   public getAllRecords(number:number,string:string): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
@@ -256,6 +285,7 @@ export class GranService {
       },
       "id": 1
     };
+    console.log('peticion updateGranStateToProduction ',body)
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }

@@ -33,6 +33,135 @@ export class ProdPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
 
   storedObject:any;
   grandList:any[]=[]
+  objectToPrint: ObjectToPrint = {
+    granId: 0,
+    sol: {
+      id: 0,
+      order_id: [0, ''],
+      product_id: [0, ''],
+      productUomQty: 0,
+      priceUnit: 0,
+      discount: 0
+    },
+    mrpBom: {
+      id: 0,
+      analytic_distribution: false,
+      analytic_distribution_search: false,
+      analytic_precision: 0,
+      message_is_follower: false,
+      message_follower_ids: [],
+      message_partner_ids: [],
+      message_ids: [],
+      has_message: false,
+      message_needaction: false,
+      message_needaction_counter: 0,
+      message_has_error: false,
+      message_has_error_counter: 0,
+      message_attachment_count: 0,
+      website_message_ids: [],
+      message_has_sms_error: false,
+      code: false,
+      active: false,
+      type: '',
+      product_tmpl_id: [0, ''],
+      product_id: [0,''],
+      bom_line_ids: [],
+      byproduct_ids: [],
+      product_qty: 0,
+      product_uom_id: [0, ''],
+      product_uom_category_id: [0, ''],
+      sequence: 0,
+      operation_ids: [],
+      ready_to_produce: '',
+      picking_type_id: false,
+      company_id: [0, ''],
+      consumption: '',
+      possible_product_template_attribute_value_ids: [],
+      allow_operation_dependencies: false,
+      produce_delay: 0,
+      days_to_prepare_mo: 0,
+      display_name: '',
+      create_uid: [0, ''],
+      create_date: '',
+      write_uid: [0, ''],
+      write_date: '',
+      analytic_distribution_text: false,
+      analytic_account_ids: [],
+      str_field_1: '',
+      str_field_2: '',
+      str_field_3: '',
+      str_field_4: '',
+      str_field_5: '',
+      bool_field_1: false,
+      bool_field_2: false,
+      bool_field_3: false,
+      bool_field_4: false,
+      bool_field_5: false,
+      sale_image_1920: false,
+      int_field_1: 0,
+      int_field_2: 0,
+      int_field_3: 0,
+      int_field_4: 0,
+      int_field_5: 0
+    },
+    draft: {
+      id: 0,
+      int_field_1: 0,
+      patient_name: '',
+      patient_type_document: 0,
+      patient_dni: '',
+      patient_area: ''
+    },
+    cantidad: {},
+    mrpBomLinesMadre: {},
+    qfLibera: '',
+    qfElabora: '',
+    mrpBomLinePresentacion: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    mrpBomLineVia: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    mrpBomLineTinfusion: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    mrpBomLineVehiculo: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    mrpBomLineConcentracionMg: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    mrpBomLineConcentracionMl: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    mrpBomLineConcentracionUi: {
+      product_id: 0,
+      product_qty: 0,
+      product_uom_id: 0,
+      str_field_5: ''
+    },
+    temperaturaCaliente:'',
+    temperaturaFria: '',
+    observaciones:''
+  };
 
   constructor(public confData: ConferenceData,
     private opportunityService: OpportunityService,
@@ -43,10 +172,10 @@ export class ProdPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     private mrpBomService:MrpBomService,
     private granService:GranService) {}
   ionViewWillLeave(): void {
-    throw new Error('Method not implemented.');
+    //throw new Error('Method not implemented.');
   }
   ionViewWillEnter(): void {
-    throw new Error('Method not implemented.');
+    //throw new Error('Method not implemented.');
   }
 
   //selectedValue: number | undefined;
@@ -68,14 +197,14 @@ export class ProdPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
       //console.log('stored Object',this.storedObject)
     }
     if(this.storedObject.id>0,this.storedObject.string.length>0){
-      this.getGranWhereStateTags();
+      this.getGranWhereStateProduction();
     }else{
       this.router.navigateByUrl('/login');
     }
   }
 
-  getGranWhereStateTags(){
-    this.granService.get_records_where_state_tags(this.storedObject.id,this.storedObject.string).subscribe({
+  getGranWhereStateProduction(){
+    this.granService.get_records_where_state_production(this.storedObject.id,this.storedObject.string).subscribe({
      next: (response: any) => {
         this.grandList = response.result;
         //console.log('List complete',this.grandList); // Log on successful response
@@ -101,8 +230,30 @@ export class ProdPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     });
   }
 
-  navigateToTags(){
-    this.router.navigateByUrl('/app/tabs/tags');
+  // getDraftsBelongToThisGran(granId:number){
+  //   this.saleOrderService.getDraftsBelongToThisGran(this.storedObject.id,this.storedObject.string,granId).subscribe({
+  //     next: (response: any) => {
+  //       this.drafts=response.result;
+  //       //console.log('getDrafts ',this.drafts);
+  //       this.getSaleOrderLines();
+  //       this.getMrpBomLines();
+  //       this.getMrpBoms();
+  //       //this.modelA = response.result;
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       console.log('getDrafts complete');
+  //     }
+  //   });
+  // }
+
+  navigateToProduction(gran:any){
+    this.objectToPrint.granId=gran.id;
+    localStorage.setItem('objectToPrint', JSON.stringify(this.objectToPrint));
+    this.router.navigateByUrl('/app/tabs/production');
   }
 
   // getGransStateTag(){

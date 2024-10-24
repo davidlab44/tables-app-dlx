@@ -4,7 +4,7 @@ import { TestBed, waitForAsync } from '@angular/core/testing';
 import { ActionSheetController } from '@ionic/angular';
 
 import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
-import { PickPage } from './prod';
+import { ProdPage } from './prod';
 import { ConferenceData } from '../../providers/conference-data';
 
 const confDataSub = {};
@@ -19,7 +19,7 @@ describe('PickPage', () => {
     const iabSpy = jasmine.createSpyObj('InAppBrowser', ['create']);
 
     TestBed.configureTestingModule({
-      declarations: [PickPage],
+      declarations: [ProdPage],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: [
         { provide: ActionSheetController, useValue: actionSheetSpy },
@@ -30,7 +30,7 @@ describe('PickPage', () => {
     }).compileComponents();
   }));
   beforeEach(() => {
-    fixture = TestBed.createComponent(PickPage);
+    fixture = TestBed.createComponent(ProdPage);
     app = fixture.debugElement.componentInstance;
   });
   it('should create the speaker list page', () => {

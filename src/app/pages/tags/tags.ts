@@ -310,11 +310,12 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   ngOnInit() {
     this.setSesion();
     this.getRemoteProducts();
-    this.getGranWhereStateTags();
+    //togs
+    //this.getGranWhereStateTags();
   }
 
   ionViewDidEnter() {
-    this.setSesion();
+    //this.setSesion();
   }
 
 
@@ -396,40 +397,41 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   //==================================
 
 
-  getGranWhereStateTags(){
-    this.granService.get_records_where_state_tags(this.storedObject.id,this.storedObject.string).subscribe({
-     next: (response: any) => {
-        this.grandList = response.result;
-        //console.log('List complete',this.grandList); // Log on successful response
-        if(this.grandList.length>0){
-          let idGrant=0
-          this.grandList.forEach((item, index) => {
-            idGrant=item.id
-          });
-          this.getDraftsBelongToThisGran(idGrant);
-        }else{
-          console.log('cannot find any gran-list => creating one!');
-          alert('no hay ordenes para etiquetado');
-          //this.createGran();
-        }
-      },
-      error: (error: any) => {
-        console.log('Error: ' + error);
-        console.log('List complete'); // Log on error
-      },
-      complete: () => {
-        // You can omit this if you are logging in next and error
-      }
-    });
-  }
+  // getGranWhereStateTags(){
+  //   this.granService.get_records_where_state_tags(this.storedObject.id,this.storedObject.string).subscribe({
+  //    next: (response: any) => {
+  //       this.grandList = response.result;
+  //       //console.log('List complete',this.grandList); // Log on successful response
+  //       if(this.grandList.length>0){
+  //         let idGrant=0
+  //         this.grandList.forEach((item, index) => {
+  //           idGrant=item.id
+  //         });
+  //         this.getDraftsBelongToThisGran(idGrant);
+  //       }else{
+  //         console.log('cannot find any gran-list => creating one!');
+  //         alert('no hay ordenes para etiquetado');
+  //         //this.createGran();
+  //       }
+  //     },
+  //     error: (error: any) => {
+  //       console.log('Error: ' + error);
+  //       console.log('List complete'); // Log on error
+  //     },
+  //     complete: () => {
+  //       // You can omit this if you are logging in next and error
+  //     }
+  //   });
+  // }
 
 
 
   updateGranStateToProduction(){
-    this.granService.updateGranStateToProduction(this.storedObject.id,this.storedObject.string,this.granId).subscribe({
+    this.granService.updateGranStateToProduction(this.storedObject.id,this.storedObject.string,this.objectToPrint.granId).subscribe({
       next: (response: any) => {
-        console.log('updateGranBoolField1 ',response);
-        console.log('updateGranBoolField1 result: ',response);
+        console.log('updateGranStateToProduction ',response);
+        console.log('updateGranStateToProduction result: ',response.result);
+        //window.location.reload();
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -572,7 +574,7 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
         console.log('addSaleOrderLine: ',response.result);
         //console.log('addSaleOrderLine response mili2: ',response.result);
         //registrar detalleDraft
-        this.getGranWhereStateTags();
+        this.getDraftsBelongToThisGran(this.objectToPrint.granId);
         //this.clearUi();
         //this.modelA = response.result;
       },
@@ -857,6 +859,24 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     if(this.storedObject.id>0,this.storedObject.string.length>0){
     }else{
       this.router.navigateByUrl('/login');
+    }
+    this.setSession2();
+  }
+
+  setSession2(){
+    const objectToPrint = localStorage.getItem('objectToPrint');
+    if (objectToPrint) {
+      try {
+        this.objectToPrint = JSON.parse(objectToPrint);
+        console.log('objectToPrint: ', this.objectToPrint);
+        this.getDraftsBelongToThisGran(this.objectToPrint.granId);
+
+      } catch (error) {
+        console.error('Error parsing objectToPrint:', error);
+        //this.objectToPrint = ; // Set to an empty object if parsing fails
+      }
+    } else {
+      //this.objectToPrint = {}; // Initialize as empty if not found
     }
   }
 
