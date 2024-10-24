@@ -26,15 +26,18 @@
             </ion-button>
           </ion-buttons>
         </ion-item>
-        <ion-row style="border:solid 1px #d5d5d5;text-align: center;">
+        <ion-row style="border:solid 1px #d5d5d5;text-align: center;" *ngFor="let gran of grandList">
           <ion-col size="1" style="border:solid 1px #d5d5d5;">
             <span>1</span>
           </ion-col>
-          <ion-col size="10" style="border:solid 1px #d5d5d5;">
-            <span>gran id</span>
+          <ion-col size="8" style="border:solid 1px #d5d5d5;">
+            <span>{{gran.create_date}}</span>
+          </ion-col>
+          <ion-col size="2" style="border:solid 1px #d5d5d5;">
+            <span>{{gran.id}}</span>
           </ion-col>
           <ion-col size="1" style="cursor:pointer;border:solid 1px #d5d5d5;">
-            <span><ion-icon name="expand-outline"></ion-icon></span>
+            <span (click)="navigateToTags()"><ion-icon name="expand-outline"></ion-icon></span>
           </ion-col>
         </ion-row>
       </ion-col>  

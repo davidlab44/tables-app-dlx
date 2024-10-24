@@ -28,9 +28,11 @@ import { ObjectToPrint } from '../../interfaces/object-to-print';
 })
 export class PickPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave {
 
-
   showSearchbar=false;
   ios=false;
+
+  storedObject:any;
+  grandList:any[]=[]
 
   constructor(public confData: ConferenceData,
     private opportunityService: OpportunityService,
@@ -54,7 +56,69 @@ export class PickPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   }
 
   ionViewDidEnter() {
-    //this.setSesion();
+    this.setSesion();
   }
+
+  setSesion(){
+    const storedObject = localStorage.getItem('myObjectKey');
+    if (storedObject) {
+      const myObject = JSON.parse(storedObject);
+      //console.log(myObject);
+      this.storedObject=myObject;
+      //console.log('stored Object',this.storedObject)
+    }
+    if(this.storedObject.id>0,this.storedObject.string.length>0){
+      this.getGranWhereStateTags();
+    }else{
+      this.router.navigateByUrl('/login');
+    }
+  }
+
+  getGranWhereStateTags(){
+    this.granService.get_records_where_state_tags(this.storedObject.id,this.storedObject.string).subscribe({
+     next: (response: any) => {
+        this.grandList = response.result;
+        //console.log('List complete',this.grandList); // Log on successful response
+        // if(this.grandList.length>0){
+        //   let idGrant=0
+        //   this.grandList.forEach((item, index) => {
+        //     idGrant=item.id
+        //   });
+        //   this.getDraftsBelongToThisGran(idGrant);
+        // }else{
+        //   console.log('cannot find any gran-list => creating one!');
+        //   alert('no hay ordenes para etiquetado');
+        //   //this.createGran();
+        // }
+      },
+      error: (error: any) => {
+        console.log('Error: ' + error);
+        console.log('List complete'); // Log on error
+      },
+      complete: () => {
+        // You can omit this if you are logging in next and error
+      }
+    });
+  }
+
+  navigateToTags(){
+    this.router.navigateByUrl('/app/tabs/tags');
+  }
+
+  // getGransStateTag(){
+  //   //console.log('stroredObject es: ',this.storedObject)
+  //   this.saleOrderService.getDraftByID(this.storedObject.id,this.storedObject.string,Number(localStorage.getItem('draftId'))).subscribe({
+  //     next: (response: any) => {
+  //       this.gran=response.result;
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       console.log('modelA complete');
+  //     }
+  //   });
+  // }
 
 }

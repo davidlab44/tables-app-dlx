@@ -67,6 +67,24 @@ const routes: Routes = [
         ]
       },
       {
+        path: 'prod',
+        children: [
+          {
+            path: '',
+            loadChildren: () => import('../prod/prod.module').then(m => m.ProdModule)
+          }
+        ]
+      },
+      {
+        path: 'production',
+        children: [
+          {
+            path: '',
+            loadChildren: () => import('../production/production.module').then(m => m.ProductionModule)
+          }
+        ]
+      },
+      {
         path: 'about',
         children: [
           {

@@ -1,0 +1,46 @@
+
+
+
+        
+        
+<ion-content fullscreen="true">
+  <ion-grid fixed>
+    <ion-row style=" padding: 0;">
+      <ion-col size="2">
+        
+      </ion-col> 
+      <ion-col size="8">
+        <br>
+        <ion-item style="margin-top:-10px;">
+          <ion-title style="font-size:11px;">Filtrar</ion-title>
+          <ion-searchbar *ngIf="showSearchbar" showCancelButton="always" (keyup)="filterProducts($event)" (ionCancel)="showSearchbar = false" placeholder="Search"></ion-searchbar>
+          <ion-buttons slot="end">
+            <ion-button *ngIf="!ios && !showSearchbar" (click)="showSearchbar = true">
+              <ion-icon slot="icon-only" name="search"></ion-icon>
+            </ion-button>
+            <ion-button *ngIf="!showSearchbar" (click)="presentFilter()">
+              <span *ngIf="ios">Filter</span>
+              <span *ngIf="!ios">
+                <ion-icon slot="icon-only" name="options"></ion-icon>
+              </span>
+            </ion-button>
+          </ion-buttons>
+        </ion-item>
+        <ion-row style="border:solid 1px #d5d5d5;text-align: center;" *ngFor="let gran of grandList">
+          <ion-col size="1" style="border:solid 1px #d5d5d5;">
+            <span>1</span>
+          </ion-col>
+          <ion-col size="8" style="border:solid 1px #d5d5d5;">
+            <span>{{gran.create_date}}</span>
+          </ion-col>
+          <ion-col size="2" style="border:solid 1px #d5d5d5;">
+            <span>{{gran.id}}</span>
+          </ion-col>
+          <ion-col size="1" style="cursor:pointer;border:solid 1px #d5d5d5;">
+            <span (click)="navigateToTags()"><ion-icon name="expand-outline"></ion-icon></span>
+          </ion-col>
+        </ion-row>
+      </ion-col>  
+    </ion-row>
+  </ion-grid>
+</ion-content>
