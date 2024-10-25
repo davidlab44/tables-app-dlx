@@ -128,8 +128,11 @@ export class MrpBomService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
-
-  public createMrpBomConTodosLosJuguetes2(number:number,string:string,producTmpltId:number,cant:number,mrpBomLinesMadre: any,draft:SaleOrderDraft,temperaturaCaliente:string,temperaturaFria:string,observaciones:string,presentacion:any,vehiculo:any,via:any,tinfusion,mg:any,ml:any,ui:any): Observable<any> {
+  public createMrpBomConTodosLosJuguetes2(number:number,string:string,productId:number,
+    producTmpltId:number,cant:number,mrpBomLinesMadre: any,draft:SaleOrderDraft,
+    temperaturaCaliente:string,temperaturaFria:string,observaciones:string,
+    presentacion:any,vehiculo:any,via:any,tinfusion:any,
+    mg:any,ml:any,ui:any): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
@@ -144,6 +147,7 @@ export class MrpBomService {
           "create",         
           [
             {
+              "product_id": productId,          
               "product_tmpl_id": producTmpltId,          
               "product_qty": cant,            
               "type": "normal",              
@@ -172,8 +176,6 @@ export class MrpBomService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
-
-
   public getMrpBoms(number:number,string:string): Observable<any> {
     const body = {
       jsonrpc: "2.0",
@@ -197,7 +199,7 @@ export class MrpBomService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
-  public updateMrpBom(number:number,string:string,mrpBomId:number, cant:number, arrayIdsLineasQueSeVanAModificar:any,mrpBomLinesMadre: any): Observable<any> {
+  public updateMrpBomWrongDatabaseNotWorking(number:number,string:string,mrpBomId:number, cant:number, arrayIdsLineasQueSeVanAModificar:any,mrpBomLinesMadre: any): Observable<any> {
     // const body = {
     //   "jsonrpc": "2.0",
     //   "method": "call",

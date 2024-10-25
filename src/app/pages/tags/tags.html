@@ -52,24 +52,25 @@
               <ion-item style="font-size:11px;">
                 <ion-grid>
                   <ion-row>
-                    <ion-col size="2">
-                      <!-- <ion-select name="baseName" placeholder="Cant." (ionChange)="fillCantidad($event)" style="font-size: 11px;">
-                        <ion-select-option *ngFor="let bnc of baseNameCants" [value]="bnc.id">
-                            {{ bnc.name }}
-                        </ion-select-option>
-                      </ion-select> -->
-                      <ion-select name="baseName" placeholder="Cant." (ionChange)="fillCantidad($event)" [(ngModel)]="selectedProductCantidad" style="font-size: 11px;" interface="popover">
+                    <ion-col size="12">
+                      <ion-select name="baseName" placeholder="Cantidad" (ionChange)="fillCantidad($event)" [(ngModel)]="selectedProductCantidad" style="font-size: 11px;" interface="popover">
                         <ion-select-option *ngFor="let bnc of baseNameCants" [value]="bnc.id">{{ bnc.name }}</ion-select-option>
                       </ion-select>
                     </ion-col>
-                    <ion-col size="5">
-                                            
+                  </ion-row>
+                </ion-grid>
+              </ion-item>
+
+              <ion-item style="font-size:11px;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="6">              
                       <ion-select name="presentacion" placeholder="Presentación" (ionChange)="setMrpBomLinePresentacion($event, 265)" [(ngModel)]="objectToPrint.mrpBomLinePresentacion.str_field_5" style="font-size: 11px;" interface="popover">
                         <ion-select-option *ngFor="let pres of presentaciones" [value]="pres">{{ pres.name }}</ion-select-option>
                       </ion-select>
                       <label for="presentacion">{{objectToPrint.mrpBomLinePresentacion.str_field_5}}</label>
                     </ion-col>
-                    <ion-col size="5">
+                    <ion-col size="6">
                       <ion-select name="via" placeholder="V. administración" (ionChange)="setMrpBomLineVia($event, 266)" [(ngModel)]="objectToPrint.mrpBomLineVia.str_field_5" style="font-size: 11px;" interface="popover">
                         <ion-select-option *ngFor="let via of vias" [value]="via">{{ via.name }}</ion-select-option>
                       </ion-select>
@@ -82,14 +83,23 @@
               <ion-item style="font-size:11px;">
                 <ion-grid>
                   <ion-row>
-                    <ion-col size="5">
+                    <ion-col size="12">              
                       <ion-select name="vehiculo" placeholder="Vehiculo" (ionChange)="setMrpBomLineVehiculo($event, 267)" [(ngModel)]="objectToPrint.mrpBomLineVehiculo.str_field_5" style="font-size: 11px;" interface="popover">
                         <ion-select-option *ngFor="let vehiculo of vehiculos" [value]="vehiculo">{{ vehiculo.name }}</ion-select-option>
                       </ion-select>
                       <label for="vehiculo" style="font-size:8px;">{{objectToPrint.mrpBomLineVehiculo.str_field_5}}</label>
                     </ion-col>
-                    <ion-col size="7">
-                      <ion-label position="floating">Tiempo de infusión (horas) {{objectToPrint.mrpBomLineTinfusion.product_qty}}</ion-label>
+                  </ion-row>
+                </ion-grid>
+              </ion-item>
+
+
+
+              <ion-item style="font-size:11px; border:solid 1px #d5d5d5;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="12">
+                      <ion-label>Tiempo de infusión (horas)</ion-label>
                       <ion-input 
                         type="text" 
                         [(ngModel)]="objectToPrint.mrpBomLineTinfusion.product_qty" 
@@ -103,7 +113,27 @@
                     </ion-col>
                   </ion-row>
                 </ion-grid>
-              </ion-item>
+              </ion-item>              
+
+              <!-- <ion-item style="font-size:11px;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="7">
+                      <ion-label position="floating">Tiempo de infusión (horas)</ion-label>
+                      <ion-input 
+                        type="text" 
+                        [(ngModel)]="objectToPrint.mrpBomLineTinfusion.product_qty" 
+                        name="numeroinfusion"
+                        required 
+                        (ionInput)="validateifInfusionIsNumber($event)">
+                      </ion-input>
+                      <ion-text color="danger" *ngIf="!isTinfusionValid">
+                        Solo se permiten números enteros. {{numeroinfusion}}
+                      </ion-text>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-item> -->
               
               <ion-item style="font-size:11px; border:solid 1px #d5d5d5;">
                 <ion-grid>
@@ -244,7 +274,7 @@
                 </table>
                 <ion-row *ngFor="let sol of serverSaleOrderLineList; let i = index">
                   <!-- <pre>{{sol | json}}</pre> -->
-                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;" size="1">{{i}}</ion-col>
+                  <ion-col *ngIf="sol.order_id[0]==dr.id" style="font-size:8px;" size="1">{{i+1}}</ion-col>
                   <ion-col 
                     *ngIf="sol.order_id[0] == dr.id" 
                     style="font-size:8px; cursor:pointer;" 

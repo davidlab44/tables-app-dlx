@@ -385,8 +385,12 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   selectedProductCantidad:number=0;
 
   fillCantidad(event) {
-    console.log('cantidad ', event.detail.value)
-    this.selectedProductCantidad=event.detail.value;
+    if(this.objectToPrint.mrpBom.id>1){
+      console.log('cantidad ', event.detail.value)
+      this.selectedProductCantidad=event.detail.value;
+    }else{
+      alert("No se ha seleccionado ningun producto")
+    }
   }
 
 
@@ -681,6 +685,10 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
   currentClickedId: number | null = null;
   editBomMode(gran_id:number,draft:SaleOrderDraft,sol:any,event: Event){
     //this.clearUi();
+    if(draft.id<1 || sol.id<1){
+      alert('no se ha seleccionado ningun producto')
+      return
+    }
     console.log('editBomMode draftx: ',draft)
     console.log('editBomMode solx: ',sol)
     this.currentClickedId = sol.id;
@@ -808,7 +816,10 @@ export class TagsPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
       return
     if(this.objectToPrint.mrpBomLinePresentacion.str_field_5.length<1)
       return
-    this.mrpBomService.createMrpBomConTodosLosJuguetes2(this.storedObject.id,this.storedObject.string,this.objectToPrint.sol.product_id[0],this.selectedProductCantidad,this.mrpBomLinesMadre,this.objectToPrint.draft,this.objectToPrint.mrpBom.str_field_1,this.objectToPrint.mrpBom.str_field_2,this.objectToPrint.mrpBom.str_field_3,
+    this.mrpBomService.createMrpBomConTodosLosJuguetes2(this.storedObject.id,this.storedObject.string,
+      this.objectToPrint.mrpBom.product_id[0],this.objectToPrint.mrpBom.product_tmpl_id[0],
+      this.selectedProductCantidad,this.mrpBomLinesMadre,this.objectToPrint.draft,
+      this.objectToPrint.mrpBom.str_field_1,this.objectToPrint.mrpBom.str_field_2,this.objectToPrint.mrpBom.str_field_3,
       this.objectToPrint.mrpBomLinePresentacion,this.objectToPrint.mrpBomLineVehiculo,this.objectToPrint.mrpBomLineVia,this.objectToPrint.mrpBomLineTinfusion,
       this.objectToPrint.mrpBomLineConcentracionMg,this.objectToPrint.mrpBomLineConcentracionMl,this.objectToPrint.mrpBomLineConcentracionUi
       ).subscribe({

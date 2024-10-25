@@ -176,10 +176,10 @@ export class PickPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave
     private mrpBomService:MrpBomService,
     private granService:GranService) {}
   ionViewWillLeave(): void {
-    throw new Error('Method not implemented.');
+    //throw new Error('Method not implemented.');
   }
   ionViewWillEnter(): void {
-    throw new Error('Method not implemented.');
+    //throw new Error('Method not implemented.');
   }
 
   //selectedValue: number | undefined;

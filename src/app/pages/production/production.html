@@ -40,17 +40,25 @@
                     {{sol.product_id[1]}}
                   </ion-col>
                   <ion-row >
-                    <ion-col >
+                    <!-- <ion-col >
                       <h3>sol</h3>
                       <pre>{{serverSaleOrderLineList | json}}</pre>
                       <h3>boms</h3>
                       <pre>{{serverMrpBomList | json}}</pre>
                         <span>quemado</span>
-                    </ion-col>
+                    </ion-col> -->
                   </ion-row>
                   <ion-row *ngFor="let mrpBom of serverMrpBomList; let i = index">
                     <ion-col *ngIf="sol.product_id[0]==mrpBom.product_id[0]">
                         <span>{{mrpBom.id}} hay una</span>
+
+                        <ion-row *ngFor="let line of serverMrpBomLineList; let i = index">
+                          <ion-col size="12">
+                            <span>{{line.id}}</span>
+                            <span *ngIf="mrpBom.id==line.bom_id[0]">{{line.id}}</span>
+                            <span *ngIf="mrpBom.id==line.bom_id[0]">{{line.product_id[1]}}</span>
+                          </ion-col>
+                        </ion-row>
                     </ion-col>
                   </ion-row>
                 </ion-row>

@@ -424,7 +424,6 @@ export class ProductionPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWil
   // }
 
 
-
   updateGranStateToProduction(){
     this.granService.updateGranStateToProduction(this.storedObject.id,this.storedObject.string,this.granId).subscribe({
       next: (response: any) => {
@@ -741,88 +740,88 @@ export class ProductionPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWil
 
   visibilityButtonPrint:boolean=false;
 
-  updateBomHelper(){
-    //en vez de editar /put lo que hago es eliminar la bom vieja y su lineas y crear una nueva, es mas eficiente y menos riesgoso
-    if(!this.storedObject.id)
-      return
-    if(!this.storedObject.string)
-      return
-    if(this.objectToPrint.mrpBom.id>1){
-      this.mrpBomService.deleteMrpBom(this.storedObject.id,this.storedObject.string,this.objectToPrint.mrpBom.id).subscribe({
-        next: (response: any) => {
-          console.log('deleteMrpBom : ',response.result);
-          if(response.result==true){
-            this.updateCreateMrpBomHelper();
-          }
-        },
-        error: (error: any) => {
-          alert('Error: ' + error);
-          console.log('Error: ' + error);
-        },
-        complete: () => {
-          //console.log('getDrafts complete');
-        }
-      });
-    }else{
-      this.updateCreateMrpBomHelper();
-    }
+  // updateBomHelper(){
+  //   //en vez de editar /put lo que hago es eliminar la bom vieja y su lineas y crear una nueva, es mas eficiente y menos riesgoso
+  //   if(!this.storedObject.id)
+  //     return
+  //   if(!this.storedObject.string)
+  //     return
+  //   if(this.objectToPrint.mrpBom.id>1){
+  //     this.mrpBomService.deleteMrpBom(this.storedObject.id,this.storedObject.string,this.objectToPrint.mrpBom.id).subscribe({
+  //       next: (response: any) => {
+  //         console.log('deleteMrpBom : ',response.result);
+  //         if(response.result==true){
+  //           this.updateCreateMrpBomHelper();
+  //         }
+  //       },
+  //       error: (error: any) => {
+  //         alert('Error: ' + error);
+  //         console.log('Error: ' + error);
+  //       },
+  //       complete: () => {
+  //         //console.log('getDrafts complete');
+  //       }
+  //     });
+  //   }else{
+  //     this.updateCreateMrpBomHelper();
+  //   }
 
-  }
+  // }
 
-  updateCreateMrpBomHelper(){
-    this.setConcentracionMg(272,this.concentracionMg.product_qty,2);
-    this.setConcentracionMl(273,this.concentracionMl.product_qty,6);
-    this.setConcentracionUi(274,this.concentracionVf.product_qty,13);
-    this.setMrpBomLineTinfusion(264,this.objectToPrint.mrpBomLineTinfusion.product_qty,9);
-    const productId=this.objectToPrint.sol.product_id[0];
-    if(this.objectToPrint.sol.product_id[0]>0){
-      if(this.selectedProductCantidad==0){
-        alert('no se ha seleccionado ningun medicamento2')
-        return
-      }
-      this.updateCreateMrpBom();
-    }else{
-      alert('no se ha seleccionado ningun medicamento2')
-    }
-  }
+  // updateCreateMrpBomHelper(){
+  //   this.setConcentracionMg(272,this.concentracionMg.product_qty,2);
+  //   this.setConcentracionMl(273,this.concentracionMl.product_qty,6);
+  //   this.setConcentracionUi(274,this.concentracionVf.product_qty,13);
+  //   this.setMrpBomLineTinfusion(264,this.objectToPrint.mrpBomLineTinfusion.product_qty,9);
+  //   const productId=this.objectToPrint.sol.product_id[0];
+  //   if(this.objectToPrint.sol.product_id[0]>0){
+  //     if(this.selectedProductCantidad==0){
+  //       alert('no se ha seleccionado ningun medicamento2')
+  //       return
+  //     }
+  //     this.updateCreateMrpBom();
+  //   }else{
+  //     alert('no se ha seleccionado ningun medicamento2')
+  //   }
+  // }
 
-  updateCreateMrpBom(){
-    if(this.objectToPrint.sol.product_id[0]<1)
-      return
-    if(this.selectedProductCantidad<1)
-      return
-    if(this.objectToPrint.draft.id<1)
-      return
-    if(this.objectToPrint.mrpBom.str_field_1.length<1)
-      return
-    if(this.objectToPrint.mrpBom.str_field_2.length<1)
-      return
-    if(this.objectToPrint.mrpBom.str_field_3.length<1)
-      return
-    if(this.objectToPrint.mrpBomLinePresentacion.product_id<1)
-      return
-    if(this.objectToPrint.mrpBomLinePresentacion.product_uom_id<1)
-      return
-    if(this.objectToPrint.mrpBomLinePresentacion.str_field_5.length<1)
-      return
-    this.mrpBomService.createMrpBomConTodosLosJuguetes2(this.storedObject.id,this.storedObject.string,this.objectToPrint.sol.product_id[0],this.selectedProductCantidad,this.mrpBomLinesMadre,this.objectToPrint.draft,this.objectToPrint.mrpBom.str_field_1,this.objectToPrint.mrpBom.str_field_2,this.objectToPrint.mrpBom.str_field_3,
-      this.objectToPrint.mrpBomLinePresentacion,this.objectToPrint.mrpBomLineVehiculo,this.objectToPrint.mrpBomLineVia,this.objectToPrint.mrpBomLineTinfusion,
-      this.objectToPrint.mrpBomLineConcentracionMg,this.objectToPrint.mrpBomLineConcentracionMl,this.objectToPrint.mrpBomLineConcentracionUi
-      ).subscribe({
-      next: (response: any) => {
-        console.log('peticion, createMrpBom response: ',response.result);
-        console.log('peticion, createMrpBom response: ',response.result);
-        window.location.reload();
-      },
-      error: (error: any) => {
-        console.log('Error: ' + error);
-        alert('no se pudo editar mrpBom')
-      },
-      complete: () => {
-        //console.log('createMrpBom complete');
-      }
-    });
-  }
+  // updateCreateMrpBom(){
+  //   if(this.objectToPrint.sol.product_id[0]<1)
+  //     return
+  //   if(this.selectedProductCantidad<1)
+  //     return
+  //   if(this.objectToPrint.draft.id<1)
+  //     return
+  //   if(this.objectToPrint.mrpBom.str_field_1.length<1)
+  //     return
+  //   if(this.objectToPrint.mrpBom.str_field_2.length<1)
+  //     return
+  //   if(this.objectToPrint.mrpBom.str_field_3.length<1)
+  //     return
+  //   if(this.objectToPrint.mrpBomLinePresentacion.product_id<1)
+  //     return
+  //   if(this.objectToPrint.mrpBomLinePresentacion.product_uom_id<1)
+  //     return
+  //   if(this.objectToPrint.mrpBomLinePresentacion.str_field_5.length<1)
+  //     return
+  //   this.mrpBomService.createMrpBomConTodosLosJuguetes2(this.storedObject.id,this.storedObject.string,this.objectToPrint.sol.product_id[0],this.selectedProductCantidad,this.mrpBomLinesMadre,this.objectToPrint.draft,this.objectToPrint.mrpBom.str_field_1,this.objectToPrint.mrpBom.str_field_2,this.objectToPrint.mrpBom.str_field_3,
+  //     this.objectToPrint.mrpBomLinePresentacion,this.objectToPrint.mrpBomLineVehiculo,this.objectToPrint.mrpBomLineVia,this.objectToPrint.mrpBomLineTinfusion,
+  //     this.objectToPrint.mrpBomLineConcentracionMg,this.objectToPrint.mrpBomLineConcentracionMl,this.objectToPrint.mrpBomLineConcentracionUi
+  //     ).subscribe({
+  //     next: (response: any) => {
+  //       console.log('peticion, createMrpBom response: ',response.result);
+  //       console.log('peticion, createMrpBom response: ',response.result);
+  //       window.location.reload();
+  //     },
+  //     error: (error: any) => {
+  //       console.log('Error: ' + error);
+  //       alert('no se pudo editar mrpBom')
+  //     },
+  //     complete: () => {
+  //       //console.log('createMrpBom complete');
+  //     }
+  //   });
+  // }
 
   buildObjectToPrint(){
     this.objectToPrint.cantidad=this.selectedProductCantidad;
