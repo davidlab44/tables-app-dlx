@@ -27,9 +27,9 @@
   </ion-toolbar>
   <ion-toolbar *ngIf="!ios">
     <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
-      <!-- <ion-segment-button value="all">
+      <ion-segment-button value="all">
         Comandas ({{drafts.length}})
-      </ion-segment-button> -->
+      </ion-segment-button>
     </ion-segment>
   </ion-toolbar>
   <ion-toolbar *ngIf="ios">
@@ -76,7 +76,7 @@
                         <div *ngFor="let serverSaleOrderLine of modifiedServerSaleOrderLineList">
                           <div *ngIf="serverSaleOrderLine.order_id[0]==draft.id">
                             <div *ngIf="!serverSaleOrderLine.isBar">
-                              <span>{{serverSaleOrderLine.order_id[0]}}</span> &nbsp;&nbsp;
+                              <span><b>{{serverSaleOrderLine.order_id[0]}}</b></span> &nbsp;&nbsp;
                               <span>{{serverSaleOrderLine.product_id[1]}}</span>
                             </div>
                           </div>
@@ -92,12 +92,6 @@
                           </div>
                         </div>
                       </ion-col>
-                      <!-- <ion-col size="6">
-                        <div *ngFor="let serverSaleOrderLine of serverSaleOrderLineList">
-                          <span>{{serverSaleOrderLine.product_id[0]}}</span> &nbsp;&nbsp;
-                          <span>{{serverSaleOrderLine.product_id[1]}}</span>
-                        </div>
-                      </ion-col> -->
                     </ion-row>
                   </div>
                   <ion-item-options>
@@ -112,142 +106,7 @@
               </ion-item-group>
             </ion-list>
           </ion-col>
-          
         </ion-row>
       </ion-grid>
   </ion-item>
 </ion-content>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- <ion-col size="6">
-            <ion-item>
-              <form (ngSubmit)="publicarOportunidad()">
-                <ion-item>
-                  <ion-label>select no borrar</ion-label>
-                  <ion-select [(ngModel)]="oportunidad.categoria" name="categoria" placeholder="Seleccionar categoría">
-                    <ion-select-option *ngFor="let option of categoriaOptions" [value]="option">{{option}}</ion-select-option>
-                  </ion-select>
-                </ion-item>
-                <ion-item>
-                  <ion-label>boolean no borrar</ion-label>
-                  <ion-checkbox [(ngModel)]="oportunidad.servicioDomicilio" name="servicioDomicilio"></ion-checkbox>
-                </ion-item>
-                <ion-item>
-                  <ion-label>Cama </ion-label>
-                  <ion-select [(ngModel)]="oportunidad.horaServicio" name="horaServicio" placeholder="Seleccionar hora">
-                    <ion-select-option value="10">8 am</ion-select-option>
-                    <ion-select-option value="10">9 am</ion-select-option>
-                    <ion-select-option value="10">10 am</ion-select-option>
-                    <ion-select-option value="10">11 am</ion-select-option>
-                    <ion-select-option value="10">12 mediodia</ion-select-option>
-                    <ion-select-option value="10">1 pm</ion-select-option>
-                    <ion-select-option value="14">2 pm</ion-select-option>
-                    <ion-select-option value="15">3 pm</ion-select-option>
-                    <ion-select-option value="16">4 pm</ion-select-option>
-                    <ion-select-option value="17">5 pm</ion-select-option>
-                    <ion-select-option value="18">6 pm</ion-select-option>
-                    <ion-select-option value="ahora mismo">Ahora mismo</ion-select-option>
-                  </ion-select>
-                </ion-item>
-                <ion-item>
-                  <ion-label position="floating">Observaciones (max 140 caracteres)</ion-label>
-                  <ion-textarea [(ngModel)]="oportunidad.observaciones" name="observaciones" maxlength="140"></ion-textarea>
-                </ion-item>
-                <br>
-                <br>
-                <ion-button expand="block" type="submit">Agregar al pedido</ion-button>
-              </form>
-            </ion-item>
-          </ion-col> -->
-
-
-
-
-
-
-  <!-- <ng-template #loggedOut>
-    <ion-item>
-      <form (ngSubmit)="publicarOportunidad()">
-        <ion-item>
-          <ion-label>Categoría</ion-label>
-          <ion-select [(ngModel)]="oportunidad.categoria" name="categoria" placeholder="Seleccionar categoría">
-            <ion-select-option *ngFor="let option of categoriaOptions" [value]="option">{{option}}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>¿Servicio a domicilio?</ion-label>
-          <ion-checkbox [(ngModel)]="oportunidad.servicioDomicilio" name="servicioDomicilio"></ion-checkbox>
-        </ion-item>
-        <ion-item>
-          <ion-label>Hora del servicio</ion-label>
-          <ion-select [(ngModel)]="oportunidad.horaServicio" name="horaServicio" placeholder="Seleccionar hora">
-            <ion-select-option value="10">8 am</ion-select-option>
-            <ion-select-option value="10">9 am</ion-select-option>
-            <ion-select-option value="10">10 am</ion-select-option>
-            <ion-select-option value="10">11 am</ion-select-option>
-            <ion-select-option value="10">12 mediodia</ion-select-option>
-            <ion-select-option value="10">1 pm</ion-select-option>
-            <ion-select-option value="14">2 pm</ion-select-option>
-            <ion-select-option value="15">3 pm</ion-select-option>
-            <ion-select-option value="16">4 pm</ion-select-option>
-            <ion-select-option value="17">5 pm</ion-select-option>
-            <ion-select-option value="18">6 pm</ion-select-option>
-            <ion-select-option value="ahora mismo">Ahora mismo</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <div>
-            <ion-button (click)="takePicture()">Tomar Foto</ion-button>
-            <img *ngIf="capturedImage" [src]="capturedImage" />
-          </div>
-        </ion-item>
-        <ion-item>
-          <ion-label>Subir Imagen</ion-label>
-          <input type="file" (change)="onImageSelected($event)" accept="image/jpeg" />
-        </ion-item>
-        <ion-item *ngIf="base64Image">
-          <ion-thumbnail slot="start">
-            <img [src]="getImageUrl(base64Image)" />
-          </ion-thumbnail>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating">Observaciones (max 140 caracteres)</ion-label>
-          <ion-textarea [(ngModel)]="oportunidad.observaciones" name="observaciones" maxlength="140"></ion-textarea>
-        </ion-item>
-        <br>
-        <br>
-        <ion-button expand="block" type="submit">Publicar</ion-button>
-      </form>
-    </ion-item>
-  </ng-template> -->
-  <!-- <ion-fab slot="fixed" vertical="bottom" horizontal="end" #fab>
-    <ion-fab-button>
-      <ion-icon name="share-social"></ion-icon>
-    </ion-fab-button>
-    <ion-fab-list side="top">
-      <ion-fab-button color="vimeo" (click)="openSocial('Youtube', fab, 'https://www.youtube.com/@acdesarrollo8023')">
-        <ion-icon name="logo-youtube"></ion-icon>
-      </ion-fab-button>
-      <ion-fab-button color="instagram" (click)="openSocial('Instagram', fab, 'https://www.instagram.com/acdesarrollo/')">
-        <ion-icon name="logo-instagram"></ion-icon>
-      </ion-fab-button>
-      <ion-fab-button color="twitter" (click)="openSocial('Twitter / X', fab, 'https://x.com/i/flow/login?redirect_after_login=%2Facdesarrollo')">
-        <ion-icon name="logo-twitter"></ion-icon>
-      </ion-fab-button>
-      <ion-fab-button color="facebook" (click)="openSocial('Facebook', fab, 'https://www.facebook.com/ACDesarrollo/')">
-        <ion-icon name="logo-facebook"></ion-icon>
-      </ion-fab-button>
-    </ion-fab-list>
-  </ion-fab> -->
