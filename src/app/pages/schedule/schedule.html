@@ -28,7 +28,7 @@
   <ion-toolbar *ngIf="!ios">
     <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
       <ion-segment-button value="all">
-        Comandas ({{drafts.length}})
+        Comandas {{ff}}
       </ion-segment-button>
     </ion-segment>
   </ion-toolbar>
@@ -76,8 +76,10 @@
                         <div *ngFor="let serverSaleOrderLine of modifiedServerSaleOrderLineList">
                           <div *ngIf="serverSaleOrderLine.order_id[0]==draft.id">
                             <div *ngIf="!serverSaleOrderLine.isBar">
-                              <span><b>{{serverSaleOrderLine.order_id[0]}}</b></span> &nbsp;&nbsp;
-                              <span>{{serverSaleOrderLine.product_id[1]}}</span>
+                              <div>
+                                <span><b>{{serverSaleOrderLine.order_id[0]}}</b></span> &nbsp;&nbsp;
+                                <span>{{serverSaleOrderLine.product_id[1]}}</span>
+                              </div>
                             </div>
                           </div>
                         </div>

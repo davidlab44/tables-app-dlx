@@ -155,7 +155,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
       next: (response: any) => {
         console.log('getDrinks response : ',response);
         this.serverSaleOrderLineList.forEach((pol, indx) => {
-          if(pol.notice==null){
+          if(pol.notice==false){
             this.removeLine(pol.order_id[0],pol.id)
           }
         });

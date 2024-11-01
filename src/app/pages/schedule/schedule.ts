@@ -50,6 +50,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   solicitudesEnviadas:number=0
   capturedImage: string | undefined;
   imagenCapturada:string = ''; 
+  ff=0;
 
   constructor(
     public alertCtrl: AlertController,
@@ -64,6 +65,11 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     private opportunityService: OpportunityService,
     private posOrderLineService:PosOrderService
   ) { }
+
+  // incrementComandasQty(): boolean {
+  //   this.ff++;
+  //   return true; // Para que el ngIf retorne true y muestre el contenido
+  // }
 
   ngOnInit() {
     
@@ -100,6 +106,11 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     }
   }
 
+  retrieveAllData(){
+    this.getDrafts();
+    this.ff=0
+  }
+
   drafts: any[] = [];
 
   getDrafts(){
@@ -108,9 +119,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         this.drafts=response.result;
         console.log('getDrafts ',response);
         this.getSaleOrderLines();
-        //this.getMrpBomLines();
-        //this.getMrpBoms();
-        //this.modelA = response.result;
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -171,6 +179,12 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         });
         
         console.log('modifiedServerSaleOrderLineList: ',this.modifiedServerSaleOrderLineList);
+        //setear la cantidad de comandas (que se mostraran) 
+        this.drafts.forEach((item, indice) => {
+          if(item.lines.length>0){
+            this.ff++
+          }
+        });
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -199,7 +213,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     this.posOrderLineService.updatePosOrderLinesState(this.storedObject.id,this.storedObject.string,draft.lines).subscribe({
       next: (response: any) => {
         console.log('updatePosOrderLinesState response : ',response);
-        this.getDrafts();
+        this.retrieveAllData();
       },
       error: (error: any) => {
         //alert('Error: ' + error);

@@ -25,13 +25,13 @@
         </ion-button>
       </ion-buttons>
     </ion-toolbar>
-    <ion-toolbar *ngIf="!ios">
+    <!-- <ion-toolbar *ngIf="!ios">
       <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
         <ion-segment-button value="all">
-          Comandas ({{drafts.length}})
+          Comandas
         </ion-segment-button>
       </ion-segment>
-    </ion-toolbar>
+    </ion-toolbar> -->
     <ion-toolbar *ngIf="ios">
       <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
         <ion-segment-button>
@@ -76,8 +76,14 @@
                           <div *ngFor="let serverSaleOrderLine of modifiedServerSaleOrderLineList">
                             <div *ngIf="serverSaleOrderLine.order_id[0]==draft.id">
                               <div *ngIf="!serverSaleOrderLine.isBar">
-                                <span><b>{{serverSaleOrderLine.order_id[0]}}</b></span> &nbsp;&nbsp;
-                                <span>{{serverSaleOrderLine.product_id[1]}}</span>
+                                <div *ngIf="serverSaleOrderLine.notice=='sent'" style="color: #949292;">
+                                    <span>{{serverSaleOrderLine.order_id[0]}}</span> &nbsp;&nbsp;
+                                    <span>{{serverSaleOrderLine.product_id[1]}}</span>
+                                </div>
+                                <div *ngIf="!serverSaleOrderLine.notice">
+                                    <span>{{serverSaleOrderLine.order_id[0]}}</span> &nbsp;&nbsp;
+                                    <span>{{serverSaleOrderLine.product_id[1]}}</span>
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -86,8 +92,14 @@
                           <div *ngFor="let serverSaleOrderLine of modifiedServerSaleOrderLineList">
                             <div *ngIf="serverSaleOrderLine.order_id[0]==draft.id">
                               <div *ngIf="serverSaleOrderLine.isBar">
-                                <span>{{serverSaleOrderLine.order_id[0]}}</span> &nbsp;&nbsp;
-                                <span>{{serverSaleOrderLine.product_id[1]}}</span>
+                                <div *ngIf="serverSaleOrderLine.notice=='sent'" style="color: #949292;">
+                                    <span>{{serverSaleOrderLine.order_id[0]}}</span> &nbsp;&nbsp;
+                                    <span>{{serverSaleOrderLine.product_id[1]}}</span>
+                                </div>
+                                <div *ngIf="!serverSaleOrderLine.notice">
+                                    <span>{{serverSaleOrderLine.order_id[0]}}</span> &nbsp;&nbsp;
+                                    <span>{{serverSaleOrderLine.product_id[1]}}</span>
+                                </div>
                               </div>
                             </div>
                           </div>
