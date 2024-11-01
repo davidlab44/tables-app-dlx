@@ -17,11 +17,33 @@ export class LoginService {
           "service": "common",
           "method": "authenticate",
           "args": [
-              "vic",     
+              "restaurants",     
               email, 
               pass,
               {}
           ]
+      },
+      "id": 2
+    };
+    return this.http.post<any>('/jsonrpc', body);
+  }
+
+  public retrieveUserData(id:string,p:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "restaurants",  // Nombre de la base de datos
+          id,        // ID del usuario o token de autenticación
+          p,         // Contraseña o clave del usuario
+          "res.users",  // Modelo
+          "search_read",  // Método
+          [[["id", "=", id]], ["login", "email", "name", "company_id"]], // Campos
+          {}
+        ]
       },
       "id": 2
     };

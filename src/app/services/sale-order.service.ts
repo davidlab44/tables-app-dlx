@@ -38,6 +38,8 @@ export class SaleOrderService {
     return this.http.post<any>(this.API_URL, body);
   }
 
+
+
   public createProduct(productData: ProductData): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
@@ -113,7 +115,7 @@ export class SaleOrderService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-            "vic",
+            "restaurants",
             2,
             "LAfacil123-.-",
             "sale.order",
@@ -270,8 +272,7 @@ export class SaleOrderService {
           "sale.order",
           "search_read",
           [[["state", "=", "draft"]]],
-          {"fields": ["id", "name", "partner_id", "user_id", "note", "amount_total", "order_line",
-          "patient_name", "patient_type_document", "patient_dni", "patient_area" ]}
+          {"fields": ["id", "name", "partner_id", "user_id", "note", "amount_total", "order_line" ]}
         ]
       },
       "id": 1

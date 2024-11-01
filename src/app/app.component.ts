@@ -21,14 +21,9 @@ export class AppComponent implements OnInit {
       icon: 'home'
     },
     {
-      title: 'Orden pedido',
+      title: 'Despachado',
       url: '/app/tabs/speakers',
       icon: 'calendar'
-    },
-    {
-      title: 'Etiquetado',
-      url: '/app/tabs/pick',
-      icon: 'document-text'
     }
   ];
   // appPages = [

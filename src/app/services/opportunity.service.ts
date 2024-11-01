@@ -21,7 +21,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "vic",
+          "restaurants",
           id,
           password,
           "product.product",
@@ -39,6 +39,35 @@ export class OpportunityService {
     return this.http.post<any>(this.API_URL, body);
   }
 
+
+  public getDrinks(id:number,password:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "restaurants",
+          id,
+          password,
+          "product.product",
+          "search_read",
+          [
+            [
+              ["type", "=", "product"],
+              ["pos_categ_ids", "=", 1],
+            ],
+            ["id"]
+          ],
+          {}
+        ]
+      }
+    };
+    return this.http.post<any>(this.API_URL, body);
+  }
+
+
   //traer todos los productos excepto los Util
   //adentro hay un ejemplo de como hacer locontrario, es ecir , traer todas las Util
   public getProductTypeConsumable(id:number,password:string): Observable<any> {
@@ -49,7 +78,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "vic",
+          "restaurants",
           id,
           password,
           "product.product",
@@ -82,7 +111,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "vic",
+          "restaurants",
           id,
           password,
           "product.product",
@@ -126,7 +155,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "vic",
+          "restaurants",
           id,
           password,
           "product.product",
@@ -153,7 +182,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "vic",
+          "restaurants",
           2,
           "LAfacil123-.-",
           "product.product",
@@ -180,7 +209,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "vic",
+          "restaurants",
           2,
           "LAfacil123-.-",
           "product.product",
@@ -207,7 +236,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "vic",
+          "restaurants",
           id,
           password,
           "product.product",
@@ -234,7 +263,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "vic",
+          "restaurants",
           2,
           "LAfacil123-.-",
           "uom.category",
@@ -260,7 +289,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "vic",
+          "restaurants",
           2,
           "LAfacil123-.-",
           "uom.uom",

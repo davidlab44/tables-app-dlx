@@ -8,6 +8,8 @@ import { Opportunity, ProductData } from '../../interfaces/opportunity';
 import { OpportunityService } from '../../services/opportunity.service';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { ViewWillEnter, ViewDidEnter, ViewWillLeave } from '@ionic/angular';
+import { PosOrderService } from '../../services/pos-order.service';
+import { StringDecoder } from 'string_decoder';
 
 @Component({
   selector: 'page-schedule',
@@ -59,84 +61,12 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     public toastCtrl: ToastController,
     public user: UserData,
     public config: Config,
-    private opportunityService: OpportunityService
+    private opportunityService: OpportunityService,
+    private posOrderLineService:PosOrderService
   ) { }
 
-  async takePicture(imageName: string) {
-    const image = await Camera.getPhoto({
-      quality: 90,
-      allowEditing: false,
-      resultType: CameraResultType.Uri,
-      source: CameraSource.Camera
-    });
-
-    const img = new Image();
-    img.src = image.webPath;
-
-    img.onload = async () => {
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-
-      const MAX_DIMENSION = 1920;
-      let width = img.width;
-      let height = img.height;
-
-      if (width > height) {
-        if (width > MAX_DIMENSION) {
-          height *= MAX_DIMENSION / width;
-          width = MAX_DIMENSION;
-        }
-      } else {
-        if (height > MAX_DIMENSION) {
-          width *= MAX_DIMENSION / height;
-          height = MAX_DIMENSION;
-        }
-      }
-
-      canvas.width = width;
-      canvas.height = height;
-
-      ctx.drawImage(img, 0, 0, width, height);
-
-      let resizedImage = canvas.toDataURL('image/jpeg', 0.9);
-      let quality = 0.9;
-
-      while (resizedImage.length > 5000 && quality > 0.1) {
-        quality -= 0.1;
-        resizedImage = canvas.toDataURL('image/jpeg', quality);
-      }
-      this.saveImage(resizedImage, imageName);
-    };
-  }
-
-  resizedImage: string=''
-  imageName: string =''
-  
-  saveImage(resizedImage: string, imageName: string) {
-
-    console.log('Image name:', imageName);
-    console.log('Resized Image:', resizedImage);
-    this.resizedImage=resizedImage
-    this.imageName=imageName
-    console.log('This Image name:', this.imageName);
-    console.log('This Resized Image:', this.resizedImage);
-  }
-
-
   ngOnInit() {
-    //console.log('lifecycle','ngOnInit schedule')
-    //this.setSesion()
-    this.opportunityService.getProducts(2,'LAfacil123-.-').subscribe(
-      (response:any) => {
-        console.log('productos response:', response);
-        this.opportunities=response.result;
-        console.log('productos', this.opportunities);
-      },
-      (error) => {
-        console.error('Login error:', error);
-      }
-    );
-
+    
   }
 
   ionViewWillEnter() {
@@ -145,78 +75,236 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
 
   ionViewDidEnter() {
     this.setSesion();
-    // console.log('ionViewDidEnter');
-    // if(this.s == false){
-    //   alert('fuera!')
-    //   //this.router.navigateByUrl('/login');
-    // }
+    
   }
 
   ionViewWillLeave() {
     console.log('ionViewWillLeave');
-    //this.s=false
-    //localStorage.clear
-    //console.log('local storage cleared');
   }
 
   ngDoCheck() {
     //this.setSesion();
   }
 
-  aplicar(){
-    alert("su solicitud ha sido enviada");
-    this.highlightedOpportunity = {
-      id: 0,
-      name: '',
-      description: '',
-      create_uid:[0,''],
-      categ_id:[0,''],
-      default_code: false,
-      list_price: 0,
-      qty_available: 0,
-      image_1920:false
-    }
-    this.solicitudesEnviadas++
-  }
-
   storedObject:any;
-
   setSesion(){
     const storedObject = localStorage.getItem('myObjectKey');
     if (storedObject) {
       const myObject = JSON.parse(storedObject);
-      
-      console.log(myObject);
+      //console.log(myObject);
       this.storedObject=myObject;
       console.log('stored Object',this.storedObject)
     }
-    
-
-    if(this.storedObject && parseInt(this.storedObject.id, 0)+0 >0){
-      // this.retrievedNumber = parseInt(localStorage.getItem('storedNumber'), 0);
-      // this.retrievedString = localStorage.getItem('storedString');
-      // this.login = localStorage.getItem('login');
-      // this.email = localStorage.getItem('email');
-      // this.name = localStorage.getItem('name');
-      // if(localStorage.getItem('im_hr')=='true'){
-      //   this.im_hr = true;
-      // }else{
-      //   this.im_hr = false;
-      // }
-      // if(localStorage.getItem('have_a_workspace') && localStorage.getItem('have_a_workspace')=='true'){
-      //   this.have_a_workspace = true;
-      // }else{
-      //   this.have_a_workspace = false;
-      // }
+    if(this.storedObject.id>0,this.storedObject.string.length>0){
+      this.getDrafts();
     }else{
-      //alert('no se pudo recuperar local storage    storedNumber = '+storedObject)
       this.router.navigateByUrl('/login');
     }
   }
 
-  highlightThisOpportunity(opportunity:Opportunity){
-    this.highlightedOpportunity =opportunity;
+  // setSesion(){
+  //   const storedObject = localStorage.getItem('myObjectKey');
+  //   if (storedObject) {
+  //     const myObject = JSON.parse(storedObject);
+      
+  //     //console.log(myObject);
+  //     this.storedObject=myObject;
+  //     console.log('stored Object',this.storedObject)
+  //   }
+  //   if(this.storedObject && parseInt(this.storedObject.id, 0)+0 >0){
+  //   }else{
+  //     this.router.navigateByUrl('/login');
+  //   }
+  // }
+
+  drafts: any[] = [];
+
+  getDrafts(){
+    this.posOrderLineService.getDrafts(this.storedObject.id,this.storedObject.string).subscribe({
+      next: (response: any) => {
+        this.drafts=response.result;
+        console.log('getDrafts ',response);
+        this.getSaleOrderLines();
+        //this.getMrpBomLines();
+        //this.getMrpBoms();
+        //this.modelA = response.result;
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        console.log('getDrafts complete');
+      }
+    });
   }
+
+  serverSaleOrderLineList:any[]=[];
+  pendingPosOrders:any[]=[];
+
+  getSaleOrderLines(){
+    this.posOrderLineService.getTodayPosOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
+      next: (response: any) => {
+        this.serverSaleOrderLineList=response.result;
+        console.log('getTodayPosOrderLines response : ',response);
+        this.getDrinks();
+        // response.result.forEach((bomLine, indice) => {
+        //   //console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
+        //   if(bomLine.bom_id[0]==item.id){
+        //   }
+        // });
+        //console.log('getAllSaleOrderLines: ',this.serverSaleOrderLineList);
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('getDrafts complete');
+      }
+    });
+  }
+
+  modifiedServerSaleOrderLineList:any[]=[];
+
+  //drinks: any[] = [];
+  pol:any
+
+  getDrinks(){
+    let elementId1:any
+    this.pol={};
+    this.modifiedServerSaleOrderLineList=[]
+    this.opportunityService.getDrinks(this.storedObject.id,this.storedObject.string).subscribe({
+      next: (response: any) => {
+        //this.serverSaleOrderLineList
+        //this.serverSaleOrderLineList=response.result;
+        console.log('getDrinks response : ',response);
+        const contador=0;
+
+        this.serverSaleOrderLineList.forEach((pol, indx) => {
+          if(pol.notice=='sent'){
+            // this.removeLine(this.drafts[pol.order_id[0]].lines,pol.id)
+            //obtener del objeto drafts el elemento con id 1 o el pol.order_id[0] actual
+            //elementId1 = this.drafts.find(item => item.id === pol.order_id[0]);
+            this.removeLine(pol.order_id[0],pol.id)
+          }
+        });
+      
+
+        //separar bebidas y comidas
+        this.serverSaleOrderLineList.forEach((posOrderLine, ind) => {
+          posOrderLine.isbar=false;
+          response.result.forEach((bebida, indice) => {
+            //console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
+            if(posOrderLine.product_id[0]==bebida.id){
+              posOrderLine.isBar = true;
+            }
+            this.pol=posOrderLine
+            console.log(this.pol)
+          });
+          this.modifiedServerSaleOrderLineList.push(this.pol);
+        });
+        
+        console.log('modifiedServerSaleOrderLineList: ',this.modifiedServerSaleOrderLineList);
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('getDrafts complete');
+      }
+    });
+  }
+  
+  isLinePresent(draftLines: any[], line: any): boolean {
+    return draftLines.some(draftLine => draftLine.id === line.id);
+  }
+
+  // Method to remove a line and return the modified array
+  removeLine(draftId: number, line: any){
+    this.drafts.forEach((draft, index) => {
+      if(draft.id==draftId){
+        draft.lines= draft.lines.filter(draftLine => draftLine.id !== line.id);
+      }
+    });
+  }
+
+  // removeLine(lineId: number): boolean {
+  //   const isPresent = this.drafts.lines.includes(lineId);
+  //   if (isPresent) {
+  //       this.drafts.lines = this.drafts.lines.filter(id => id !== lineId);
+  //   }
+  //   return isPresent;
+  // }
+
+  // isLineIdPresent(lineId: number): boolean {
+  //   return this.drafts.lines.includes(lineId);
+  // }
+
+  updatePosOrderLinesState(draft:any){
+    console.log("draft pasada",draft)
+    this.posOrderLineService.updatePosOrderLinesState(this.storedObject.id,this.storedObject.string,draft.lines).subscribe({
+      next: (response: any) => {
+        console.log('updatePosOrderLinesState response : ',response);
+        this.getDrafts();
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('getDrafts complete');
+      }
+    });
+  }
+
+
+  // updatePosOrderState(draft:any){
+  //   console.log("draft pasada",draft)
+  //   this.posOrderLineService.updatePosOrderState(this.storedObject.id,this.storedObject.string,draft.id).subscribe({
+  //     next: (response: any) => {
+  //       console.log('updatePosOrderLinesState response : ',response);
+        
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       //console.log('getDrafts complete');
+  //     }
+  //   });
+  // }
+
+  
+
+  // drinks: any[] = [];
+
+  // getDrinks(){
+  //   this.opportunityService.getDrinks(this.storedObject.id,this.storedObject.string).subscribe({
+  //     next: (response: any) => {
+  //       // this.drafts=response.result;
+  //       // console.log('getDrinks ',response);
+  //       //this.getSaleOrderLines();
+  //       //this.getMrpBomLines();
+  //       //this.getMrpBoms();
+  //       //this.modelA = response.result;
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       console.log('getDrinks complete');
+  //     }
+  //   });
+  // }
+
+
+  // highlightThisOpportunity(opportunity:Opportunity){
+  //   this.highlightedOpportunity =opportunity;
+  // }
 
   updateSchedule() {
     if (this.scheduleList) {
@@ -229,88 +317,88 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     });
   }
 
-  async presentFilter() {
-    const modal = await this.modalCtrl.create({
-      component: ScheduleFilterPage,
-      presentingElement: this.routerOutlet.nativeEl,
-      componentProps: { excludedTracks: this.excludeTracks }
-    });
-    await modal.present();
+  // async presentFilter() {
+  //   const modal = await this.modalCtrl.create({
+  //     component: ScheduleFilterPage,
+  //     presentingElement: this.routerOutlet.nativeEl,
+  //     componentProps: { excludedTracks: this.excludeTracks }
+  //   });
+  //   await modal.present();
 
-    const { data } = await modal.onWillDismiss();
-    if (data) {
-      this.excludeTracks = data;
-      this.updateSchedule();
-    }
-  }
+  //   const { data } = await modal.onWillDismiss();
+  //   if (data) {
+  //     this.excludeTracks = data;
+  //     this.updateSchedule();
+  //   }
+  // }
 
-  async addFavorite(slidingItem: HTMLIonItemSlidingElement, sessionData: any) {
-    if (this.user.hasFavorite(sessionData.name)) {
-      this.removeFavorite(slidingItem, sessionData, 'already added');
-    } else {
-      this.user.addFavorite(sessionData.name);
+  // async addFavorite(slidingItem: HTMLIonItemSlidingElement, sessionData: any) {
+  //   if (this.user.hasFavorite(sessionData.name)) {
+  //     this.removeFavorite(slidingItem, sessionData, 'already added');
+  //   } else {
+  //     this.user.addFavorite(sessionData.name);
 
-      slidingItem.close();
+  //     slidingItem.close();
 
-      const toast = await this.toastCtrl.create({
-        header: `${sessionData.name} was successfully added.`,
-        duration: 3000,
-        buttons: [{
-          text: 'Close',
-          role: 'cancel'
-        }]
-      });
+  //     const toast = await this.toastCtrl.create({
+  //       header: `${sessionData.name} was successfully added.`,
+  //       duration: 3000,
+  //       buttons: [{
+  //         text: 'Close',
+  //         role: 'cancel'
+  //       }]
+  //     });
 
-      await toast.present();
-    }
+  //     await toast.present();
+  //   }
 
-  }
+  // }
 
-  async removeFavorite(slidingItem: HTMLIonItemSlidingElement, sessionData: any, title: string) {
-    const alert = await this.alertCtrl.create({
-      header: title,
-      message: 'Would you like to remove this product from your favorites?',
-      buttons: [
-        {
-          text: 'Cancel',
-          handler: () => {
-            slidingItem.close();
-          }
-        },
-        {
-          text: 'Remove',
-          handler: () => {
-            this.user.removeFavorite(sessionData.name);
-            this.updateSchedule();
+  // async removeFavorite(slidingItem: HTMLIonItemSlidingElement, sessionData: any, title: string) {
+  //   const alert = await this.alertCtrl.create({
+  //     header: title,
+  //     message: 'Would you like to remove this product from your favorites?',
+  //     buttons: [
+  //       {
+  //         text: 'Cancel',
+  //         handler: () => {
+  //           slidingItem.close();
+  //         }
+  //       },
+  //       {
+  //         text: 'Remove',
+  //         handler: () => {
+  //           this.user.removeFavorite(sessionData.name);
+  //           this.updateSchedule();
 
-            slidingItem.close();
-          }
-        }
-      ]
-    });
-    await alert.present();
-  }
+  //           slidingItem.close();
+  //         }
+  //       }
+  //     ]
+  //   });
+  //   await alert.present();
+  // }
 
-  async openSocial(network: string, fab: HTMLIonFabElement, url: string) {
-    const loading = await this.loadingCtrl.create({
-      message: `Posting to ${network}`,
-      duration: (Math.random() * 1000) + 500
-    });
-    await loading.present();
-    await loading.onWillDismiss();
-    fab.close();
+  // async openSocial(network: string, fab: HTMLIonFabElement, url: string) {
+  //   const loading = await this.loadingCtrl.create({
+  //     message: `Posting to ${network}`,
+  //     duration: (Math.random() * 1000) + 500
+  //   });
+  //   await loading.present();
+  //   await loading.onWillDismiss();
+  //   fab.close();
     
-    window.open(url, '_blank');
-  }
+  //   window.open(url, '_blank');
+  // }
 
-  categoriaOptions: string[] = ['Gastronomía', 'Belleza', 'Maquillaje', 'Peinados', 'Manicure', 'Pedicure', 'Mesa', 'Bar', 'Componente Afro','Hostelería'];
+  // categoriaOptions: string[] = ['Gastronomía', 'Belleza', 'Maquillaje', 'Peinados', 'Manicure', 'Pedicure', 'Mesa', 'Bar', 'Componente Afro','Hostelería'];
   
-  oportunidad = {
-    categoria: '',
-    servicioDomicilio: false,
-    horaServicio: 'ahora mismo',
-    observaciones: ''
-  };
+  // oportunidad = {
+  //   categoria: '',
+  //   servicioDomicilio: false,
+  //   horaServicio: 'ahora mismo',
+  //   observaciones: ''
+  // };
 
   base64Image: string = ''; 
   imageCharCount: number = 0; 
@@ -333,35 +421,35 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     }
   }
 
-  mensaje:string =''
-  publicarOportunidad() {
-    if(this.resizedImage && this.resizedImage.length>5){
-      const extractedBase64 = this.resizedImage.split(',')[1];
-      const oportunidad: ProductData = {
-        "name": "Name",
-        "list_price": 99.99,
-        "type": "consu",                // Product type (e.g., 'consu' for consumable, 'service' for services)
-        "categ_id": [19, 'Manicure'],  
-        "description": "description",
-        "resizedImage": extractedBase64
-      }
-      console.log('object to send:', this.oportunidad);
-      this.opportunityService.createProduct(oportunidad).subscribe(
-        (response:any) => {
-          alert('OPortunidad creada:'+ JSON.stringify(response));
-          this.mensaje=JSON.stringify(response)
-          this.oportunidad.observaciones=''
-          this.oportunidad.servicioDomicilio=false
-          this.oportunidad.categoria='Seleccionar categoria'
-        },
-        (error) => {
-          alert('Error:'+ error);
-        }
-      );
-    }else{
-      alert("no se ha encontrado ninguna foto")
-    }
-  }
+  // mensaje:string =''
+  // publicarOportunidad() {
+  //   if(this.resizedImage && this.resizedImage.length>5){
+  //     const extractedBase64 = this.resizedImage.split(',')[1];
+  //     const oportunidad: ProductData = {
+  //       "name": "Name",
+  //       "list_price": 99.99,
+  //       "type": "consu",                // Product type (e.g., 'consu' for consumable, 'service' for services)
+  //       "categ_id": [19, 'Manicure'],  
+  //       "description": "description",
+  //       "resizedImage": extractedBase64
+  //     }
+  //     console.log('object to send:', this.oportunidad);
+  //     this.opportunityService.createProduct(oportunidad).subscribe(
+  //       (response:any) => {
+  //         alert('OPortunidad creada:'+ JSON.stringify(response));
+  //         this.mensaje=JSON.stringify(response)
+  //         this.oportunidad.observaciones=''
+  //         this.oportunidad.servicioDomicilio=false
+  //         this.oportunidad.categoria='Seleccionar categoria'
+  //       },
+  //       (error) => {
+  //         alert('Error:'+ error);
+  //       }
+  //     );
+  //   }else{
+  //     alert("no se ha encontrado ninguna foto")
+  //   }
+  // }
 
   clearLocalStorage(): void {
     localStorage.clear();

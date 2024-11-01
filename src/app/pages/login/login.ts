@@ -15,7 +15,7 @@ import { environment } from '../../../environments/environment';
   styleUrls: ['./login.scss'],
 })
 export class LoginPage {
-  login: UserOptions = { u: 'clienteinterno@support.io', p: 'password' };
+  login: UserOptions = { u: 'facturaelectronicaintouch@gmail.com', p: 'LAfacil123-.-' };
   submitted = false;
   cleared:boolean=false
   private API_URL = environment.apiHost;
@@ -48,50 +48,111 @@ export class LoginPage {
     //console.log('local storage cleared',localStorage.getItem('im_hr'));
   }
 
+
   onLogin(form: NgForm){
     this.loginService.login(this.login.u,this.login.p).subscribe(
       (response:any) => {
-        // Handle the response here
-        console.log('Login response:', response);
-        if(response.result){
-          if(response.result>0){
-            let nuevoId: number = +response.result;
-            if(nuevoId>0){
-              //this.fetchUserData(response.result)
-              this.fetchUserData(response.result,this.login.p);
-              localStorage.setItem('errno',this.login.p);
-            }
-          }
-        }
+        console.log('login response:', response);
+        this.retrieveData(response.result,this.login.p);
+        //this.opportunities=response.result;
+        //console.log('productos', this.opportunities);
       },
       (error) => {
-        // Handle errors
         console.error('Login error:', error);
       }
     );
   }
 
-  fetchUserData(id: number, p : string): void {
-    const body = {
-      "jsonrpc": "2.0",
-      "method": "call",
-      "params": {
-        "service": "object",
-        "method": "execute_kw",
-        "args": [
-          "vic",  // Nombre de la base de datos
-          id,        // ID del usuario o token de autenticación
-          p,         // Contraseña o clave del usuario
-          "res.users",  // Modelo
-          "search_read",  // Método
-          [[["id", "=", id]], ["login", "email", "name", "company_id"]], // Campos
-          {}
-        ]
+  retrieveData(id:any,p:string){
+    this.loginService.retrieveUserData(id,p).subscribe({
+      next: (response: any) => {
+        console.log('retrieveUserData ',response.result);
+        if (response && response.result[0].login && response.result[0].login.length>0) {
+          response.result[0].string=this.login.p;
+          localStorage.setItem('myObjectKey', JSON.stringify(response.result[0]));          
+          this.router.navigateByUrl('/app/tabs/schedule');
+        } else {
+          console.log('nothing to save in local storage in this response');
+        }
       },
-      "id": 2
-    };
-    const response: any = this.fetchUserData2(body);
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        console.log('getDrafts complete');
+      }
+    });
   }
+
+  // onLogin(form: NgForm){
+  //   const body = {
+  //     "jsonrpc": "2.0",
+  //     "method": "call",
+  //     "params": {
+  //       "service": "object",
+  //       "method": "execute_kw",
+  //       "args": [
+  //         "restaurants",
+  //         2,
+  //         "LAfacil123-.-",
+  //         "sale.order",
+  //         "search_read",
+  //         [
+  //           [["state", "=", "draft"]],  // Domain filter
+  //           ["id", "name", "state"]      // Fields to retrieve
+  //         ]
+  //       ]
+  //     },
+  //     "id": 1
+  //   }
+  //   this.fetchUserData2(body)
+  // }
+
+  // onLogin(form: NgForm){
+  //   this.loginService.login(this.login.u,this.login.p).subscribe(
+  //     (response:any) => {
+  //       // Handle the response here
+  //       console.log('Login response:', response);
+  //       if(response.result){
+  //         if(response.result>0){
+  //           let nuevoId: number = +response.result;
+  //           if(nuevoId>0){
+  //             //this.fetchUserData(response.result)
+  //             this.fetchUserData(response.result,this.login.p);
+  //             localStorage.setItem('errno',this.login.p);
+  //           }
+  //         }
+  //       }
+  //     },
+  //     (error) => {
+  //       // Handle errors
+  //       console.error('Login error:', error);
+  //     }
+  //   );
+  // }
+
+  // fetchUserData(id: number, p : string): void {
+  //   const body = {
+  //     "jsonrpc": "2.0",
+  //     "method": "call",
+  //     "params": {
+  //       "service": "object",
+  //       "method": "execute_kw",
+  //       "args": [
+  //         "restaurants",  // Nombre de la base de datos
+  //         id,        // ID del usuario o token de autenticación
+  //         p,         // Contraseña o clave del usuario
+  //         "res.users",  // Modelo
+  //         "search_read",  // Método
+  //         [[["id", "=", id]], ["login", "email", "name", "company_id"]], // Campos
+  //         {}
+  //       ]
+  //     },
+  //     "id": 2
+  //   };
+  //   const response: any = this.fetchUserData2(body);
+  // }
 
   async fetchUserData2(body: any): Promise<any> {
     try {
@@ -102,14 +163,11 @@ export class LoginPage {
         localStorage.setItem('myObjectKey', JSON.stringify(response.result[0]));          
         this.router.navigateByUrl('/app/tabs/schedule');
       } else {
-        alert('no se pudo iniciar sesión');
         console.log('nothing to save in local storage in this response');
       }
-      return response; // Devuelve la respuesta
+      return response; 
     } catch (error) {
-      // Manejo de errores
-      console.error('Error fetching user data:', error);
-      throw error; // Lanza el error para que el llamador pueda manejarlo
+      throw error;
     }
   }
 
