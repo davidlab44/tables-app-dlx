@@ -37,7 +37,7 @@ export class LoginService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "restaurants",  // Nombre de la base de datos
+          environment.db,  // Nombre de la base de datos
           id,        // ID del usuario o token de autenticación
           p,         // Contraseña o clave del usuario
           "res.users",  // Modelo

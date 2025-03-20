@@ -113,32 +113,6 @@ export class PosOrderService {
   }
 
 
-  // public updatePosOrderState(number:number,string:string,posOrderId: number): Observable<any> {
-  //   const body = {
-  //     "jsonrpc": "2.0",
-  //     "method": "call",
-  //     "params": {
-  //         "service": "object",
-  //         "method": "execute_kw",
-  //         "args": [
-  //             environment.db,   // Replace with your database name
-  //             number,            // Replace with your user ID
-  //             string,            // Replace with your password
-  //             "pos.order",  // Odoo model for pos.order.line
-  //             "write",           // Method to update the record
-  //             [
-  //               posOrderId,      // Replace with the actual IDs returned from the search
-  //                 {
-  //                     "state": "sent" // Update the notice field
-  //                 }
-  //             ]
-  //         ]
-  //     },
-  //     "id": 1
-  //   };
-  //   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-  //   return this.http.post(this.API_URL, body, { headers });
-  // }
 
   
 
