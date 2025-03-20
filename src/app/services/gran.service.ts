@@ -434,7 +434,7 @@ export class GranService {
 //         "service": "object",
 //         "method": "execute_kw",
 //         "args": [
-//           "restaurants",   // Reemplaza con tu base de datos
+//           environment.db,   // Reemplaza con tu base de datos
 //           number,
 //           string, // Reemplaza con tu contraseña
 //           "sale.order", // Modelo de Odoo para cotizaciones

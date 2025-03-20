@@ -21,7 +21,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "restaurants",
+          environment.db,
           id,
           password,
           "product.product",
@@ -48,7 +48,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "restaurants",
+          environment.db,
           id,
           password,
           "product.product",
@@ -78,7 +78,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "restaurants",
+          environment.db,
           id,
           password,
           "product.product",
@@ -111,7 +111,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "restaurants",
+          environment.db,
           id,
           password,
           "product.product",
@@ -155,7 +155,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "restaurants",
+          environment.db,
           id,
           password,
           "product.product",
@@ -182,7 +182,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "restaurants",
+          environment.db,
           2,
           "LAfacil123-.-",
           "product.product",
@@ -209,7 +209,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "restaurants",
+          environment.db,
           2,
           "LAfacil123-.-",
           "product.product",
@@ -236,7 +236,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "restaurants",
+          environment.db,
           id,
           password,
           "product.product",
@@ -263,7 +263,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "restaurants",
+          environment.db,
           2,
           "LAfacil123-.-",
           "uom.category",
@@ -289,7 +289,7 @@ export class OpportunityService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-          "restaurants",
+          environment.db,
           2,
           "LAfacil123-.-",
           "uom.uom",

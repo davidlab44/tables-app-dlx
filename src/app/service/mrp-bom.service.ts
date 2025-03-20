@@ -459,7 +459,7 @@ export class MrpBomService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-              "restaurants",
+              environment.db,
               2,
               "LAfacil123-.-",
               "mrp.bom",

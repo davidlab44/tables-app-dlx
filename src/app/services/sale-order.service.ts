@@ -115,7 +115,7 @@ export class SaleOrderService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-            "restaurants",
+            environment.db,
             2,
             "LAfacil123-.-",
             "sale.order",
