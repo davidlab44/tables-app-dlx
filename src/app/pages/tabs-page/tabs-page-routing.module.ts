@@ -84,6 +84,17 @@ const routes: Routes = [
           }
         ]
       },
+      
+      {
+        path: 'kitchen',
+        children: [
+          {
+            path: '',
+            loadChildren: () => import('../kitchen/kitchen.module').then(m => m.KitchenModule)
+          }
+        ]
+      },
+
       {
         path: 'about',
         children: [
