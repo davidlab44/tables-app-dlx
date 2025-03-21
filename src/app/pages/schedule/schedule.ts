@@ -20,7 +20,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   @ViewChild('scheduleList', { static: true }) scheduleList: IonList;
 
   ios: boolean;
-  patientData: boolean =false;
+  // patientData: boolean =false;
   dayIndex = 0;
   queryText = '';
   segment = 'all';
@@ -36,20 +36,20 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   storedNumber:number =0;
   cid:string='';
   cname:string='';
-  highlightedOpportunity:Opportunity = {
-    id: 0,
-    name: '',
-    description: '',
-    create_uid:[0,''],
-    categ_id:[0,''],
-    default_code: false,
-    list_price: 0,
-    qty_available: 0,
-    image_1920:false
-  }
+  // highlightedOpportunity:Opportunity = {
+  //   id: 0,
+  //   name: '',
+  //   description: '',
+  //   create_uid:[0,''],
+  //   categ_id:[0,''],
+  //   default_code: false,
+  //   list_price: 0,
+  //   qty_available: 0,
+  //   image_1920:false
+  // }
   solicitudesEnviadas:number=0
-  capturedImage: string | undefined;
-  imagenCapturada:string = ''; 
+  // capturedImage: string | undefined;
+  // imagenCapturada:string = ''; 
   ff=0;
 
   constructor(
@@ -66,10 +66,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     private posOrderLineService:PosOrderService
   ) { }
 
-  // incrementComandasQty(): boolean {
-  //   this.ff++;
-  //   return true; // Para que el ngIf retorne true y muestre el contenido
-  // }
 
   ngOnInit() {
     
@@ -121,7 +117,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         this.getSaleOrderLines();
       },
       error: (error: any) => {
-        //alert('Error: ' + error);
         console.log('Error: ' + error);
       },
       complete: () => {
@@ -236,30 +231,34 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     });
   }
 
-  base64Image: string = ''; 
-  imageCharCount: number = 0; 
-  imageCapturadaSize: number = 0;
-
-  getImageUrl(base64Image: string): string {
-    this.imageCapturadaSize = base64Image.length; 
-    return `data:image/jpeg;base64,${base64Image}`;
-  }
-
-  onImageSelected(event: any) {
-    const file = event.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        this.base64Image = e.target.result.split(',')[1];
-        this.imageCharCount = this.base64Image.length;
-      };
-      reader.readAsDataURL(file);
-    }
-  }
-
   clearLocalStorage(): void {
     localStorage.clear();
     console.log('LocalStorage has been cleared.');
   }
   
 }
+
+
+
+
+
+  // base64Image: string = ''; 
+  // imageCharCount: number = 0; 
+  // imageCapturadaSize: number = 0;
+
+  // getImageUrl(base64Image: string): string {
+  //   this.imageCapturadaSize = base64Image.length; 
+  //   return `data:image/jpeg;base64,${base64Image}`;
+  // }
+
+  // onImageSelected(event: any) {
+  //   const file = event.target.files[0];
+  //   if (file) {
+  //     const reader = new FileReader();
+  //     reader.onload = (e: any) => {
+  //       this.base64Image = e.target.result.split(',')[1];
+  //       this.imageCharCount = this.base64Image.length;
+  //     };
+  //     reader.readAsDataURL(file);
+  //   }
+  // }

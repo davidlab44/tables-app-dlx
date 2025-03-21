@@ -56,7 +56,7 @@ export class OpportunityService {
           [
             [
               ["type", "=", "product"],
-              ["pos_categ_ids", "=", 1],
+              // ["pos_categ_ids", "=", 1],
             ],
             ["id"]
           ],
