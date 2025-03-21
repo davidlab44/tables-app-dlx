@@ -203,9 +203,27 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     });
   }
 
-  updatePosOrderLinesState(draft:any){
-    console.log("draft pasada",draft)
-    this.posOrderLineService.updatePosOrderLinesState(this.storedObject.id,this.storedObject.string,draft.lines).subscribe({
+
+  // updatePosOrderLinesState(draft:any){
+  //   console.log("draft pasada",draft)
+  //   this.posOrderLineService.updatePosOrderLinesState(this.storedObject.id,this.storedObject.string,draft.lines).subscribe({
+  //     next: (response: any) => {
+  //       console.log('updatePosOrderLinesState response : ',response);
+  //       this.retrieveAllData();
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       //console.log('getDrafts complete');
+  //     }
+  //   });
+  // }
+
+
+  updatePosOrderLineState(id:any){
+    this.posOrderLineService.updatePosOrderLineState(this.storedObject.id,this.storedObject.string,id).subscribe({
       next: (response: any) => {
         console.log('updatePosOrderLinesState response : ',response);
         this.retrieveAllData();
@@ -236,29 +254,23 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     console.log('LocalStorage has been cleared.');
   }
   
+
+  markAsDispatched(event: any, serverSaleOrderLine: any) {
+    const isChecked = event.detail.checked;
+    if (isChecked) {
+      console.log(`Plato despachado: ${serverSaleOrderLine.product_id[1]}`);
+    } else {
+      console.log(`Plato desmarcado: ${serverSaleOrderLine.product_id[1]}`);
+    }
+  
+    this.updatePosOrderLineState(serverSaleOrderLine.id);
+    // Aquí puedes agregar lógica adicional, por ejemplo, actualizar el estado en el backend
+  }
+  
+
+
 }
 
 
 
 
-
-  // base64Image: string = ''; 
-  // imageCharCount: number = 0; 
-  // imageCapturadaSize: number = 0;
-
-  // getImageUrl(base64Image: string): string {
-  //   this.imageCapturadaSize = base64Image.length; 
-  //   return `data:image/jpeg;base64,${base64Image}`;
-  // }
-
-  // onImageSelected(event: any) {
-  //   const file = event.target.files[0];
-  //   if (file) {
-  //     const reader = new FileReader();
-  //     reader.onload = (e: any) => {
-  //       this.base64Image = e.target.result.split(',')[1];
-  //       this.imageCharCount = this.base64Image.length;
-  //     };
-  //     reader.readAsDataURL(file);
-  //   }
-  // }

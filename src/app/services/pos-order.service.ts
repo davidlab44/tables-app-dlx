@@ -85,6 +85,36 @@ export class PosOrderService {
     return this.http.post<any>(this.API_URL, body);
   }
 
+  //uno solo
+  public updatePosOrderLineState(number:number,string:string,posOrderLineId: number): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+              environment.db,   // Replace with your database name
+              number,            // Replace with your user ID
+              string,            // Replace with your password
+              "pos.order.line",  // Odoo model for pos.order.line
+              "write",           // Method to update the record
+              [
+                posOrderLineId,      // Replace with the actual IDs returned from the search
+                  {
+                      "bool_field_1": true // Update the notice field
+                  }
+              ]
+          ]
+      },
+      "id": 1
+    };
+    console.log("body",body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  //varios
   public updatePosOrderLinesState(number:number,string:string,posOrderLineIds: number[]): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
@@ -101,7 +131,7 @@ export class PosOrderService {
               [
                 posOrderLineIds,      // Replace with the actual IDs returned from the search
                   {
-                      "notice": "sent" // Update the notice field
+                      "bool_field_1": true // Update the notice field
                   }
               ]
           ]
