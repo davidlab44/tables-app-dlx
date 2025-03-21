@@ -72,8 +72,8 @@
                       <div *ngFor="let serverSaleOrderLine of modifiedServerSaleOrderLineList">
                         <div *ngIf="serverSaleOrderLine.order_id[0] == draft.id && !serverSaleOrderLine.isBar && !serverSaleOrderLine.bool_field_1 " class="product-line">
                           <span class="product-qty"><b>{{ serverSaleOrderLine.qty }}</b></span>
-                          <span class="product-name">{{ serverSaleOrderLine.id }}  {{ serverSaleOrderLine.product_id[1] }} bool {{serverSaleOrderLine.bool_field_1 }}</span>
-                          <ion-checkbox 
+                          <span class="product-name">{{ serverSaleOrderLine.product_id[1] }} bool {{serverSaleOrderLine.bool_field_1 }}</span>
+                          <ion-checkbox
                             class="custom-checkbox" 
                             [(ngModel)]="serverSaleOrderLine.selected"
                             (ionChange)="markAsDispatched($event, serverSaleOrderLine)">
@@ -85,7 +85,7 @@
                       <div *ngFor="let serverSaleOrderLine of modifiedServerSaleOrderLineList">
                         <div *ngIf="serverSaleOrderLine.order_id[0] == draft.id && serverSaleOrderLine.isBar && !serverSaleOrderLine.bool_field_1" class="product-line">
                           <span class="product-qty"><b>{{ serverSaleOrderLine.qty }}</b></span>
-                          <span class="product-name">{{ modifiedServerSaleOrderLineList.id }}  {{ serverSaleOrderLine.product_id[1] }}  bool {{serverSaleOrderLine.bool_field_1 }}</span>
+                          <span class="product-name">{{ serverSaleOrderLine.product_id[1] }}  bool {{serverSaleOrderLine.bool_field_1 }}</span>
                           <ion-checkbox 
                             class="custom-checkbox" 
                             [(ngModel)]="serverSaleOrderLine.selectedBar"
