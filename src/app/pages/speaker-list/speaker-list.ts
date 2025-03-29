@@ -18,41 +18,37 @@ import { StringDecoder } from 'string_decoder';
 })
 export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillLeave {
   
-  
-  
-  
-
-  ios: boolean;
-  patientData: boolean =false;
-  dayIndex = 0;
-  queryText = '';
-  segment = 'all';
-  excludeTracks: any = [];
-  shownSessions: any = [];
-  groups: any = [];
-  confDate: string;
-  showSearchbar: boolean;
-  opportunities: Opportunity[] = [];
-  login:string = '';
-  name:string = '';
-  s:boolean = false;
-  storedNumber:number =0;
-  cid:string='';
-  cname:string='';
-  highlightedOpportunity:Opportunity = {
-    id: 0,
-    name: '',
-    description: '',
-    create_uid:[0,''],
-    categ_id:[0,''],
-    default_code: false,
-    list_price: 0,
-    qty_available: 0,
-    image_1920:false
-  }
-  solicitudesEnviadas:number=0
-  capturedImage: string | undefined;
-  imagenCapturada:string = ''; 
+  // ios: boolean;
+  // patientData: boolean =false;
+  // dayIndex = 0;
+  // queryText = '';
+  // segment = 'all';
+  // excludeTracks: any = [];
+  // shownSessions: any = [];
+  // groups: any = [];
+  // confDate: string;
+  // showSearchbar: boolean;
+  // opportunities: Opportunity[] = [];
+  // login:string = '';
+  // name:string = '';
+  // s:boolean = false;
+  // storedNumber:number =0;
+  // cid:string='';
+  // cname:string='';
+  // highlightedOpportunity:Opportunity = {
+  //   id: 0,
+  //   name: '',
+  //   description: '',
+  //   create_uid:[0,''],
+  //   categ_id:[0,''],
+  //   default_code: false,
+  //   list_price: 0,
+  //   qty_available: 0,
+  //   image_1920:false
+  // }
+  // solicitudesEnviadas:number=0
+  // capturedImage: string | undefined;
+  // imagenCapturada:string = ''; 
 
   constructor(
     public alertCtrl: AlertController,
@@ -77,7 +73,7 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   }
 
   ionViewDidEnter() {
-    this.setSesion();
+    //this.setSesion();
     
   }
 
@@ -88,174 +84,141 @@ export class SpeakerListPage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWi
   ngDoCheck() {
   }
 
-  storedObject:any;
-  setSesion(){
-    const storedObject = localStorage.getItem('myObjectKey');
-    if (storedObject) {
-      const myObject = JSON.parse(storedObject);
-      this.storedObject=myObject;
-      console.log('stored Object',this.storedObject)
-    }
-    if(this.storedObject.id>0,this.storedObject.string.length>0){
-      this.getDrafts();
-    }else{
-      this.router.navigateByUrl('/login');
-    }
-  }
+  // storedObject:any;
+  // setSesion(){
+  //   const storedObject = localStorage.getItem('myObjectKey');
+  //   if (storedObject) {
+  //     const myObject = JSON.parse(storedObject);
+  //     this.storedObject=myObject;
+  //     console.log('stored Object',this.storedObject)
+  //   }
+  //   if(this.storedObject.id>0,this.storedObject.string.length>0){
+  //     this.getDrafts();
+  //   }else{
+  //     this.router.navigateByUrl('/login');
+  //   }
+  // }
 
-  drafts: any[] = [];
+  // drafts: any[] = [];
 
-  getDrafts(){
-    this.posOrderLineService.getDrafts(this.storedObject.id,this.storedObject.string).subscribe({
-      next: (response: any) => {
-        this.drafts=response.result;
-        console.log('getDrafts ',response);
-        this.getSaleOrderLines();
-        //this.getMrpBomLines();
-        //this.getMrpBoms();
-        //this.modelA = response.result;
-      },
-      error: (error: any) => {
-        //alert('Error: ' + error);
-        console.log('Error: ' + error);
-      },
-      complete: () => {
-        console.log('getDrafts complete');
-      }
-    });
-  }
+  // getDrafts(){
+  //   this.posOrderLineService.getDrafts(this.storedObject.id,this.storedObject.string).subscribe({
+  //     next: (response: any) => {
+  //       this.drafts=response.result;
+  //       console.log('getDrafts ',response);
+  //       this.getSaleOrderLines();
+  //     },
+  //     error: (error: any) => {
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       console.log('getDrafts complete');
+  //     }
+  //   });
+  // }
 
-  serverSaleOrderLineList:any[]=[];
-  pendingPosOrders:any[]=[];
+  // serverSaleOrderLineList:any[]=[];
+  // pendingPosOrders:any[]=[];
 
-  getSaleOrderLines(){
-    this.posOrderLineService.getTodayPosOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
-      next: (response: any) => {
-        this.serverSaleOrderLineList=response.result;
-        console.log('getTodayPosOrderLines response : ',response);
-        this.getDrinks();
-      },
-      error: (error: any) => {
-        console.log('Error: ' + error);
-      },
-      complete: () => {
-      }
-    });
-  }
+  // getSaleOrderLines(){
+  //   this.posOrderLineService.getTodayPosOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
+  //     next: (response: any) => {
+  //       this.serverSaleOrderLineList=response.result;
+  //       console.log('getTodayPosOrderLines response : ',response);
+  //       this.getDrinks();
+  //     },
+  //     error: (error: any) => {
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //     }
+  //   });
+  // }
 
-  modifiedServerSaleOrderLineList:any[]=[];
+  // modifiedServerSaleOrderLineList:any[]=[];
 
-  pol:any
+  // pol:any
 
-  getDrinks(){
-    let elementId1:any
-    this.pol={};
-    this.modifiedServerSaleOrderLineList=[]
-    this.opportunityService.getDrinks(this.storedObject.id,this.storedObject.string).subscribe({
-      next: (response: any) => {
-        console.log('getDrinks response : ',response);
-        this.serverSaleOrderLineList.forEach((pol, indx) => {
-          if(pol.notice==false){
-            this.removeLine(pol.order_id[0],pol.id)
-          }
-        });
+  // getDrinks(){
+  //   let elementId1:any
+  //   this.pol={};
+  //   this.modifiedServerSaleOrderLineList=[]
+  //   this.opportunityService.getDrinks(this.storedObject.id,this.storedObject.string).subscribe({
+  //     next: (response: any) => {
+  //       console.log('getDrinks response : ',response);
+  //       this.serverSaleOrderLineList.forEach((pol, indx) => {
+  //         if(pol.notice==false){
+  //           this.removeLine(pol.order_id[0],pol.id)
+  //         }
+  //       });
       
-        this.serverSaleOrderLineList.forEach((posOrderLine, ind) => {
-          posOrderLine.isbar=false;
-          response.result.forEach((bebida, indice) => {
-            //console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
-            if(posOrderLine.product_id[0]==bebida.id){
-              posOrderLine.isBar = true;
-            }
-            this.pol=posOrderLine
-            console.log(this.pol)
-          });
-          this.modifiedServerSaleOrderLineList.push(this.pol);
-        });
+  //       this.serverSaleOrderLineList.forEach((posOrderLine, ind) => {
+  //         posOrderLine.isbar=false;
+  //         response.result.forEach((bebida, indice) => {
+  //           if(posOrderLine.product_id[0]==bebida.id){
+  //             posOrderLine.isBar = true;
+  //           }
+  //           this.pol=posOrderLine
+  //           console.log(this.pol)
+  //         });
+  //         this.modifiedServerSaleOrderLineList.push(this.pol);
+  //       });
         
-        console.log('modifiedServerSaleOrderLineList: ',this.modifiedServerSaleOrderLineList);
-      },
-      error: (error: any) => {
-        //alert('Error: ' + error);
-        console.log('Error: ' + error);
-      },
-      complete: () => {
-      }
-    });
-  }
+  //       console.log('modifiedServerSaleOrderLineList: ',this.modifiedServerSaleOrderLineList);
+  //     },
+  //     error: (error: any) => {
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //     }
+  //   });
+  // }
   
-  isLinePresent(draftLines: any[], line: any): boolean {
-    return draftLines.some(draftLine => draftLine.id === line.id);
-  }
+  // isLinePresent(draftLines: any[], line: any): boolean {
+  //   return draftLines.some(draftLine => draftLine.id === line.id);
+  // }
 
-  // Method to remove a line and return the modified array
-  removeLine(draftId: number, line: any){
-    this.drafts.forEach((draft, index) => {
-      if(draft.id==draftId){
-        draft.lines= draft.lines.filter(draftLine => draftLine.id !== line.id);
-      }
-    });
-  }
+  // removeLine(draftId: number, line: any){
+  //   this.drafts.forEach((draft, index) => {
+  //     if(draft.id==draftId){
+  //       draft.lines= draft.lines.filter(draftLine => draftLine.id !== line.id);
+  //     }
+  //   });
+  // }
 
-  updatePosOrderLinesState(draft:any){
-    console.log("draft pasada",draft)
-    this.posOrderLineService.updatePosOrderLinesState(this.storedObject.id,this.storedObject.string,draft.lines).subscribe({
-      next: (response: any) => {
-        console.log('updatePosOrderLinesState response : ',response);
-        this.getDrafts();
-      },
-      error: (error: any) => {
-        //alert('Error: ' + error);
-        console.log('Error: ' + error);
-      },
-      complete: () => {
-        //console.log('getDrafts complete');
-      }
-    });
-  }
+  // updatePosOrderLinesState(draft:any){
+  //   console.log("gghhhh")
+  //   console.log("gghhhh",draft)
 
-  updateSchedule() {
-    // if (this.scheduleList) {
-    //   this.scheduleList.closeSlidingItems();
-    // }
+  // }
 
-    // this.confData.getTimeline(this.dayIndex, this.queryText, this.excludeTracks, this.segment).subscribe((data: any) => {
-    //   this.shownSessions = data.shownSessions;
-    //   this.groups = data.groups;
-    // });
-  }
+  // updateSchedule() {
+  // }
 
-  base64Image: string = ''; 
-  imageCharCount: number = 0; 
-  imageCapturadaSize: number = 0;
+  // base64Image: string = ''; 
+  // imageCharCount: number = 0; 
+  // imageCapturadaSize: number = 0;
 
-  getImageUrl(base64Image: string): string {
-    this.imageCapturadaSize = base64Image.length; 
-    return `data:image/jpeg;base64,${base64Image}`;
-  }
+  // getImageUrl(base64Image: string): string {
+  //   this.imageCapturadaSize = base64Image.length; 
+  //   return `data:image/jpeg;base64,${base64Image}`;
+  // }
 
-  onImageSelected(event: any) {
-    const file = event.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        this.base64Image = e.target.result.split(',')[1];
-        this.imageCharCount = this.base64Image.length;
-      };
-      reader.readAsDataURL(file);
-    }
-  }
+  // onImageSelected(event: any) {
+  //   const file = event.target.files[0];
+  //   if (file) {
+  //     const reader = new FileReader();
+  //     reader.onload = (e: any) => {
+  //       this.base64Image = e.target.result.split(',')[1];
+  //       this.imageCharCount = this.base64Image.length;
+  //     };
+  //     reader.readAsDataURL(file);
+  //   }
+  // }
 
-  clearLocalStorage(): void {
-    localStorage.clear();
-    console.log('LocalStorage has been cleared.');
-  }
-
-  // filterProducts(event: KeyboardEvent){
-  //   const filterName = (event.target as HTMLInputElement).value; 
-  //   const filteredProducts = this.mixes.filter((product) => 
-  //     product.name.toLowerCase().includes(filterName.toLowerCase())
-  //   );
+  // clearLocalStorage(): void {
+  //   localStorage.clear();
+  //   console.log('LocalStorage has been cleared.');
   // }
 
 

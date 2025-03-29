@@ -1,4 +1,6 @@
-<ion-header translucent="true">
+<ion-content><p>Hello app</p></ion-content> 
+
+<!-- <ion-header translucent="true">
     <ion-toolbar>
       <ion-buttons *ngIf="!showSearchbar" slot="start">
         <ion-menu-button></ion-menu-button>
@@ -11,7 +13,6 @@
           Mezclas
         </ion-segment-button>
       </ion-segment>
-      <!-- <ion-title *ngIf="!ios && !showSearchbar">COCINA</ion-title> -->
       <ion-searchbar *ngIf="showSearchbar" showCancelButton="always" [(ngModel)]="queryText" (ionInput)="updateSchedule()" (ionCancel)="showSearchbar = false" placeholder="Search"></ion-searchbar>
       <ion-buttons slot="end">
         <ion-button *ngIf="!ios && !showSearchbar" (click)="showSearchbar = true">
@@ -25,13 +26,6 @@
         </ion-button>
       </ion-buttons>
     </ion-toolbar>
-    <!-- <ion-toolbar *ngIf="!ios">
-      <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
-        <ion-segment-button value="all">
-          Comandas
-        </ion-segment-button>
-      </ion-segment>
-    </ion-toolbar> -->
     <ion-toolbar *ngIf="ios">
       <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
         <ion-segment-button>
@@ -66,9 +60,6 @@
                           <span></span>
                         </ion-col>
                         <ion-col size="1">
-                          <!-- <ion-button (click)="updatePosOrderLinesState(draft)">
-                            <ion-icon slot="icon-only" name="checkmark-outline"></ion-icon>
-                          </ion-button> -->
                         </ion-col>
                       </ion-row>
                       <ion-row style="width:100%;padding-left: 20px;padding-right: 20px;">
@@ -107,14 +98,6 @@
                       </ion-row>
                     </div>
                     <br>
-                    <!-- <ion-item-options>
-                      <ion-item-option color="favorite">
-                        Favorite
-                      </ion-item-option>
-                      <ion-item-option color="danger">
-                        Remove
-                      </ion-item-option>
-                    </ion-item-options> -->
                   </ion-item-sliding>
                 </ion-item-group>
               </ion-list>
@@ -122,4 +105,4 @@
           </ion-row>
         </ion-grid>
     </ion-item>
-  </ion-content>
+  </ion-content> -->

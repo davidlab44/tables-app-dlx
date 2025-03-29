@@ -168,7 +168,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
               posOrderLine.isBar = true;
             }
             this.pol=posOrderLine
-            console.log(this.pol)
+            //console.log(this.pol)
           });
           this.modifiedServerSaleOrderLineList.push(this.pol);
         });
