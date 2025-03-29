@@ -84,7 +84,7 @@ const routes: Routes = [
           }
         ]
       },
-      
+
       {
         path: 'kitchen',
         children: [
@@ -94,7 +94,15 @@ const routes: Routes = [
           }
         ]
       },
-
+      {
+        path: 'bar',
+        children: [
+          {
+            path: '',
+            loadChildren: () => import('../bar/bar.module').then(m => m.BarModule)
+          }
+        ]
+      },
       {
         path: 'about',
         children: [

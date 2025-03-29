@@ -23,12 +23,17 @@ export class AppComponent implements OnInit {
     {
       title: 'Cocina',
       url: '/app/tabs/kitchen',
-      icon: 'calendar'
+      icon: 'bonfire'
+    },
+    {
+      title: 'Bar',
+      url: '/app/tabs/bar',
+      icon: 'wine'
     },
     {
       title: 'Despachado',
       url: '/app/tabs/speakers',
-      icon: 'calendar'
+      icon: 'checkbox'
     }
   ];
   // appPages = [

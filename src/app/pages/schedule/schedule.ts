@@ -148,18 +148,18 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   pol:any
 
   getDrinks(){
-    let elementId1:any
+    //let elementId1:any
     this.pol={};
     this.modifiedServerSaleOrderLineList=[]
     this.opportunityService.getDrinks(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
         console.log('getDrinks response : ',response);
         this.serverSaleOrderLineList.forEach((pol, indx) => {
-          if(pol.notice=='sent'){
+          if(pol.bool_field_1==true){
             this.removeLine(pol.order_id[0],pol.id)
           }
         });
-      
+        
         this.serverSaleOrderLineList.forEach((posOrderLine, ind) => {
           posOrderLine.isbar=false;
           response.result.forEach((bebida, indice) => {
@@ -175,6 +175,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         
         console.log('modifiedServerSaleOrderLineList: ',this.modifiedServerSaleOrderLineList);
         //setear la cantidad de comandas (que se mostraran) 
+        //refactor a la cantidad de comandas reales que se vana  mostrar las que tengan pol bool_fiels_1 false
         this.drafts.forEach((item, indice) => {
           if(item.lines.length>0){
             this.ff++
