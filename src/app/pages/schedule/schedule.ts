@@ -125,7 +125,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     });
   }
 
-  saleOrderLineList:any[]=[];
+  posOrderLineList:any[]=[];
   pendingCommands:any[]=[];
   pendingSaleOrderLines:any[]=[];
 
@@ -133,11 +133,9 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     this.pendingSaleOrderLines=[]
     this.posOrderLineService.getLast24HoursPosOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
-        this.saleOrderLineList=response.result;
+        this.posOrderLineList=response.result;
         console.log('getTodayPosOrderLines response : ',response);
-   
-        this.getPosOrderLineDeliveredList()
-        
+        this.getPosOrderLineDeliveredList();
       },
       error: (error: any) => {
         console.log('Error: ' + error);
@@ -148,8 +146,9 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   }
 
   deliveredList:any[]=[];
-  saleOrderLineRetrievedElement : any
-  posOrderElement : any
+  saleOrderLineRetrievedElement: any
+  posOrderElement: any
+  deliveredListRow: any
 
   getPosOrderLineDeliveredList(){
     this.posOrderLineService.getPosOrderLineDeliveredList(this.storedObject.id,this.storedObject.string).subscribe({
@@ -157,20 +156,31 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         console.log('getPosOrderLineDelivered response : ',response);
         this.deliveredList=response.result;
         this.pendingCommands=[];
+        // this.posOrders.forEach((posOrderItem, posOrderIndex) => {
+        //   this.posOrderLineList.forEach((polItem, polIndex) => {
+        //     //si este product id existe en esta order en delivered 
+        //     //si true hacer la operacion 
+        //     // agregarlo directamente
+        //     this.deliveredListRow = this.saleOrderLineList.find(deliveredItem =>deliveredItem.order_line === item2.order_line_id[0] && deliveredItem.product_id === item2.product_id
+        //   );
+          
+        //     if(){
 
-        this.deliveredList.forEach((item2, index2) => {
-          this.saleOrderLineRetrievedElement = this.saleOrderLineList.find(item => item.id === item2.order_line_id[0]);
-          console.log("sale Ordr Line saleOrderLineRetrievedElement",this.saleOrderLineRetrievedElement)
-              if (item2.qty_delivered < this.saleOrderLineRetrievedElement.qty) {
-                  this.posOrderElement = this.posOrders.find(item => item.id === this.saleOrderLineRetrievedElement.order_id[0]);
-                  console.log("posOrderElement",this.posOrderElement)
-                  this.saleOrderLineRetrievedElement.mesa=this.posOrderElement.table_id[0];
-                  this.saleOrderLineRetrievedElement.diferencia= this.saleOrderLineRetrievedElement.qty - item2.qty_delivered;
-                  console.log("this.saleOrderLineRetrievedElement.qty",this.saleOrderLineRetrievedElement.qty)
-                  console.log("item2.qty_delivered",item2.qty_delivered)
-                  this.pendingCommands.push(this.saleOrderLineRetrievedElement)
-              }
-        });
+        //     }
+        //   });
+        // });
+
+
+        
+        // this.deliveredList.forEach((item2, index2) => {
+        //   this.saleOrderLineRetrievedElement = this.saleOrderLineList.find(item => item.id === item2.order_line_id[0]);
+        //       if (item2.qty_delivered < this.saleOrderLineRetrievedElement.qty) {
+        //           this.posOrderElement = this.posOrders.find(item => item.id === this.saleOrderLineRetrievedElement.order_id[0]);
+        //           this.saleOrderLineRetrievedElement.mesa=this.posOrderElement.table_id[0];
+        //           this.saleOrderLineRetrievedElement.diferencia= this.saleOrderLineRetrievedElement.qty - item2.qty_delivered;
+        //           this.pendingCommands.push(this.saleOrderLineRetrievedElement)
+        //       }
+        // });
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -182,10 +192,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     });
   }
 
-
-
   // modifiedServerSaleOrderLineList:any[]=[];
-
   // pol:any
 
   // getDrinks(){
