@@ -10,6 +10,7 @@ import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { ViewWillEnter, ViewDidEnter, ViewWillLeave } from '@ionic/angular';
 import { PosOrderService } from '../../services/pos-order.service';
 import { StringDecoder } from 'string_decoder';
+import { forEach } from 'cypress/types/lodash';
 
 @Component({
   selector: 'page-schedule',
@@ -126,6 +127,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
 
   saleOrderLineList:any[]=[];
   pendingCommands:any[]=[];
+  pendingSaleOrderLines:any[]=[];
 
   getLast24HoursPosOrderLines(){
     this.posOrderLineService.getLast24HoursPosOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
@@ -133,6 +135,16 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         this.saleOrderLineList=response.result;
         console.log('getTodayPosOrderLines response : ',response);
         console.log('getTodayPosOrderLines response : ',response);
+        const posOrderIds = this.posOrders.map(order => order.id);
+        this.saleOrderLineList.forEach((item, index) => {
+            if (posOrderIds.includes(item.order_id[0])) {
+                if(item.qty>item.int_field_1){
+                  item.pendinng_qty=item.qty - item.int_field_1;
+                  this.pendingSaleOrderLines.push(item)
+                }
+                console.log(`El order_id ${item.order_id[0]} está en posOrders`);
+            }
+        });
       },
       error: (error: any) => {
         console.log('Error: ' + error);
