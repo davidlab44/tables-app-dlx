@@ -166,22 +166,14 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         //     }
         // });
         //this.retrieveAllData();
-
-
-        let idToSearch = 50;
-
-        let saleOrderLineRetrievedElement = this.saleOrderLineList.find(item => item.id === idToSearch);
-        console.log("sale Ordr Line saleOrderLineRetrievedElement",saleOrderLineRetrievedElement)
-
-
-        // this.deliveredList.forEach((item2, index2) => {
-        //   idToSearch:number
-        //   let saleOrderLineRetrievedElement = this.saleOrderLineList.find();
-        //   console.log("sale Ordr Line",saleOrderLine)
-        //       // if (item.qty_delivered < saleOrderLine.qty) {
-        //       //     this.pendingCommands.push(saleOrderLine)
-        //       // }
-        // });
+        this.deliveredList.forEach((item2, index2) => {
+          //let idToSearch = 50;
+          let saleOrderLineRetrievedElement = this.saleOrderLineList.find(item => item.id === item2.order_line_id[0]);
+          console.log("sale Ordr Line saleOrderLineRetrievedElement",saleOrderLineRetrievedElement)
+              if (item2.qty_delivered < saleOrderLineRetrievedElement.qty) {
+                  this.pendingCommands.push(saleOrderLineRetrievedElement)
+              }
+        });
       },
       error: (error: any) => {
         //alert('Error: ' + error);
