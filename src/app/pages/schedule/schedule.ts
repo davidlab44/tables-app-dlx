@@ -124,15 +124,16 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     });
   }
 
-  serverSaleOrderLineList:any[]=[];
+  saleOrderLineList:any[]=[];
   pendingPosOrders:any[]=[];
 
   getLast24HoursPosOrderLines(){
     this.posOrderLineService.getLast24HoursPosOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
-        this.serverSaleOrderLineList=response.result;
+        this.saleOrderLineList=response.result;
         console.log('getTodayPosOrderLines response : ',response);
-        this.getDrinks();
+        console.log('getTodayPosOrderLines response : ',response);
+        //this.getDrinks();
       },
       error: (error: any) => {
         console.log('Error: ' + error);
@@ -142,53 +143,56 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     });
   }
 
-  modifiedServerSaleOrderLineList:any[]=[];
 
-  pol:any
 
-  getDrinks(){
-    //let elementId1:any
-    this.pol={};
-    this.modifiedServerSaleOrderLineList=[]
-    this.opportunityService.getDrinks(this.storedObject.id,this.storedObject.string).subscribe({
-      next: (response: any) => {
-        console.log('getDrinks response : ',response);
-        this.serverSaleOrderLineList.forEach((pol, indx) => {
-          if(pol.bool_field_1==true){
-            this.removeLine(pol.order_id[0],pol.id)
-          }
-        });
+
+  // modifiedServerSaleOrderLineList:any[]=[];
+
+  // pol:any
+
+  // getDrinks(){
+  //   //let elementId1:any
+  //   this.pol={};
+  //   this.modifiedServerSaleOrderLineList=[]
+  //   this.opportunityService.getDrinks(this.storedObject.id,this.storedObject.string).subscribe({
+  //     next: (response: any) => {
+  //       console.log('getDrinks response : ',response);
+  //       this.serverSaleOrderLineList.forEach((pol, indx) => {
+  //         if(pol.bool_field_1==true){
+  //           this.removeLine(pol.order_id[0],pol.id)
+  //         }
+  //       });
         
-        this.serverSaleOrderLineList.forEach((posOrderLine, ind) => {
-          posOrderLine.isbar=false;
-          response.result.forEach((bebida, indice) => {
-            //console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
-            if(posOrderLine.product_id[0]==bebida.id){
-              posOrderLine.isBar = true;
-            }
-            this.pol=posOrderLine
-            //console.log(this.pol)
-          });
-          this.modifiedServerSaleOrderLineList.push(this.pol);
-        });
+  //       this.serverSaleOrderLineList.forEach((posOrderLine, ind) => {
+  //         posOrderLine.isbar=false;
+  //         response.result.forEach((bebida, indice) => {
+  //           //console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
+  //           if(posOrderLine.product_id[0]==bebida.id){
+  //             posOrderLine.isBar = true;
+  //           }
+  //           this.pol=posOrderLine
+  //           //console.log(this.pol)
+  //         });
+  //         this.modifiedServerSaleOrderLineList.push(this.pol);
+  //       });
         
-        console.log('modifiedServerSaleOrderLineList: ',this.modifiedServerSaleOrderLineList);
-        //setear la cantidad de comandas (que se mostraran) 
-        //refactor a la cantidad de comandas reales que se vana  mostrar las que tengan pol bool_fiels_1 false
-        this.posOrders.forEach((item, indice) => {
-          if(item.lines.length>0){
-            this.ff++
-          }
-        });
-      },
-      error: (error: any) => {
-        //alert('Error: ' + error);
-        console.log('Error: ' + error);
-      },
-      complete: () => {
-      }
-    });
-  }
+  //       console.log('modifiedServerSaleOrderLineList: ',this.modifiedServerSaleOrderLineList);
+  //       //setear la cantidad de comandas (que se mostraran) 
+  //       //refactor a la cantidad de comandas reales que se vana  mostrar las que tengan pol bool_fiels_1 false
+  //       this.posOrders.forEach((item, indice) => {
+  //         if(item.lines.length>0){
+  //           this.ff++
+  //         }
+  //       });
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //     }
+  //   });
+  // }
   
   isLinePresent(draftLines: any[], line: any): boolean {
     return draftLines.some(draftLine => draftLine.id === line.id);
@@ -202,7 +206,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
       }
     });
   }
-
 
   updatePosOrderLineState(id:any,qty:any){
     this.posOrderLineService.updatePosOrderLineState(this.storedObject.id,this.storedObject.string,id,qty).subscribe({
