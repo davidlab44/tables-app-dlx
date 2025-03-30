@@ -107,7 +107,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   }
 
   posOrders: any[] = [];
-
+  
   getLast24HoursPosOrders(){
     this.posOrderLineService.getLast24HoursPosOrders(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
@@ -125,7 +125,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   }
 
   saleOrderLineList:any[]=[];
-  pendingPosOrders:any[]=[];
+  pendingCommands:any[]=[];
 
   getLast24HoursPosOrderLines(){
     this.posOrderLineService.getLast24HoursPosOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
@@ -133,7 +133,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         this.saleOrderLineList=response.result;
         console.log('getTodayPosOrderLines response : ',response);
         console.log('getTodayPosOrderLines response : ',response);
-        //this.getDrinks();
       },
       error: (error: any) => {
         console.log('Error: ' + error);

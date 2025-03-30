@@ -55,7 +55,73 @@
         <ion-col size="12">
           <ion-list>
             <ion-item-group>
-              <ion-item-sliding *ngFor="let draft of drafts">
+              <ion-item-sliding>
+                <div class="draft-container">
+                  <ion-row class="draft-header">
+                    <ion-col size="11">
+                      <span>Mesa</span>
+                    </ion-col>
+                    <ion-col size="1"></ion-col>
+                  </ion-row>
+                  <ion-row class="draft-body">
+                    <ion-col size="6">
+                      <div *ngFor="let sol of saleOrderLineList">
+                        <div class="product-line">
+                          <span class="product-qty"><b>{{ sol.qty }}</b></span>
+                          <span class="product-name">{{ sol.product_id[1] }} int {{sol.int_field_1 }}</span>
+                          <ion-checkbox
+                            class="custom-checkbox" 
+                            [(ngModel)]="serverSaleOrderLine.selected"
+                            (ionChange)="markAsDispatched($event, serverSaleOrderLine)">
+                          </ion-checkbox>
+                        </div>
+                      </div>
+                    </ion-col>
+                    <!-- <ion-col size="6">
+                      <div *ngFor="let serverSaleOrderLine of modifiedServerSaleOrderLineList">
+                        <div *ngIf="serverSaleOrderLine.order_id[0] == draft.id && serverSaleOrderLine.isBar && !serverSaleOrderLine.bool_field_1" class="product-line">
+                          <span class="product-qty"><b>{{ serverSaleOrderLine.qty }}</b></span>
+                          <span class="product-name">{{ serverSaleOrderLine.product_id[1] }}  int {{serverSaleOrderLine.int_field_1 }}</span>
+                          <ion-checkbox 
+                            class="custom-checkbox" 
+                            [(ngModel)]="serverSaleOrderLine.selectedBar"
+                            (ionChange)="markAsDispatched($event, serverSaleOrderLine)">
+                          </ion-checkbox>
+                        </div>
+                      </div>
+                    </ion-col> -->
+                  </ion-row>
+                </div>
+                <ion-item-options>
+                  <ion-item-option color="favorite">
+                    Favorite
+                  </ion-item-option>
+                  <ion-item-option color="danger">
+                    Remove
+                  </ion-item-option>
+                </ion-item-options>
+              </ion-item-sliding>
+            </ion-item-group>
+          </ion-list>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-item>
+  <!-- <ion-item>
+    <ion-header collapse="condense">
+      <ion-toolbar>
+        <ion-title size="large">cocina</ion-title>
+      </ion-toolbar>
+      <ion-toolbar>
+        <ion-searchbar [(ngModel)]="queryText" (ionInput)="updateSchedule()" placeholder="Search"></ion-searchbar>
+      </ion-toolbar>
+    </ion-header>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12">
+          <ion-list>
+            <ion-item-group>
+              <ion-item-sliding *ngFor="let draft of posOrders">
                 <div *ngIf="draft.lines.length > 0" class="draft-container">
                   <ion-row class="draft-header">
                     <ion-col size="11">
@@ -106,7 +172,7 @@
         </ion-col>
       </ion-row>
     </ion-grid>
-  </ion-item>
+  </ion-item> -->
 </ion-content>
 
 
