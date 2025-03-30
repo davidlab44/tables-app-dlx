@@ -65,14 +65,13 @@
                   </ion-row>
                   <ion-row class="draft-body">
                     <ion-col size="6">
-                      <div *ngFor="let sol of pendingSaleOrderLines">
+                      <div *ngFor="let sol of pendingCommands">
                         <div class="product-line">
                           <span class="product-qty"><b>{{ sol.qty }}</b></span>
-                          <span class="product-name">{{ sol.product_id[1] }} int {{sol.int_field_1 }}</span>
+                          <span class="product-name">{{ sol.product_id[1] }} int_field_1 {{sol.int_field_1 }}</span>
                           <ion-checkbox
                             class="custom-checkbox" 
-                            [(ngModel)]="serverSaleOrderLine.selected"
-                            (ionChange)="markAsDispatched($event, serverSaleOrderLine)">
+                            (ionChange)="markAsDispatched($event, sol)">
                           </ion-checkbox>
                         </div>
                       </div>

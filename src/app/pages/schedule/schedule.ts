@@ -130,21 +130,14 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   pendingSaleOrderLines:any[]=[];
 
   getLast24HoursPosOrderLines(){
+    this.pendingSaleOrderLines=[]
     this.posOrderLineService.getLast24HoursPosOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
         this.saleOrderLineList=response.result;
         console.log('getTodayPosOrderLines response : ',response);
-        console.log('getTodayPosOrderLines response : ',response);
-        const posOrderIds = this.posOrders.map(order => order.id);
-        this.saleOrderLineList.forEach((item, index) => {
-            if (posOrderIds.includes(item.order_id[0])) {
-                if(item.qty>item.int_field_1){
-                  item.pendinng_qty=item.qty - item.int_field_1;
-                  this.pendingSaleOrderLines.push(item)
-                }
-                console.log(`El order_id ${item.order_id[0]} está en posOrders`);
-            }
-        });
+   
+        this.getPosOrderLineDeliveredList()
+        
       },
       error: (error: any) => {
         console.log('Error: ' + error);
@@ -154,6 +147,51 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     });
   }
 
+  deliveredList:any[]=[];
+  getPosOrderLineDeliveredList(){
+
+    this.posOrderLineService.getPosOrderLineDeliveredList(this.storedObject.id,this.storedObject.string).subscribe({
+      next: (response: any) => {
+        console.log('getPosOrderLineDelivered response : ',response);
+        this.deliveredList=response.result;
+        this.pendingCommands=[];
+        //const posOrderIds = this.posOrders.map(order => order.id);
+        // this.saleOrderLineList.forEach((item, index) => {
+        //     if (posOrderIds.includes(item.order_id[0])) {
+        //         if(item.qty>item.int_field_1){
+        //           item.pendinng_qty=item.qty - item.int_field_1;
+        //           this.pendingSaleOrderLines.push(item)
+        //         }
+        //         console.log(`El order_id ${item.order_id[0]} está en posOrders`);
+        //     }
+        // });
+        //this.retrieveAllData();
+
+
+        let idToSearch = 50;
+
+        let saleOrderLineRetrievedElement = this.saleOrderLineList.find(item => item.id === idToSearch);
+        console.log("sale Ordr Line saleOrderLineRetrievedElement",saleOrderLineRetrievedElement)
+
+
+        // this.deliveredList.forEach((item2, index2) => {
+        //   idToSearch:number
+        //   let saleOrderLineRetrievedElement = this.saleOrderLineList.find();
+        //   console.log("sale Ordr Line",saleOrderLine)
+        //       // if (item.qty_delivered < saleOrderLine.qty) {
+        //       //     this.pendingCommands.push(saleOrderLine)
+        //       // }
+        // });
+      },
+      error: (error: any) => {
+        //alert('Error: ' + error);
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+        //console.log('getDrafts complete');
+      }
+    });
+  }
 
 
 
@@ -219,9 +257,9 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   }
 
   updatePosOrderLineState(id:any,qty:any){
-    this.posOrderLineService.updatePosOrderLineState(this.storedObject.id,this.storedObject.string,id,qty).subscribe({
+    this.posOrderLineService.updatePosOrderLineDelivered(this.storedObject.id,this.storedObject.string,id,qty).subscribe({
       next: (response: any) => {
-        console.log('updatePosOrderLinesState response : ',response);
+        console.log('updatePosOrderLineDelivered response : ',response);
         this.retrieveAllData();
       },
       error: (error: any) => {
@@ -250,6 +288,9 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     console.log('LocalStorage has been cleared.');
   }
   
+
+  
+
   markAsDispatched(event: any, serverSaleOrderLine: any) {
     const isChecked = event.detail.checked;
     if (isChecked) {
@@ -257,7 +298,11 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     } else {
       console.log(`Plato desmarcado: ${serverSaleOrderLine.product_id[1]}`);
     }
-  
+
+    const ids = this.deliveredList.map(order => order.order_line_id);
+    console.log("array de ids",ids)
+    console.log("array de ids",ids)
+    //si id in deliveredList
     this.updatePosOrderLineState(serverSaleOrderLine.id,serverSaleOrderLine.qty);
     // Aquí puedes agregar lógica adicional, por ejemplo, actualizar el estado en el backend
   }

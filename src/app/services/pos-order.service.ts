@@ -81,7 +81,62 @@ export class PosOrderService {
   }
 
   //uno solo
-  public updatePosOrderLineState(number:number,string:string,posOrderLineId: number,qty:any): Observable<any> {
+  public postPosOrderLineDelivered(number:number,string:string,posOrderLineId: number,qty:any): Observable<any> {
+    const now = new Date();
+    const rightNow = new Date(now.getTime()); 
+    // const body = {
+    //   "jsonrpc": "2.0",
+    //   "method": "call",
+    //   "params": {
+    //       "service": "object",
+    //       "method": "execute_kw",
+    //       "args": [
+    //           environment.db,   // Replace with your database name
+    //           number,            // Replace with your user ID
+    //           string,            // Replace with your password
+    //           "pos.order.line.delivered",  // Odoo model for pos.order.line.delivered
+    //           "write",           // Method to update the record
+    //           [
+    //             posOrderLineId,      // Replace with the actual IDs returned from the search
+    //               {
+    //                   "qty_delivered": qty // Update the notice field
+    //               }
+    //           ]
+    //       ]
+    //   },
+    //   "id": 1
+    // };
+    const body = {
+    "jsonrpc": "2.0",
+    "method": "call",
+    "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+            "kbn",
+            2,
+            "LAfacil123-.-",
+            "pos.order.line.delivered",
+            "create",
+            [
+                {
+                    "order_line_id": posOrderLineId,
+                    "qty_delivered": qty,
+                    "delivery_date": rightNow
+                }
+            ]
+        ]
+      },     
+      "id": 1
+    }
+    console.log("body delivered",body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+  public updatePosOrderLineDelivered(number:number,string:string,posOrderLineId: number,qty:any): Observable<any> {
+    const now = new Date();
+    const rightNow = new Date(now.getTime());
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
@@ -89,24 +144,52 @@ export class PosOrderService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-              environment.db,   // Replace with your database name
-              number,            // Replace with your user ID
-              string,            // Replace with your password
-              "pos.order.line",  // Odoo model for pos.order.line
-              "write",           // Method to update the record
+              "kbn",
+              2,
+              "LAfacil123-.-",
+              "pos.order.line.delivered",
+              "modify_by_order_line_id",
               [
-                posOrderLineId,      // Replace with the actual IDs returned from the search
+                posOrderLineId,
                   {
-                      "int_field_1": qty // Update the notice field
+                      "qty_delivered": qty,
+                      "delivery_date": rightNow
                   }
               ]
           ]
       },
       "id": 1
-    };
-    console.log("body",body)
+    }
+    console.log("body delivered",body)
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.API_URL, body, { headers });
   }
+
+  public getPosOrderLineDeliveredList(number:number,string:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+              "kbn",
+              number,
+              string,
+              "pos.order.line.delivered",
+              "search_read",
+              [],
+              {
+                  "fields": ["id", "order_line_id", "qty_delivered", "delivery_date"]
+              }
+          ]
+      },
+      "id": 1
+    }
+    console.log("body delivered",body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
 
 }
