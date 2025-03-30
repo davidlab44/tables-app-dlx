@@ -94,7 +94,7 @@ export class PosOrderService {
   }
 
   //uno solo
-  public updatePosOrderLineState(number:number,string:string,posOrderLineId: number): Observable<any> {
+  public updatePosOrderLineState(number:number,string:string,posOrderLineId: number,qty:any): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
@@ -110,7 +110,7 @@ export class PosOrderService {
               [
                 posOrderLineId,      // Replace with the actual IDs returned from the search
                   {
-                      "bool_field_1": true // Update the notice field
+                      "int_field_1": qty // Update the notice field
                   }
               ]
           ]

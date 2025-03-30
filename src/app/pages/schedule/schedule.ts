@@ -223,8 +223,8 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   // }
 
 
-  updatePosOrderLineState(id:any){
-    this.posOrderLineService.updatePosOrderLineState(this.storedObject.id,this.storedObject.string,id).subscribe({
+  updatePosOrderLineState(id:any,qty:any){
+    this.posOrderLineService.updatePosOrderLineState(this.storedObject.id,this.storedObject.string,id,qty).subscribe({
       next: (response: any) => {
         console.log('updatePosOrderLinesState response : ',response);
         this.retrieveAllData();
@@ -264,7 +264,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
       console.log(`Plato desmarcado: ${serverSaleOrderLine.product_id[1]}`);
     }
   
-    this.updatePosOrderLineState(serverSaleOrderLine.id);
+    this.updatePosOrderLineState(serverSaleOrderLine.id,serverSaleOrderLine.qty);
     // Aquí puedes agregar lógica adicional, por ejemplo, actualizar el estado en el backend
   }
   
