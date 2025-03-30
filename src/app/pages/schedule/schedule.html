@@ -57,13 +57,13 @@
             <ion-item-group>
               <ion-item-sliding>
                 <div class="draft-container">
-                  <ion-row class="draft-header">
+                  <!-- <ion-row class="draft-header">
                     <ion-col size="11">
                       <span>Mesa</span>
                     </ion-col>
                     <ion-col size="1"></ion-col>
-                  </ion-row>
-                  <ion-row class="draft-body">
+                  </ion-row> -->
+                  <!-- <ion-row class="draft-body">
                     <ion-col size="12">
                       <div *ngFor="let sol of pendingCommands">
                         <div class="product-line">
@@ -78,20 +78,38 @@
                         </div>
                       </div>
                     </ion-col>
-                    <!-- <ion-col size="6">
-                      <div *ngFor="let serverSaleOrderLine of modifiedServerSaleOrderLineList">
-                        <div *ngIf="serverSaleOrderLine.order_id[0] == draft.id && serverSaleOrderLine.isBar && !serverSaleOrderLine.bool_field_1" class="product-line">
-                          <span class="product-qty"><b>{{ serverSaleOrderLine.qty }}</b></span>
-                          <span class="product-name">{{ serverSaleOrderLine.product_id[1] }}  int {{serverSaleOrderLine.int_field_1 }}</span>
-                          <ion-checkbox 
-                            class="custom-checkbox" 
-                            [(ngModel)]="serverSaleOrderLine.selectedBar"
-                            (ionChange)="markAsDispatched($event, serverSaleOrderLine)">
-                          </ion-checkbox>
-                        </div>
-                      </div>
-                    </ion-col> -->
+                  </ion-row> -->
+                  <ion-row class="draft-body">
+                    <ion-col size="12">
+                      <table class="order-table">
+                        <thead>
+                          <tr>
+                            <th>Cantidad</th>
+                            <th>Producto</th>
+                            <th>Mesa</th>
+                            <th>Despachar</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let sol of pendingCommands">
+                            <td>
+                              <b *ngIf="sol.diferencia > 0">{{ sol.diferencia }}</b>
+                              <b *ngIf="sol.diferencia == 0">{{ sol.qty }}</b>
+                            </td>
+                            <td>
+                              {{ sol.product_id[1] }} <br>
+                              <span class="small-text">int_field_1: {{ sol.int_field_1 }}</span>
+                            </td>
+                            <td>{{ sol.mesa }}</td>
+                            <td>
+                              <ion-checkbox class="custom-checkbox" (ionChange)="markAsDispatched($event, sol)"></ion-checkbox>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </ion-col>
                   </ion-row>
+                  
                 </div>
                 <ion-item-options>
                   <ion-item-option color="favorite">

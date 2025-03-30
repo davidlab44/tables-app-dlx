@@ -162,7 +162,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     this.posOrders.forEach(posOrderItem => {
       this.posOrderLineList.forEach(polItem => {
         this.findMaxQtyDelivered(posOrderItem.id, polItem.product_id[0]);
-  
+        polItem.mesa=posOrderItem.table_id[0];
         this.calculatePendingCommands(polItem);
       });
     });
