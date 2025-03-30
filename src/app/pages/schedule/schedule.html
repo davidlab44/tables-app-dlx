@@ -27,7 +27,7 @@
   <ion-toolbar *ngIf="!ios">
     <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
       <ion-segment-button value="all">
-        Comandas {{ff}}
+        Comandas 
       </ion-segment-button>
     </ion-segment>
   </ion-toolbar>
@@ -44,7 +44,7 @@
   <ion-item>
     <ion-header collapse="condense">
       <ion-toolbar>
-        <ion-title size="large">gpharma</ion-title>
+        <ion-title size="large">cocina</ion-title>
       </ion-toolbar>
       <ion-toolbar>
         <ion-searchbar [(ngModel)]="queryText" (ionInput)="updateSchedule()" placeholder="Search"></ion-searchbar>

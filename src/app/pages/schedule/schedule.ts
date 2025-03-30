@@ -96,31 +96,30 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
       console.log('stored Object',this.storedObject)
     }
     if(this.storedObject.id>0,this.storedObject.string.length>0){
-      this.getDrafts();
+      this.retrieveAllData();
     }else{
       this.router.navigateByUrl('/login');
     }
   }
 
   retrieveAllData(){
-    this.getDrafts();
-    this.ff=0
+    this.getLast24HoursPosOrders();
   }
 
-  drafts: any[] = [];
+  posOrders: any[] = [];
 
-  getDrafts(){
-    this.posOrderLineService.getDrafts(this.storedObject.id,this.storedObject.string).subscribe({
+  getLast24HoursPosOrders(){
+    this.posOrderLineService.getLast24HoursPosOrders(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
-        this.drafts=response.result;
-        console.log('getDrafts ',response);
-        this.getSaleOrderLines();
+        this.posOrders=response.result;
+        console.log('getPosOrderDrafts ',response);
+        this.getLast24HoursPosOrderLines();
       },
       error: (error: any) => {
         console.log('Error: ' + error);
       },
       complete: () => {
-        console.log('getDrafts complete');
+        console.log('getPosOrderDrafts complete');
       }
     });
   }
@@ -128,8 +127,8 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   serverSaleOrderLineList:any[]=[];
   pendingPosOrders:any[]=[];
 
-  getSaleOrderLines(){
-    this.posOrderLineService.getTodayPosOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
+  getLast24HoursPosOrderLines(){
+    this.posOrderLineService.getLast24HoursPosOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
         this.serverSaleOrderLineList=response.result;
         console.log('getTodayPosOrderLines response : ',response);
@@ -176,7 +175,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         console.log('modifiedServerSaleOrderLineList: ',this.modifiedServerSaleOrderLineList);
         //setear la cantidad de comandas (que se mostraran) 
         //refactor a la cantidad de comandas reales que se vana  mostrar las que tengan pol bool_fiels_1 false
-        this.drafts.forEach((item, indice) => {
+        this.posOrders.forEach((item, indice) => {
           if(item.lines.length>0){
             this.ff++
           }
@@ -197,30 +196,12 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
 
   // Method to remove a line and return the modified array
   removeLine(draftId: number, line: any){
-    this.drafts.forEach((draft, index) => {
+    this.posOrders.forEach((draft, index) => {
       if(draft.id==draftId){
         draft.lines= draft.lines.filter(draftLine => draftLine.id !== line.id);
       }
     });
   }
-
-
-  // updatePosOrderLinesState(draft:any){
-  //   console.log("draft pasada",draft)
-  //   this.posOrderLineService.updatePosOrderLinesState(this.storedObject.id,this.storedObject.string,draft.lines).subscribe({
-  //     next: (response: any) => {
-  //       console.log('updatePosOrderLinesState response : ',response);
-  //       this.retrieveAllData();
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //     },
-  //     complete: () => {
-  //       //console.log('getDrafts complete');
-  //     }
-  //   });
-  // }
 
 
   updatePosOrderLineState(id:any,qty:any){
@@ -255,7 +236,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     console.log('LocalStorage has been cleared.');
   }
   
-
   markAsDispatched(event: any, serverSaleOrderLine: any) {
     const isChecked = event.detail.checked;
     if (isChecked) {
@@ -269,9 +249,5 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   }
   
 
-
 }
-
-
-
 
