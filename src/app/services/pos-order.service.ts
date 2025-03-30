@@ -134,36 +134,76 @@ export class PosOrderService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
-  public updatePosOrderLineDelivered(number:number,string:string,posOrderLineId: number,qty:any): Observable<any> {
+  public updatePosOrderLineDelivered(
+    number: number,
+    string: string,
+    posOrderLineId: number,
+    qty: any
+  ): Observable<any> {
     const now = new Date();
-    const rightNow = new Date(now.getTime());
+    const formattedDate = now.toISOString().slice(0, 19).replace("T", " "); // Convierte a formato válido para Odoo
+  
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
       "params": {
-          "service": "object",
-          "method": "execute_kw",
-          "args": [
-              "kbn",
-              2,
-              "LAfacil123-.-",
-              "pos.order.line.delivered",
-              "modify_by_order_line_id",
-              [
-                posOrderLineId,
-                  {
-                      "qty_delivered": qty,
-                      "delivery_date": rightNow
-                  }
-              ]
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          "kbn",
+          2,
+          "LAfacil123-.-",
+          "pos.order.line.delivered",
+          "modify_by_order_line_id",
+          [
+            posOrderLineId,
+            {
+              "qty_delivered": qty,
+              "delivery_date": formattedDate // Fecha corregida
+            }
           ]
+        ]
       },
       "id": 1
-    }
-    console.log("body delivered",body)
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    };
+  
+    console.log("body update", body);
+    const headers = new HttpHeaders({ "Content-Type": "application/json" });
+  
     return this.http.post(this.API_URL, body, { headers });
   }
+  
+
+  // public updatePosOrderLineDelivered(number:number,string:string,posOrderLineId: number,qty:any): Observable<any> {
+  //   const now = new Date();
+  //   const rightNow = new Date(now.getTime());
+  //   const body = {
+  //     "jsonrpc": "2.0",
+  //     "method": "call",
+  //     "params": {
+  //         "service": "object",
+  //         "method": "execute_kw",
+  //         "args": [
+  //             "kbn",
+  //             2,
+  //             "LAfacil123-.-",
+  //             "pos.order.line.delivered",
+  //             "modify_by_order_line_id",
+  //             [
+  //               posOrderLineId,
+  //                 {
+  //                     "qty_delivered": qty,
+  //                     "delivery_date": rightNow
+  //                 }
+  //             ]
+  //         ]
+  //     },
+  //     "id": 1
+  //   }
+  //   console.log("body update",body)
+  //   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+  //   return this.http.post(this.API_URL, body, { headers });
+  // }
 
   public getPosOrderLineDeliveredList(number:number,string:string): Observable<any> {
     const body = {

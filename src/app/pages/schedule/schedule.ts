@@ -148,30 +148,26 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   }
 
   deliveredList:any[]=[];
-  getPosOrderLineDeliveredList(){
+  saleOrderLineRetrievedElement : any
+  posOrderElement : any
 
+  getPosOrderLineDeliveredList(){
     this.posOrderLineService.getPosOrderLineDeliveredList(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
         console.log('getPosOrderLineDelivered response : ',response);
         this.deliveredList=response.result;
         this.pendingCommands=[];
-        //const posOrderIds = this.posOrders.map(order => order.id);
-        // this.saleOrderLineList.forEach((item, index) => {
-        //     if (posOrderIds.includes(item.order_id[0])) {
-        //         if(item.qty>item.int_field_1){
-        //           item.pendinng_qty=item.qty - item.int_field_1;
-        //           this.pendingSaleOrderLines.push(item)
-        //         }
-        //         console.log(`El order_id ${item.order_id[0]} está en posOrders`);
-        //     }
-        // });
-        //this.retrieveAllData();
+
         this.deliveredList.forEach((item2, index2) => {
-          //let idToSearch = 50;
-          let saleOrderLineRetrievedElement = this.saleOrderLineList.find(item => item.id === item2.order_line_id[0]);
-          console.log("sale Ordr Line saleOrderLineRetrievedElement",saleOrderLineRetrievedElement)
-              if (item2.qty_delivered < saleOrderLineRetrievedElement.qty) {
-                  this.pendingCommands.push(saleOrderLineRetrievedElement)
+          this.saleOrderLineRetrievedElement = this.saleOrderLineList.find(item => item.id === item2.order_line_id[0]);
+          console.log("sale Ordr Line saleOrderLineRetrievedElement",this.saleOrderLineRetrievedElement)
+              if (item2.qty_delivered < this.saleOrderLineRetrievedElement.qty) {
+                  this.posOrderElement = this.posOrders.find(item => item.id === this.saleOrderLineRetrievedElement.order_id[0]);
+                  console.log("posOrderElement",this.posOrderElement)
+                  this.saleOrderLineRetrievedElement.mesa=this.posOrderElement.table_id[0];
+                  this.saleOrderLineRetrievedElement.diferencia= this.saleOrderLineRetrievedElement.qty - item2.qty_delivered;
+                  
+                  this.pendingCommands.push(this.saleOrderLineRetrievedElement)
               }
         });
       },
@@ -235,9 +231,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   //   });
   // }
   
-  isLinePresent(draftLines: any[], line: any): boolean {
-    return draftLines.some(draftLine => draftLine.id === line.id);
-  }
+
 
   // Method to remove a line and return the modified array
   removeLine(draftId: number, line: any){
@@ -248,10 +242,10 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     });
   }
 
-  updatePosOrderLineState(id:any,qty:any){
+  updatePosOrderLine(id:any,qty:any){
     this.posOrderLineService.updatePosOrderLineDelivered(this.storedObject.id,this.storedObject.string,id,qty).subscribe({
       next: (response: any) => {
-        console.log('updatePosOrderLineDelivered response : ',response);
+        console.log('updatePosOrderLineDelivered response : ',response.result);
         this.retrieveAllData();
       },
       error: (error: any) => {
@@ -291,14 +285,14 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
       console.log(`Plato desmarcado: ${serverSaleOrderLine.product_id[1]}`);
     }
 
-    const ids = this.deliveredList.map(order => order.order_line_id);
-    console.log("array de ids",ids)
-    console.log("array de ids",ids)
-    //si id in deliveredList
-    this.updatePosOrderLineState(serverSaleOrderLine.id,serverSaleOrderLine.qty);
+    this.updatePosOrderLine(serverSaleOrderLine.id,serverSaleOrderLine.qty);
     // Aquí puedes agregar lógica adicional, por ejemplo, actualizar el estado en el backend
   }
   
 
 }
 
+    // const ids = this.deliveredList.map(order => order.order_line_id);
+    // console.log("array de ids",ids)
+    // console.log("array de ids",ids)
+    //si id in deliveredList
