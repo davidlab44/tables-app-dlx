@@ -36,8 +36,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   storedNumber:number =0;
   cid:string='';
   cname:string='';
-  solicitudesEnviadas:number=0 
-  //ff=0;
+  solicitudesEnviadas:number=0
 
   constructor(
     public alertCtrl: AlertController,
@@ -52,7 +51,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     private opportunityService: OpportunityService,
     private posOrderLineService:PosOrderService
   ) { }
-
 
   ngOnInit() {
     
@@ -137,49 +135,79 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   deliveredListRow: any
   maxQtyDeliveredItems:any[]=[];
 
-  getPosOrderLineDeliveredList(){
-    this.posOrderLineService.getPosOrderLineDeliveredList(this.storedObject.id,this.storedObject.string).subscribe({
+  getPosOrderLineDeliveredList() {
+    this.posOrderLineService.getPosOrderLineDeliveredList(this.storedObject.id, this.storedObject.string).subscribe({
       next: (response: any) => {
-        console.log('getPosOrderLineDelivered response : ',response.result);
-        this.deliveredList=response.result;
-        this.pendingCommands=[];
-        this.maxQtyDeliveredItems=[];
-        this.posOrders.forEach((posOrderItem, posOrderIndex) => {
-          this.posOrderLineList.forEach((polItem, polIndex) => {
-            this.deliveredList.forEach((deliveredItem, deliveredIndex) => {
-              //si existe en deliveredList
-              if(deliveredItem.order_id ==posOrderItem.id && deliveredItem.product_id == polItem.product_id[0]){
-                if(this.maxQtyDeliveredItems.length>0){
-                  if(deliveredItem.qty > this.maxQtyDeliveredItems[0].qty){
-                    this.maxQtyDeliveredItems=[];
-                    this.maxQtyDeliveredItems.push(deliveredItem);
-                  }
-                }else{
-                  this.maxQtyDeliveredItems.push(deliveredItem);
-                }
-              }
-            });
-            console.log("maxQtyDeliveredItems list ",this.maxQtyDeliveredItems);
-            if(this.maxQtyDeliveredItems.length>0){
-              console.log("politem qty: "+polItem.qty+" DeliveredItemqty: "+this.maxQtyDeliveredItems[0].qty)
-              polItem.diferencia=polItem.qty-this.maxQtyDeliveredItems[0].qty;
-              if(polItem.diferencia>0)
-              this.pendingCommands.push(polItem)
-            }
-          });
-        });
-       
-        console.log('pending commands',this.pendingCommands);
-        //MESA
-        // this.deliveredList.forEach((item2, index2) => {
-        //   this.saleOrderLineRetrievedElement = this.saleOrderLineList.find(item => item.id === item2.order_line_id[0]);
-        //       if (item2.qty_delivered < this.saleOrderLineRetrievedElement.qty) {
-        //           this.posOrderElement = this.posOrders.find(item => item.id === this.saleOrderLineRetrievedElement.order_id[0]);
-        //           this.saleOrderLineRetrievedElement.mesa=this.posOrderElement.table_id[0];
-        //           this.saleOrderLineRetrievedElement.diferencia= this.saleOrderLineRetrievedElement.qty - item2.qty_delivered;
-        //           this.pendingCommands.push(this.saleOrderLineRetrievedElement)
-        //       }
-        // });
+        console.log('getPosOrderLineDelivered response:', response.result);
+        this.deliveredList = response.result;
+        
+        this.initializeDataStructures();
+        this.processOrders();
+  
+        console.log('Pending Commands:', this.pendingCommands);
+      },
+      error: (error: any) => {
+        console.error('Error:', error);
+      }
+    });
+  }
+  
+
+  private initializeDataStructures() {
+    this.pendingCommands = [];
+    this.maxQtyDeliveredItems = [];
+  }
+  
+  private processOrders() {
+    this.posOrders.forEach(posOrderItem => {
+      this.posOrderLineList.forEach(polItem => {
+        this.findMaxQtyDelivered(posOrderItem.id, polItem.product_id[0]);
+  
+        this.calculatePendingCommands(polItem);
+      });
+    });
+  }
+  
+  private findMaxQtyDelivered(orderId: number, productId: number) {
+    this.maxQtyDeliveredItems = []; // Reiniciar la lista
+  
+    this.deliveredList.forEach(deliveredItem => {
+      if (deliveredItem.order_id === orderId && deliveredItem.product_id === productId) {
+        if (this.maxQtyDeliveredItems.length === 0 || deliveredItem.qty > this.maxQtyDeliveredItems[0].qty) {
+          this.maxQtyDeliveredItems=[];
+          this.maxQtyDeliveredItems.push(deliveredItem);
+        }
+      }
+    });
+  
+    console.log("maxQtyDeliveredItems list", this.maxQtyDeliveredItems);
+  }
+  
+  private calculatePendingCommands(polItem: any) {
+    if (this.maxQtyDeliveredItems.length > 0) {
+      console.log("polItem qty:", polItem.qty, "maxQtyDeliveredItems int_field_1:", this.maxQtyDeliveredItems);
+  
+      polItem.diferencia = polItem.qty - this.maxQtyDeliveredItems[0].int_field_1;
+  
+      if (polItem.diferencia > 0) {
+        this.pendingCommands.push(polItem);
+      }
+    } else {
+      polItem.diferencia=0;
+      this.pendingCommands.push(polItem);
+    }
+  }
+  
+
+
+
+  //# update
+  updatePosOrderLine(order_id:any,product_id:any,qty:any){
+    this.posOrderLineService.updatePosOrderLineDelivered(this.storedObject.id,this.storedObject.string,order_id,product_id,qty).subscribe({
+      next: (response: any) => {
+        console.log('updatePosOrderLineDelivered response : ',response.result);
+        console.log('updatePosOrderLineDelivered response : ',response.result);
+        this.retrieveAllData();
       },
       error: (error: any) => {
         //alert('Error: ' + error);
@@ -191,6 +219,50 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     });
   }
 
+
+  clearLocalStorage(): void {
+    localStorage.clear();
+    console.log('LocalStorage has been cleared.');
+  }
+
+  markAsDispatched(event: any, posOrderLine: any) {
+    const isChecked = event.detail.checked;
+    if (isChecked) {
+      console.log(`Plato despachado: ${posOrderLine.product_id[1]}`);
+    } else {
+      console.log(`Plato desmarcado: ${posOrderLine.product_id[1]}`);
+    }
+    this.updatePosOrderLine(posOrderLine.order_id[0],posOrderLine.product_id[0],posOrderLine.qty);
+    // Aquí puedes agregar lógica adicional, por ejemplo, actualizar el estado en el backend
+  }
+  updateSchedule() {}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  //MESA
+  // this.deliveredList.forEach((item2, index2) => {
+  //   this.saleOrderLineRetrievedElement = this.saleOrderLineList.find(item => item.id === item2.order_line_id[0]);
+  //       if (item2.qty_delivered < this.saleOrderLineRetrievedElement.qty) {
+  //           this.posOrderElement = this.posOrders.find(item => item.id === this.saleOrderLineRetrievedElement.order_id[0]);
+  //           this.saleOrderLineRetrievedElement.mesa=this.posOrderElement.table_id[0];
+  //           this.saleOrderLineRetrievedElement.diferencia= this.saleOrderLineRetrievedElement.qty - item2.qty_delivered;
+  //           this.pendingCommands.push(this.saleOrderLineRetrievedElement)
+  //       }
+  // });
   // modifiedServerSaleOrderLineList:any[]=[];
   // pol:any
 
@@ -238,60 +310,73 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   //   });
   // }
   
-  // Method to remove a line and return the modified array
-  removeLine(draftId: number, line: any){
-    this.posOrders.forEach((draft, index) => {
-      if(draft.id==draftId){
-        draft.lines= draft.lines.filter(draftLine => draftLine.id !== line.id);
-      }
-    });
-  }
+  // removeLine(draftId: number, line: any){
+  //   this.posOrders.forEach((draft, index) => {
+  //     if(draft.id==draftId){
+  //       draft.lines= draft.lines.filter(draftLine => draftLine.id !== line.id);
+  //     }
+  //   });
+  // }
 
-  updatePosOrderLine(order_id:any,product_id:any,qty:any){
-    this.posOrderLineService.updatePosOrderLineDelivered(this.storedObject.id,this.storedObject.string,order_id,product_id,qty).subscribe({
-      next: (response: any) => {
-        console.log('updatePosOrderLineDelivered response : ',response.result);
-        console.log('updatePosOrderLineDelivered response : ',response.result);
-        this.retrieveAllData();
-      },
-      error: (error: any) => {
-        //alert('Error: ' + error);
-        console.log('Error: ' + error);
-      },
-      complete: () => {
-        //console.log('getDrafts complete');
-      }
-    });
-  }
 
-  updateSchedule() {
-    if (this.scheduleList) {
-      this.scheduleList.closeSlidingItems();
-    }
 
-    this.confData.getTimeline(this.dayIndex, this.queryText, this.excludeTracks, this.segment).subscribe((data: any) => {
-      this.shownSessions = data.shownSessions;
-      this.groups = data.groups;
-    });
-  }
+  // getPosOrderLineDeliveredList(){
+  //   this.posOrderLineService.getPosOrderLineDeliveredList(this.storedObject.id,this.storedObject.string).subscribe({
+  //     next: (response: any) => {
+  //       console.log('getPosOrderLineDelivered response : ',response.result);
+  //       this.deliveredList=response.result;
+  //       this.pendingCommands=[];
+  //       this.maxQtyDeliveredItems=[];
+  //       this.posOrders.forEach((posOrderItem, posOrderIndex) => {
+  //         this.posOrderLineList.forEach((polItem, polIndex) => {
+  //           this.deliveredList.forEach((deliveredItem, deliveredIndex) => {
+  //             //si existe en deliveredList
+  //             if(deliveredItem.order_id ==posOrderItem.id && deliveredItem.product_id == polItem.product_id[0]){
+  //               if(this.maxQtyDeliveredItems.length>0){
+  //                 if(deliveredItem.qty > this.maxQtyDeliveredItems[0].qty){
+  //                   //this.maxQtyDeliveredItems=[];
+  //                   this.maxQtyDeliveredItems.push(deliveredItem);
+  //                 }
+  //               }else{
+  //                 this.maxQtyDeliveredItems.push(deliveredItem);
+  //               }
+  //             }
+  //           });
+  //           console.log("maxQtyDeliveredItems list ",this.maxQtyDeliveredItems);
+  //           //si hay registros en pos_order_line_delivered model hace la peracion, else lo agreega directo
+  //           if(this.maxQtyDeliveredItems.length>0){
+  //             console.log("politem qty: "+polItem.qty+" DeliveredItemqty: "+this.maxQtyDeliveredItems[0].qty)
+  //             polItem.diferencia=polItem.qty-this.maxQtyDeliveredItems[0].qty;
+  //             if(polItem.diferencia>0)
+  //             this.pendingCommands.push(polItem)
+  //           }else{
+  //             this.pendingCommands.push(polItem)
+  //           }
+  //         });
+  //       });
+       
+  //       console.log('pending commands',this.pendingCommands);
+  //     },
+  //     error: (error: any) => {
+  //       //alert('Error: ' + error);
+  //       console.log('Error: ' + error);
+  //     },
+  //     complete: () => {
+  //       //console.log('getDrafts complete');
+  //     }
+  //   });
+  // }
 
-  clearLocalStorage(): void {
-    localStorage.clear();
-    console.log('LocalStorage has been cleared.');
-  }
 
-  markAsDispatched(event: any, posOrderLine: any) {
-    const isChecked = event.detail.checked;
-    if (isChecked) {
-      console.log(`Plato despachado: ${posOrderLine.product_id[1]}`);
-    } else {
-      console.log(`Plato desmarcado: ${posOrderLine.product_id[1]}`);
-    }
 
-    this.updatePosOrderLine(posOrderLine.order_id[0],posOrderLine.product_id[0],posOrderLine.qty);
-    // Aquí puedes agregar lógica adicional, por ejemplo, actualizar el estado en el backend
-  }
-  
 
-}
+  // updateSchedule() {
+  //   if (this.scheduleList) {
+  //     this.scheduleList.closeSlidingItems();
+  //   }
 
+  //   this.confData.getTimeline(this.dayIndex, this.queryText, this.excludeTracks, this.segment).subscribe((data: any) => {
+  //     this.shownSessions = data.shownSessions;
+  //     this.groups = data.groups;
+  //   });
+  // }

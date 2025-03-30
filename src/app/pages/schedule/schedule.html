@@ -67,7 +67,8 @@
                     <ion-col size="12">
                       <div *ngFor="let sol of pendingCommands">
                         <div class="product-line">
-                          <span class="product-qty"><b>{{ sol.diferencia }}</b></span>
+                          <span class="product-qty" *ngIf="sol.diferencia>0"><b>{{ sol.diferencia }}</b></span>
+                          <span class="product-qty" *ngIf="sol.diferencia==0"><b>{{sol.qty}}</b></span>
                           <span class="product-name">{{ sol.product_id[1] }} int_field_1 {{sol.int_field_1 }}</span>
                           <span class="product-name">Mesa: {{ sol.mesa }}</span>
                           <ion-checkbox

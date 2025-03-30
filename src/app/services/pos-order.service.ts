@@ -83,29 +83,7 @@ export class PosOrderService {
   //uno solo
   public postPosOrderLineDelivered(number:number,string:string,posOrderLineId: number,qty:any): Observable<any> {
     const now = new Date();
-    const rightNow = new Date(now.getTime()); 
-    // const body = {
-    //   "jsonrpc": "2.0",
-    //   "method": "call",
-    //   "params": {
-    //       "service": "object",
-    //       "method": "execute_kw",
-    //       "args": [
-    //           environment.db,   // Replace with your database name
-    //           number,            // Replace with your user ID
-    //           string,            // Replace with your password
-    //           "pos.order.line.delivered",  // Odoo model for pos.order.line.delivered
-    //           "write",           // Method to update the record
-    //           [
-    //             posOrderLineId,      // Replace with the actual IDs returned from the search
-    //               {
-    //                   "qty_delivered": qty // Update the notice field
-    //               }
-    //           ]
-    //       ]
-    //   },
-    //   "id": 1
-    // };
+    const rightNow = new Date(now.getTime());
     const body = {
     "jsonrpc": "2.0",
     "method": "call",
@@ -201,7 +179,49 @@ export class PosOrderService {
       })
     );
   }
-  
+
+  public getPosOrderLineDeliveredList(number:number,string:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+              "kbn",
+              number,
+              string,
+              "pos.order.line.delivered",
+              "search_read",
+              [],
+              {
+                  "fields": ["id", "order_id", "product_id", "qty", "int_field_1", "delivery_date"]
+              }
+          ]
+      },
+      "id": 1
+    }
+    console.log("body delivered",body)
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.API_URL, body, { headers });
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   // public updatePosOrderLineDelivered(
   //   number: number,
@@ -311,32 +331,3 @@ export class PosOrderService {
   //   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
   //   return this.http.post(this.API_URL, body, { headers });
   // }
-
-  public getPosOrderLineDeliveredList(number:number,string:string): Observable<any> {
-    const body = {
-      "jsonrpc": "2.0",
-      "method": "call",
-      "params": {
-          "service": "object",
-          "method": "execute_kw",
-          "args": [
-              "kbn",
-              number,
-              string,
-              "pos.order.line.delivered",
-              "search_read",
-              [],
-              {
-                  "fields": ["id", "order_id", "product_id", "qty", "delivery_date"]
-              }
-          ]
-      },
-      "id": 1
-    }
-    console.log("body delivered",body)
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.API_URL, body, { headers });
-  }
-
-
-}
