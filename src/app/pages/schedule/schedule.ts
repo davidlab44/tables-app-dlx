@@ -21,7 +21,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   @ViewChild('scheduleList', { static: true }) scheduleList: IonList;
 
   ios: boolean;
-  // patientData: boolean =false;
   dayIndex = 0;
   queryText = '';
   segment = 'all';
@@ -37,21 +36,8 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   storedNumber:number =0;
   cid:string='';
   cname:string='';
-  // highlightedOpportunity:Opportunity = {
-  //   id: 0,
-  //   name: '',
-  //   description: '',
-  //   create_uid:[0,''],
-  //   categ_id:[0,''],
-  //   default_code: false,
-  //   list_price: 0,
-  //   qty_available: 0,
-  //   image_1920:false
-  // }
-  solicitudesEnviadas:number=0
-  // capturedImage: string | undefined;
-  // imagenCapturada:string = ''; 
-  ff=0;
+  solicitudesEnviadas:number=0 
+  //ff=0;
 
   constructor(
     public alertCtrl: AlertController,
@@ -170,7 +156,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         //   });
         // });
 
-
         
         // this.deliveredList.forEach((item2, index2) => {
         //   this.saleOrderLineRetrievedElement = this.saleOrderLineList.find(item => item.id === item2.order_line_id[0]);
@@ -239,7 +224,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   //   });
   // }
   
-
   // Method to remove a line and return the modified array
   removeLine(draftId: number, line: any){
     this.posOrders.forEach((draft, index) => {
@@ -280,9 +264,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     localStorage.clear();
     console.log('LocalStorage has been cleared.');
   }
-  
-
-  
 
   markAsDispatched(event: any, serverSaleOrderLine: any) {
     const isChecked = event.detail.checked;
@@ -299,7 +280,3 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
 
 }
 
-    // const ids = this.deliveredList.map(order => order.order_line_id);
-    // console.log("array de ids",ids)
-    // console.log("array de ids",ids)
-    //si id in deliveredList
