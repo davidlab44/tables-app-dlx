@@ -99,7 +99,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     this.posOrderLineService.getLast24HoursPosOrders(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
         this.posOrders=response.result;
-        console.log('getPosOrderDrafts ',response);
+        console.log('getPosOrderDrafts ',response.result);
         this.getLast24HoursPosOrderLines();
       },
       error: (error: any) => {
@@ -120,7 +120,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     this.posOrderLineService.getLast24HoursPosOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
         this.posOrderLineList=response.result;
-        console.log('getTodayPosOrderLines response : ',response);
+        console.log('getTodayPosOrderLines response : ',response.result);
         this.getPosOrderLineDeliveredList();
       },
       error: (error: any) => {
@@ -135,28 +135,42 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   saleOrderLineRetrievedElement: any
   posOrderElement: any
   deliveredListRow: any
+  maxQtyDeliveredItems:any[]=[];
 
   getPosOrderLineDeliveredList(){
     this.posOrderLineService.getPosOrderLineDeliveredList(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
-        console.log('getPosOrderLineDelivered response : ',response);
+        console.log('getPosOrderLineDelivered response : ',response.result);
         this.deliveredList=response.result;
         this.pendingCommands=[];
-        // this.posOrders.forEach((posOrderItem, posOrderIndex) => {
-        //   this.posOrderLineList.forEach((polItem, polIndex) => {
-        //     //si este product id existe en esta order en delivered 
-        //     //si true hacer la operacion 
-        //     // agregarlo directamente
-        //     this.deliveredListRow = this.saleOrderLineList.find(deliveredItem =>deliveredItem.order_line === item2.order_line_id[0] && deliveredItem.product_id === item2.product_id
-        //   );
-          
-        //     if(){
-
-        //     }
-        //   });
-        // });
-
-        
+        this.maxQtyDeliveredItems=[];
+        this.posOrders.forEach((posOrderItem, posOrderIndex) => {
+          this.posOrderLineList.forEach((polItem, polIndex) => {
+            this.deliveredList.forEach((deliveredItem, deliveredIndex) => {
+              //si existe en deliveredList
+              if(deliveredItem.order_id ==posOrderItem.id && deliveredItem.product_id == polItem.product_id[0]){
+                if(this.maxQtyDeliveredItems.length>0){
+                  if(deliveredItem.qty > this.maxQtyDeliveredItems[0].qty){
+                    this.maxQtyDeliveredItems=[];
+                    this.maxQtyDeliveredItems.push(deliveredItem);
+                  }
+                }else{
+                  this.maxQtyDeliveredItems.push(deliveredItem);
+                }
+              }
+            });
+            console.log("maxQtyDeliveredItems list ",this.maxQtyDeliveredItems);
+            if(this.maxQtyDeliveredItems.length>0){
+              console.log("politem qty: "+polItem.qty+" DeliveredItemqty: "+this.maxQtyDeliveredItems[0].qty)
+              polItem.diferencia=polItem.qty-this.maxQtyDeliveredItems[0].qty;
+              if(polItem.diferencia>0)
+              this.pendingCommands.push(polItem)
+            }
+          });
+        });
+       
+        console.log('pending commands',this.pendingCommands);
+        //MESA
         // this.deliveredList.forEach((item2, index2) => {
         //   this.saleOrderLineRetrievedElement = this.saleOrderLineList.find(item => item.id === item2.order_line_id[0]);
         //       if (item2.qty_delivered < this.saleOrderLineRetrievedElement.qty) {
@@ -233,9 +247,10 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     });
   }
 
-  updatePosOrderLine(id:any,qty:any){
-    this.posOrderLineService.updatePosOrderLineDelivered(this.storedObject.id,this.storedObject.string,id,qty).subscribe({
+  updatePosOrderLine(order_id:any,product_id:any,qty:any){
+    this.posOrderLineService.updatePosOrderLineDelivered(this.storedObject.id,this.storedObject.string,order_id,product_id,qty).subscribe({
       next: (response: any) => {
+        console.log('updatePosOrderLineDelivered response : ',response.result);
         console.log('updatePosOrderLineDelivered response : ',response.result);
         this.retrieveAllData();
       },
@@ -265,15 +280,15 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     console.log('LocalStorage has been cleared.');
   }
 
-  markAsDispatched(event: any, serverSaleOrderLine: any) {
+  markAsDispatched(event: any, posOrderLine: any) {
     const isChecked = event.detail.checked;
     if (isChecked) {
-      console.log(`Plato despachado: ${serverSaleOrderLine.product_id[1]}`);
+      console.log(`Plato despachado: ${posOrderLine.product_id[1]}`);
     } else {
-      console.log(`Plato desmarcado: ${serverSaleOrderLine.product_id[1]}`);
+      console.log(`Plato desmarcado: ${posOrderLine.product_id[1]}`);
     }
 
-    this.updatePosOrderLine(serverSaleOrderLine.id,serverSaleOrderLine.qty);
+    this.updatePosOrderLine(posOrderLine.order_id[0],posOrderLine.product_id[0],posOrderLine.qty);
     // Aquí puedes agregar lógica adicional, por ejemplo, actualizar el estado en el backend
   }
   

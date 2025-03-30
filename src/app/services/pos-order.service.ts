@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, switchMap, throwError } from 'rxjs';
 import { ProductData } from '../interfaces/opportunity';
 import { environment } from '../../environments/environment';
 import { Patient } from '../interfaces/patient';
@@ -135,43 +135,150 @@ export class PosOrderService {
   }
 
   public updatePosOrderLineDelivered(
-    number: number,
-    string: string,
-    posOrderLineId: number,
+    number:number,string:string,
+    order_id: number,
+    product_id: number,
     qty: any
   ): Observable<any> {
-    const now = new Date();
-    const formattedDate = now.toISOString().slice(0, 19).replace("T", " "); // Convierte a formato válido para Odoo
+    const headers = new HttpHeaders({ "Content-Type": "application/json" });
   
-    const body = {
-      "jsonrpc": "2.0",
-      "method": "call",
-      "params": {
-        "service": "object",
-        "method": "execute_kw",
-        "args": [
+    // 1️⃣ Buscar los IDs de los registros con "search"
+    const searchBody = {
+      jsonrpc: "2.0",
+      method: "call",
+      params: {
+        service: "object",
+        method: "execute_kw",
+        args: [
           "kbn",
           2,
           "LAfacil123-.-",
           "pos.order.line.delivered",
-          "modify_by_order_line_id",
+          "search",
           [
-            posOrderLineId,
-            {
-              "qty_delivered": qty,
-              "delivery_date": formattedDate // Fecha corregida
-            }
+            [
+              ["order_id", "=", order_id],
+              ["product_id", "=", product_id]
+            ]
           ]
         ]
       },
-      "id": 1
+      id: 1
     };
   
-    console.log("body update", body);
-    const headers = new HttpHeaders({ "Content-Type": "application/json" });
+    //console.log("🔎 Buscando IDs con:", searchBody);
   
-    return this.http.post(this.API_URL, body, { headers });
+    return this.http.post(this.API_URL, searchBody, { headers }).pipe(
+      switchMap((searchResponse: any) => {
+        const ids = searchResponse.result;
+        console.log("📌 IDs encontrados:", ids);
+  
+        if (!ids || ids.length === 0) {
+          return throwError(() => new Error("❌ No se encontraron registros para actualizar."));
+        }
+  
+        // 2️⃣ Actualizar los registros encontrados con "write"
+        const updateBody = {
+          jsonrpc: "2.0",
+          method: "call",
+          params: {
+            service: "object",
+            method: "execute_kw",
+            args: [
+              "kbn",
+              2,
+              "LAfacil123-.-",
+              "pos.order.line.delivered",
+              "write",
+              [ids, { "int_field_1": qty }]
+            ]
+          },
+          id: 2
+        };
+  
+        //console.log("✏️ Actualizando con:", updateBody);
+        return this.http.post(this.API_URL, updateBody, { headers });
+      })
+    );
   }
+  
+
+  // public updatePosOrderLineDelivered(
+  //   number: number,
+  //   string: string,
+  //   order_id: number,
+  //   product_id: number,
+  //   qty: any
+  // ): Observable<any> {
+  //   const body = {
+  //     "jsonrpc": "2.0",
+  //     "method": "call",
+  //     "params": {
+  //       "service": "object",
+  //       "method": "execute_kw",
+  //       "args": [
+  //         "kbn",
+  //         2,
+  //         "LAfacil123-.-",
+  //         "pos.order.line.delivered",
+  //         "write",
+  //         [
+  //           [["order_line_id.order_id", "=", order_id], ["order_line_id.product_id", "=", product_id]], // Filtro
+  //           { "int_field_1": qty }
+  //         ]
+  //       ]
+  //     },
+  //     "id": 1
+  //   };
+  
+  //   console.log("body update", body);
+  //   console.log("body update", body);
+  //   const headers = new HttpHeaders({ "Content-Type": "application/json" });
+  
+  //   return this.http.post(this.API_URL, body, { headers });
+  // }
+
+  
+
+  // public updatePosOrderLineDelivered(
+  //   number: number,
+  //   string: string,
+  //   order_id: number,
+  //   product_id: number,
+  //   qty: any
+  // ): Observable<any> {
+  //   const now = new Date();
+  //   const formattedDate = now.toISOString().slice(0, 19).replace("T", " "); // Convierte a formato válido para Odoo
+  
+  //   const body = {
+  //     "jsonrpc": "2.0",
+  //     "method": "call",
+  //     "params": {
+  //       "service": "object",
+  //       "method": "execute_kw",
+  //       "args": [
+  //         "kbn",
+  //         2,
+  //         "LAfacil123-.-",
+  //         "pos.order.line.delivered",
+  //         "modify_by_order_line_id",
+  //         [
+  //           posOrderLineId,
+  //           {
+  //             "qty_delivered": qty,
+  //             "delivery_date": formattedDate
+  //           }
+  //         ]
+  //       ]
+  //     },
+  //     "id": 1
+  //   };
+  
+  //   console.log("body update", body);
+  //   const headers = new HttpHeaders({ "Content-Type": "application/json" });
+  
+  //   return this.http.post(this.API_URL, body, { headers });
+  // }
   
 
   // public updatePosOrderLineDelivered(number:number,string:string,posOrderLineId: number,qty:any): Observable<any> {
@@ -220,7 +327,7 @@ export class PosOrderService {
               "search_read",
               [],
               {
-                  "fields": ["id", "order_line_id", "qty_delivered", "delivery_date"]
+                  "fields": ["id", "order_id", "product_id", "qty", "delivery_date"]
               }
           ]
       },
