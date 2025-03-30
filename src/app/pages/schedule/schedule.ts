@@ -166,7 +166,8 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
                   console.log("posOrderElement",this.posOrderElement)
                   this.saleOrderLineRetrievedElement.mesa=this.posOrderElement.table_id[0];
                   this.saleOrderLineRetrievedElement.diferencia= this.saleOrderLineRetrievedElement.qty - item2.qty_delivered;
-                  
+                  console.log("this.saleOrderLineRetrievedElement.qty",this.saleOrderLineRetrievedElement.qty)
+                  console.log("item2.qty_delivered",item2.qty_delivered)
                   this.pendingCommands.push(this.saleOrderLineRetrievedElement)
               }
         });
@@ -231,7 +232,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   //   });
   // }
   
-
 
   // Method to remove a line and return the modified array
   removeLine(draftId: number, line: any){
