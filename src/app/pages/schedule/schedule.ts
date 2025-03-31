@@ -85,7 +85,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
       this.router.navigateByUrl('/login');
     }
 
-
     // Ejecutar retrieveAllData() después de 15 segundos
     setTimeout(() => {
       this.retrieveAllData();
@@ -131,6 +130,24 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
       next: (response: any) => {
         this.posOrderLineList=response.result;
         //console.log('getTodayPosOrderLines response : ',response.result);
+        this.getDrinks();
+      },
+      error: (error: any) => {
+        console.log('Error: ' + error);
+      },
+      complete: () => {
+      }
+    });
+  }
+
+  bebidasList:any[]=[];
+  // pol:any
+
+  async getDrinks(){
+    this.opportunityService.getDrinks(this.storedObject.id,this.storedObject.string).subscribe({
+      next: (response: any) => {
+        console.log('getDrinks response: ',response);
+        this.bebidasList=response.result;
         this.getPosOrderLineDeliveredList();
       },
       error: (error: any) => {
@@ -140,6 +157,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
       }
     });
   }
+  
 
   deliveredList:any[]=[];
   saleOrderLineRetrievedElement: any
@@ -164,17 +182,28 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
       }
     });
   }
-  
+
 
   private initializeDataStructures() {
     this.pendingCommands = [];
     this.maxQtyDeliveredItems = [];
   }
   
+  bebidas:any[]=[];
+
   private processOrders() {
     //this.posOrders.forEach(posOrderItem => {
-      this.posOrderLineList.forEach(polItem => {
+      this.posOrderLineList.forEach((polItem, index) => {
         //tada estos e puede reemplazar tranquilamente por un FIND()
+        this.bebidas=[]
+        this.bebidas=this.bebidasList.find(beer => beer.id === polItem.product_id[0]);
+        if(this.bebidas){
+          polItem.isBar=true;
+        }else{
+          polItem.isBar=false;
+        }
+        console.log("polItem"+index,polItem)
+        console.log("bebidas.length"+this.bebidas)
         this.findMaxQtyDelivered(polItem.order_id[0], polItem.product_id[0]);
         //AGREGAR LA MESA CON FIND()
         this.saleOrderSingleElement = this.posOrders.find(item => item.id === polItem.order_id[0]);
@@ -201,21 +230,19 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   private calculatePendingCommands(polItem: any) {
     if (this.maxQtyDeliveredItems.length > 0) {
       console.log("polItem qty:", polItem.qty, "maxQtyDeliveredItems int_field_1:", this.maxQtyDeliveredItems);
-  
+
       polItem.diferencia = polItem.qty - this.maxQtyDeliveredItems[0].int_field_1;
-  
-      if (polItem.diferencia > 0) {
+      if (polItem.diferencia > 0 && !polItem.isBar) {
         this.pendingCommands.push(polItem);
       }
     } else {
       polItem.diferencia=0;
-      this.pendingCommands.push(polItem);
+      if (polItem.diferencia > 0 && !polItem.isBar) {
+        this.pendingCommands.push(polItem);
+      }
     }
   }
   
-
-
-
   //# update
   updatePosOrderLine(order_id:any,product_id:any,qty:any){
     this.posOrderLineService.updatePosOrderLineDelivered(this.storedObject.id,this.storedObject.string,order_id,product_id,qty).subscribe({
@@ -251,147 +278,8 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     // Aquí puedes agregar lógica adicional, por ejemplo, actualizar el estado en el backend
   }
   updateSchedule() {}
+
 }
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-  //MESA
-  // this.deliveredList.forEach((item2, index2) => {
-  //   this.saleOrderLineRetrievedElement = this.saleOrderLineList.find(item => item.id === item2.order_line_id[0]);
-  //       if (item2.qty_delivered < this.saleOrderLineRetrievedElement.qty) {
-  //           this.posOrderElement = this.posOrders.find(item => item.id === this.saleOrderLineRetrievedElement.order_id[0]);
-  //           this.saleOrderLineRetrievedElement.mesa=this.posOrderElement.table_id[0];
-  //           this.saleOrderLineRetrievedElement.diferencia= this.saleOrderLineRetrievedElement.qty - item2.qty_delivered;
-  //           this.pendingCommands.push(this.saleOrderLineRetrievedElement)
-  //       }
-  // });
-  // modifiedServerSaleOrderLineList:any[]=[];
-  // pol:any
-
-  // getDrinks(){
-  //   //let elementId1:any
-  //   this.pol={};
-  //   this.modifiedServerSaleOrderLineList=[]
-  //   this.opportunityService.getDrinks(this.storedObject.id,this.storedObject.string).subscribe({
-  //     next: (response: any) => {
-  //       console.log('getDrinks response : ',response);
-  //       this.serverSaleOrderLineList.forEach((pol, indx) => {
-  //         if(pol.bool_field_1==true){
-  //           this.removeLine(pol.order_id[0],pol.id)
-  //         }
-  //       });
-        
-  //       this.serverSaleOrderLineList.forEach((posOrderLine, ind) => {
-  //         posOrderLine.isbar=false;
-  //         response.result.forEach((bebida, indice) => {
-  //           //console.log(`Índice: ${indice}, bomLine: ${bomLine}`);
-  //           if(posOrderLine.product_id[0]==bebida.id){
-  //             posOrderLine.isBar = true;
-  //           }
-  //           this.pol=posOrderLine
-  //           //console.log(this.pol)
-  //         });
-  //         this.modifiedServerSaleOrderLineList.push(this.pol);
-  //       });
-        
-  //       console.log('modifiedServerSaleOrderLineList: ',this.modifiedServerSaleOrderLineList);
-  //       //setear la cantidad de comandas (que se mostraran) 
-  //       //refactor a la cantidad de comandas reales que se vana  mostrar las que tengan pol bool_fiels_1 false
-  //       this.posOrders.forEach((item, indice) => {
-  //         if(item.lines.length>0){
-  //           this.ff++
-  //         }
-  //       });
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //     },
-  //     complete: () => {
-  //     }
-  //   });
-  // }
-  
-  // removeLine(draftId: number, line: any){
-  //   this.posOrders.forEach((draft, index) => {
-  //     if(draft.id==draftId){
-  //       draft.lines= draft.lines.filter(draftLine => draftLine.id !== line.id);
-  //     }
-  //   });
-  // }
-
-
-
-  // getPosOrderLineDeliveredList(){
-  //   this.posOrderLineService.getPosOrderLineDeliveredList(this.storedObject.id,this.storedObject.string).subscribe({
-  //     next: (response: any) => {
-  //       console.log('getPosOrderLineDelivered response : ',response.result);
-  //       this.deliveredList=response.result;
-  //       this.pendingCommands=[];
-  //       this.maxQtyDeliveredItems=[];
-  //       this.posOrders.forEach((posOrderItem, posOrderIndex) => {
-  //         this.posOrderLineList.forEach((polItem, polIndex) => {
-  //           this.deliveredList.forEach((deliveredItem, deliveredIndex) => {
-  //             //si existe en deliveredList
-  //             if(deliveredItem.order_id ==posOrderItem.id && deliveredItem.product_id == polItem.product_id[0]){
-  //               if(this.maxQtyDeliveredItems.length>0){
-  //                 if(deliveredItem.qty > this.maxQtyDeliveredItems[0].qty){
-  //                   //this.maxQtyDeliveredItems=[];
-  //                   this.maxQtyDeliveredItems.push(deliveredItem);
-  //                 }
-  //               }else{
-  //                 this.maxQtyDeliveredItems.push(deliveredItem);
-  //               }
-  //             }
-  //           });
-  //           console.log("maxQtyDeliveredItems list ",this.maxQtyDeliveredItems);
-  //           //si hay registros en pos_order_line_delivered model hace la peracion, else lo agreega directo
-  //           if(this.maxQtyDeliveredItems.length>0){
-  //             console.log("politem qty: "+polItem.qty+" DeliveredItemqty: "+this.maxQtyDeliveredItems[0].qty)
-  //             polItem.diferencia=polItem.qty-this.maxQtyDeliveredItems[0].qty;
-  //             if(polItem.diferencia>0)
-  //             this.pendingCommands.push(polItem)
-  //           }else{
-  //             this.pendingCommands.push(polItem)
-  //           }
-  //         });
-  //       });
-       
-  //       console.log('pending commands',this.pendingCommands);
-  //     },
-  //     error: (error: any) => {
-  //       //alert('Error: ' + error);
-  //       console.log('Error: ' + error);
-  //     },
-  //     complete: () => {
-  //       //console.log('getDrafts complete');
-  //     }
-  //   });
-  // }
-
-
-
-
-  // updateSchedule() {
-  //   if (this.scheduleList) {
-  //     this.scheduleList.closeSlidingItems();
-  //   }
-
-  //   this.confData.getTimeline(this.dayIndex, this.queryText, this.excludeTracks, this.segment).subscribe((data: any) => {
-  //     this.shownSessions = data.shownSessions;
-  //     this.groups = data.groups;
-  //   });
-  // }
