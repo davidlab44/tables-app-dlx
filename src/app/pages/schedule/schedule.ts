@@ -62,7 +62,6 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
 
   ionViewDidEnter() {
     this.setSesion();
-    
   }
 
   ionViewWillLeave() {
@@ -85,6 +84,19 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     }else{
       this.router.navigateByUrl('/login');
     }
+
+
+    // Ejecutar retrieveAllData() después de 15 segundos
+    setTimeout(() => {
+      this.retrieveAllData();
+
+      // Luego ejecutarlo cada 25 segundos indefinidamente
+      setInterval(() => {
+        this.retrieveAllData();
+      }, 25000);
+    }, 15000);
+
+
   }
 
   retrieveAllData(){
