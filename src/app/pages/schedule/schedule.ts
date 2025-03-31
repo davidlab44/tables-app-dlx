@@ -78,7 +78,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     if (storedObject) {
       const myObject = JSON.parse(storedObject);
       this.storedObject=myObject;
-      console.log('stored Object',this.storedObject)
+      //console.log('stored Object',this.storedObject)
     }
     if(this.storedObject.id>0,this.storedObject.string.length>0){
       this.retrieveAllData();
@@ -97,14 +97,14 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     this.posOrderLineService.getLast24HoursPosOrders(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
         this.posOrders=response.result;
-        console.log('getPosOrderDrafts ',response.result);
+        //console.log('getPosOrderDrafts ',response.result);
         this.getLast24HoursPosOrderLines();
       },
       error: (error: any) => {
         console.log('Error: ' + error);
       },
       complete: () => {
-        console.log('getPosOrderDrafts complete');
+        //console.log('getPosOrderDrafts complete');
       }
     });
   }
@@ -118,7 +118,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
     this.posOrderLineService.getLast24HoursPosOrderLines(this.storedObject.id,this.storedObject.string).subscribe({
       next: (response: any) => {
         this.posOrderLineList=response.result;
-        console.log('getTodayPosOrderLines response : ',response.result);
+        //console.log('getTodayPosOrderLines response : ',response.result);
         this.getPosOrderLineDeliveredList();
       },
       error: (error: any) => {
@@ -134,6 +134,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   posOrderElement: any
   deliveredListRow: any
   maxQtyDeliveredItems:any[]=[];
+  saleOrderSingleElement:any
 
   getPosOrderLineDeliveredList() {
     this.posOrderLineService.getPosOrderLineDeliveredList(this.storedObject.id, this.storedObject.string).subscribe({
@@ -159,13 +160,16 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   }
   
   private processOrders() {
-    this.posOrders.forEach(posOrderItem => {
+    //this.posOrders.forEach(posOrderItem => {
       this.posOrderLineList.forEach(polItem => {
-        this.findMaxQtyDelivered(posOrderItem.id, polItem.product_id[0]);
-        polItem.mesa=posOrderItem.table_id[0];
+        //tada estos e puede reemplazar tranquilamente por un FIND()
+        this.findMaxQtyDelivered(polItem.order_id[0], polItem.product_id[0]);
+        //AGREGAR LA MESA CON FIND()
+        this.saleOrderSingleElement = this.posOrders.find(item => item.id === polItem.order_id[0]);
+        polItem.mesa=this.saleOrderSingleElement.table_id[0];
         this.calculatePendingCommands(polItem);
       });
-    });
+    //});
   }
   
   private findMaxQtyDelivered(orderId: number, productId: number) {
@@ -179,8 +183,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
         }
       }
     });
-  
-    console.log("maxQtyDeliveredItems list", this.maxQtyDeliveredItems);
+    //console.log("maxQtyDeliveredItems list", this.maxQtyDeliveredItems);
   }
   
   private calculatePendingCommands(polItem: any) {
@@ -205,7 +208,7 @@ export class SchedulePage implements OnInit,ViewWillEnter,ViewDidEnter,ViewWillL
   updatePosOrderLine(order_id:any,product_id:any,qty:any){
     this.posOrderLineService.updatePosOrderLineDelivered(this.storedObject.id,this.storedObject.string,order_id,product_id,qty).subscribe({
       next: (response: any) => {
-        console.log('updatePosOrderLineDelivered response : ',response.result);
+        //console.log('updatePosOrderLineDelivered response : ',response.result);
         console.log('updatePosOrderLineDelivered response : ',response.result);
         this.retrieveAllData();
       },

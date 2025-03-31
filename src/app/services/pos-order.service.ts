@@ -112,8 +112,10 @@ export class PosOrderService {
     return this.http.post(this.API_URL, body, { headers });
   }
 
+
   public updatePosOrderLineDelivered(
-    number:number,string:string,
+    number: number,
+    string: string,
     order_id: number,
     product_id: number,
     qty: any
@@ -144,18 +146,44 @@ export class PosOrderService {
       id: 1
     };
   
-    //console.log("🔎 Buscando IDs con:", searchBody);
-  
     return this.http.post(this.API_URL, searchBody, { headers }).pipe(
       switchMap((searchResponse: any) => {
         const ids = searchResponse.result;
         console.log("📌 IDs encontrados:", ids);
   
         if (!ids || ids.length === 0) {
-          return throwError(() => new Error("❌ No se encontraron registros para actualizar."));
+          console.log("⚠️ No se encontraron registros, creando uno nuevo...");
+  
+          // 2️⃣ Si no existen registros, crearlo con "create"
+          const createBody = {
+            jsonrpc: "2.0",
+            method: "call",
+            params: {
+              service: "object",
+              method: "execute_kw",
+              args: [
+                "kbn",
+                2,
+                "LAfacil123-.-",
+                "pos.order.line.delivered",
+                "create",
+                [
+                  {
+                    order_id: order_id,
+                    product_id: product_id,
+                    int_field_1: qty,
+                    qty: qty
+                  }
+                ]
+              ]
+            },
+            id: 2
+          };
+  
+          return this.http.post(this.API_URL, createBody, { headers });
         }
   
-        // 2️⃣ Actualizar los registros encontrados con "write"
+        // 3️⃣ Si existen registros, actualizarlos con "write"
         const updateBody = {
           jsonrpc: "2.0",
           method: "call",
@@ -168,17 +196,17 @@ export class PosOrderService {
               "LAfacil123-.-",
               "pos.order.line.delivered",
               "write",
-              [ids, { "int_field_1": qty }]
+              [ids, { int_field_1: qty }]
             ]
           },
-          id: 2
+          id: 3
         };
   
-        //console.log("✏️ Actualizando con:", updateBody);
         return this.http.post(this.API_URL, updateBody, { headers });
       })
     );
   }
+
 
   public getPosOrderLineDeliveredList(number:number,string:string): Observable<any> {
     const body = {
@@ -218,6 +246,78 @@ export class PosOrderService {
 
 
 
+
+
+
+
+  // public updatePosOrderLineDelivered(
+  //   number:number,string:string,
+  //   order_id: number,
+  //   product_id: number,
+  //   qty: any
+  // ): Observable<any> {
+  //   const headers = new HttpHeaders({ "Content-Type": "application/json" });
+  
+  //   // 1️⃣ Buscar los IDs de los registros con "search"
+  //   const searchBody = {
+  //     jsonrpc: "2.0",
+  //     method: "call",
+  //     params: {
+  //       service: "object",
+  //       method: "execute_kw",
+  //       args: [
+  //         "kbn",
+  //         2,
+  //         "LAfacil123-.-",
+  //         "pos.order.line.delivered",
+  //         "search",
+  //         [
+  //           [
+  //             ["order_id", "=", order_id],
+  //             ["product_id", "=", product_id]
+  //           ]
+  //         ]
+  //       ]
+  //     },
+  //     id: 1
+  //   };
+  
+  //   //console.log("🔎 Buscando IDs con:", searchBody);
+  
+  //   return this.http.post(this.API_URL, searchBody, { headers }).pipe(
+  //     switchMap((searchResponse: any) => {
+  //       const ids = searchResponse.result;
+  //       console.log("📌 IDs encontrados:", ids);
+  
+  //       if (!ids || ids.length === 0) {
+  //         return throwError(() => new Error("❌ No se encontraron registros para actualizar."));
+  //         CHAT GPT HERE!
+  //       }
+  
+  //       // 2️⃣ Actualizar los registros encontrados con "write"
+  //       const updateBody = {
+  //         jsonrpc: "2.0",
+  //         method: "call",
+  //         params: {
+  //           service: "object",
+  //           method: "execute_kw",
+  //           args: [
+  //             "kbn",
+  //             2,
+  //             "LAfacil123-.-",
+  //             "pos.order.line.delivered",
+  //             "write",
+  //             [ids, { "int_field_1": qty }]
+  //           ]
+  //         },
+  //         id: 2
+  //       };
+  
+  //       //console.log("✏️ Actualizando con:", updateBody);
+  //       return this.http.post(this.API_URL, updateBody, { headers });
+  //     })
+  //   );
+  // }
 
 
 

@@ -16,25 +16,25 @@ import { UserData } from './providers/user-data';
 export class AppComponent implements OnInit {
   appPages = [
     {
-      title: 'Inicio',
-      url: '/app/tabs/schedule',
-      icon: 'home'
-    },
-    {
       title: 'Cocina',
-      url: '/app/tabs/kitchen',
+      url: '/app/tabs/schedule',
       icon: 'bonfire'
-    },
-    {
-      title: 'Bar',
-      url: '/app/tabs/bar',
-      icon: 'wine'
-    },
-    {
-      title: 'Despachado',
-      url: '/app/tabs/speakers',
-      icon: 'checkbox'
     }
+    // {
+    //   title: 'Cocina',
+    //   url: '/app/tabs/kitchen',
+    //   icon: 'bonfire'
+    // },
+    // {
+    //   title: 'Bar',
+    //   url: '/app/tabs/bar',
+    //   icon: 'wine'
+    // },
+    // {
+    //   title: 'Despachado',
+    //   url: '/app/tabs/speakers',
+    //   icon: 'checkbox'
+    // }
   ];
   // appPages = [
   //   {

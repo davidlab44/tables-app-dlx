@@ -27,7 +27,7 @@
   <ion-toolbar *ngIf="!ios">
     <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
       <ion-segment-button value="all">
-        Comandas 
+        Pendientes ({{pendingCommands.length}}) 
       </ion-segment-button>
     </ion-segment>
   </ion-toolbar>
