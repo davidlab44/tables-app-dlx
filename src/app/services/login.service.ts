@@ -26,7 +26,7 @@ export class LoginService {
       },
       "id": 2
     };
-    return this.http.post<any>('/jsonrpc', body);
+    return this.http.post<any>(environment.apiHost, body);
   }
 
   public retrieveUserData(id:string,p:string): Observable<any> {
@@ -48,6 +48,6 @@ export class LoginService {
       },
       "id": 2
     };
-    return this.http.post<any>('/jsonrpc', body);
+    return this.http.post<any>(environment.apiHost, body);
   }
 }

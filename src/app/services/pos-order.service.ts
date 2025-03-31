@@ -12,7 +12,6 @@ import { SaleOrderDraft } from '../interfaces/sale-order';
 export class PosOrderService {
 
   private API_URL = environment.apiHost;
-  private db = environment.apiHost;
 
   constructor(private http: HttpClient) { }
 
@@ -91,7 +90,7 @@ export class PosOrderService {
         "service": "object",
         "method": "execute_kw",
         "args": [
-            "kbn",
+            environment.db,
             2,
             "LAfacil123-.-",
             "pos.order.line.delivered",
@@ -130,7 +129,7 @@ export class PosOrderService {
         service: "object",
         method: "execute_kw",
         args: [
-          "kbn",
+          environment.db,
           2,
           "LAfacil123-.-",
           "pos.order.line.delivered",
@@ -162,7 +161,7 @@ export class PosOrderService {
               service: "object",
               method: "execute_kw",
               args: [
-                "kbn",
+                environment.db,
                 2,
                 "LAfacil123-.-",
                 "pos.order.line.delivered",
@@ -191,7 +190,7 @@ export class PosOrderService {
             service: "object",
             method: "execute_kw",
             args: [
-              "kbn",
+              environment.db,
               2,
               "LAfacil123-.-",
               "pos.order.line.delivered",
@@ -216,7 +215,7 @@ export class PosOrderService {
           "service": "object",
           "method": "execute_kw",
           "args": [
-              "kbn",
+              environment.db,
               number,
               string,
               "pos.order.line.delivered",
@@ -266,7 +265,7 @@ export class PosOrderService {
   //       service: "object",
   //       method: "execute_kw",
   //       args: [
-  //         "kbn",
+  //         environment.db,
   //         2,
   //         "LAfacil123-.-",
   //         "pos.order.line.delivered",
@@ -302,7 +301,7 @@ export class PosOrderService {
   //           service: "object",
   //           method: "execute_kw",
   //           args: [
-  //             "kbn",
+  //             environment.db,
   //             2,
   //             "LAfacil123-.-",
   //             "pos.order.line.delivered",
@@ -337,7 +336,7 @@ export class PosOrderService {
   //       "service": "object",
   //       "method": "execute_kw",
   //       "args": [
-  //         "kbn",
+  //         environment.db,
   //         2,
   //         "LAfacil123-.-",
   //         "pos.order.line.delivered",
@@ -377,7 +376,7 @@ export class PosOrderService {
   //       "service": "object",
   //       "method": "execute_kw",
   //       "args": [
-  //         "kbn",
+  //         environment.db,
   //         2,
   //         "LAfacil123-.-",
   //         "pos.order.line.delivered",
@@ -411,7 +410,7 @@ export class PosOrderService {
   //         "service": "object",
   //         "method": "execute_kw",
   //         "args": [
-  //             "kbn",
+  //             environment.db,
   //             2,
   //             "LAfacil123-.-",
   //             "pos.order.line.delivered",
