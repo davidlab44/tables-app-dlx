@@ -7,7 +7,7 @@ export const environment = {
   production: false,
   //apiHost: 'http://0.0.0.0:55774/jsonrpc'
   apiHost: '/jsonrpc',
-  db:'kbn'
+  db:'cst'
 };
 
 /*

@@ -62,10 +62,11 @@
                       <table class="order-table">
                         <thead>
                           <tr>
-                            <th>Cantidad</th>
+                            <th>Ct</th>
                             <th>Producto</th>
                             <th>Mesa</th>
-                            <th>Despachar</th>
+                            <th>Nota</th>
+                            <th>Ok</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -75,9 +76,10 @@
                               <b *ngIf="sol.diferencia == 0">{{ sol.qty }}</b>
                             </td>
                             <td>
-                              {{ sol.product_id[1] }} bar: {{sol.isBar}}
+                              <b>{{ sol.product_id[1] }}</b>
                             </td>
                             <td>{{ sol.mesa }}</td>
+                            <td>{{ sol.note }}</td>
                             <td>
                               <ion-checkbox class="custom-checkbox" (ionChange)="markAsDispatched($event, sol)"></ion-checkbox>
                             </td>
@@ -86,7 +88,6 @@
                       </table>
                     </ion-col>
                   </ion-row>
-                  
                 </div>
                 <ion-item-options>
                   <ion-item-option color="favorite">
@@ -104,4 +105,3 @@
     </ion-grid>
   </ion-item>
 </ion-content>
-

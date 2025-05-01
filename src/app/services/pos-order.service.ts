@@ -68,7 +68,7 @@ export class PosOrderService {
             [["create_date", ">", formattedYesterday]] // Filtro por últimos 24 horas
           ],
           {
-            "fields": ["id", "order_id", "product_id", "price_unit", "qty", "int_field_1", "create_date"], // Campos a leer
+            "fields": ["id", "order_id", "product_id", "price_unit", "qty", "int_field_1", "note", "create_date"], // Campos a leer
           }
         ]
       },
