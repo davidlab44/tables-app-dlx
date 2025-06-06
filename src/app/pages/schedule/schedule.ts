@@ -121,7 +121,7 @@ export class SchedulePage {
       const order = this.posOrders.find(item => item.id === polItem.order_id[0]);
       polItem.mesa = order?.table_id[0] || null;
       polItem.mesaName = (this.mesas.find(m => m.id === order?.table_id[0] ) || {}).name || null;
-      console.log("stop")
+      //console.log("stop")
       
       this.findMaxQtyDelivered(polItem.order_id[0], polItem.product_id[0]);
       this.calculatePendingCommands(polItem);
