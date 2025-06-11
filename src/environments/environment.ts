@@ -6,7 +6,8 @@
 export const environment = {
   production: false,
   //apiHost: 'http://0.0.0.0:55774/jsonrpc'
-  apiHost: '/jsonrpc',
+  apiHost: 'https://chrisantemogourmet.com/jsonrpc',
+  //apiHost: '/jsonrpc',
   db:'cst'
 };
 

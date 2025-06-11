@@ -68,7 +68,8 @@ export class PosOrderService {
             [["create_date", ">", formattedYesterday]] // Filtro por últimos 24 horas
           ],
           {
-            "fields": ["id", "order_id", "product_id", "price_unit", "qty", "int_field_1", "note", "create_date"], // Campos a leer
+            "fields": ["id", "order_id", "product_id", "price_unit", "qty", "int_field_1", "note", "create_date"],
+            "context": { "lang": "es_CO" }
           }
         ]
       },
@@ -222,7 +223,8 @@ export class PosOrderService {
               "search_read",
               [],
               {
-                  "fields": ["id", "order_id", "product_id", "qty", "int_field_1", "delivery_date"]
+                  "fields": ["id", "order_id", "product_id", "qty", "int_field_1", "delivery_date"],
+                  "context": { "lang": "es_CO" }
               }
           ]
       },
