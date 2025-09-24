@@ -6,6 +6,8 @@ import { StatusBar } from '@capacitor/status-bar';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { Storage } from '@ionic/storage-angular';
 import { UserData } from './providers/user-data';
+import { OpportunityService } from './services/opportunity.service';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -62,6 +64,7 @@ export class AppComponent implements OnInit {
   loggedIn = false;
   dark = false;
   public showMenu = true; 
+  posCategories: any[] = [];
 
   constructor(
     private menu: MenuController,
@@ -71,25 +74,28 @@ export class AppComponent implements OnInit {
     private userData: UserData,
     private swUpdate: SwUpdate,
     private toastCtrl: ToastController,
+    private opportunityService:OpportunityService
   ) {
-    this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        // Check if the current route is '/login'
-        if (event.url === '/login' || event.url === '/signup' ||  event.url === '/app/tabs/about' || event.url === '') {
-          this.showMenu = false; // Hide the menu
-          // if(event.url === '/app/tabs/about'){
-          //   window.open('app/tabs/about', '_blank');
-          // }
-        } else {
-          this.showMenu = true; // Show the menu on other routes
-        }
-      }
-    });
-    this.initializeApp();
+    // this.router.events.subscribe((event) => {
+    //   if (event instanceof NavigationEnd) {
+    //     // Check if the current route is '/login'
+    //     if (event.url === '/login' || event.url === '/signup' ||  event.url === '/app/tabs/about' || event.url === '') {
+    //       this.showMenu = true; // Hide the menu
+    //       // if(event.url === '/app/tabs/about'){
+    //       //   window.open('app/tabs/about', '_blank');
+    //       // }
+    //     } else {
+    //       this.showMenu = true; // Show the menu on other routes
+    //     }
+    //   }
+    // });
+    // this.initializeApp();
   }
 
   async ngOnInit() {
-    await this.storage.create();
+    console.log('hittttttttttttttttman')
+    //await this.storage.create();
+
     //this.checkLoginStatus();
     //this.listenForLoginEvents();
 
@@ -113,7 +119,22 @@ export class AppComponent implements OnInit {
     //     .then(() => window.location.reload());
     // });
 
+    this.showMenu=true;
+    this.getPosCategories();
+  }
 
+
+  getPosCategories() {
+    this.opportunityService.getPosCategories(environment.i, environment.p).subscribe({
+      next: response => {
+        this.posCategories = response.result;
+        console.log("response",response)
+        console.log("pos category",this.posCategories)
+        //this.getPosOrderLineDeliveredList();
+      },
+      error: error => console.error('Error:', error),
+      complete: () => {}
+    });
   }
 
   initializeApp() {

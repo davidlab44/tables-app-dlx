@@ -1,4 +1,4 @@
-export interface Vehicle {
-    id:number;
-    name:string;
-}
+// export interface Vehicle {
+//     id:number;
+//     name:string;
+// }

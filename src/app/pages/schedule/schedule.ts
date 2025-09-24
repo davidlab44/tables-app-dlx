@@ -6,6 +6,7 @@ import { UserData } from '../../providers/user-data';
 import { OpportunityService } from '../../services/opportunity.service';
 import { PosOrderService } from '../../services/pos-order.service';
 import { TableService } from '../../services/table.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'page-schedule',
@@ -46,30 +47,27 @@ export class SchedulePage {
   updateSchedule(){}
 
   ionViewDidEnter() {
-    this.setSesion();
+    this.getDrinks();
   }
 
-  setSesion() {
-    const storedData = localStorage.getItem('myObjectKey');
-    if (storedData) {
-      this.storedObject = JSON.parse(storedData);
-    }
-
-    if (this.storedObject?.id && this.storedObject?.string) {
-      this.retrieveAllData();
-      setInterval(() => this.retrieveAllData(), 25000);
-    } else {
-      this.router.navigateByUrl('/login');
-    }
+  getDrinks() {
+    this.opportunityService.getDrinks(environment.i, environment.p).subscribe({
+      next: response => {
+        this.bebidasList = response.result;
+        //this.getPosOrderLineDeliveredList();
+      },
+      error: error => console.error('Error:', error),
+      complete: () => {}
+    });
   }
 
-  retrieveAllData() {
-    this.getLast24HoursPosOrders();
-    this.getMesas();
-  }
+ 
+
+
+
 
   getLast24HoursPosOrders() {
-    this.posOrderService.getLast24HoursPosOrders(this.storedObject.id, this.storedObject.string).subscribe({
+    this.posOrderService.getLast24HoursPosOrders(environment.i, environment.p).subscribe({
       next: response => {
         this.posOrders = response.result;
         this.getLast24HoursPosOrderLines();
@@ -80,7 +78,7 @@ export class SchedulePage {
   }
 
   getLast24HoursPosOrderLines() {
-    this.posOrderService.getLast24HoursPosOrderLines(this.storedObject.id, this.storedObject.string).subscribe({
+    this.posOrderService.getLast24HoursPosOrderLines(environment.i, environment.p).subscribe({
       next: response => {
         this.posOrderLineList = response.result;
         this.getDrinks();
@@ -90,19 +88,10 @@ export class SchedulePage {
     });
   }
 
-  getDrinks() {
-    this.opportunityService.getDrinks(this.storedObject.id, this.storedObject.string).subscribe({
-      next: response => {
-        this.bebidasList = response.result;
-        this.getPosOrderLineDeliveredList();
-      },
-      error: error => console.error('Error:', error),
-      complete: () => {}
-    });
-  }
+  
 
   getPosOrderLineDeliveredList() {
-    this.posOrderService.getPosOrderLineDeliveredList(this.storedObject.id, this.storedObject.string).subscribe({
+    this.posOrderService.getPosOrderLineDeliveredList(environment.i, environment.p).subscribe({
       next: response => {
         this.deliveredList = response.result;
         this.processOrders();
@@ -121,8 +110,6 @@ export class SchedulePage {
       const order = this.posOrders.find(item => item.id === polItem.order_id[0]);
       polItem.mesa = order?.table_id[0] || null;
       polItem.mesaName = (this.mesas.find(m => m.id === order?.table_id[0] ) || {}).name || null;
-      //console.log("stop")
-      
       this.findMaxQtyDelivered(polItem.order_id[0], polItem.product_id[0]);
       this.calculatePendingCommands(polItem);
     });
@@ -138,16 +125,15 @@ export class SchedulePage {
     const maxDelivered = this.maxQtyDeliveredItems[0]?.int_field_1 || 0;
     polItem.diferencia = polItem.qty - maxDelivered;
     
-    if (polItem.diferencia > 0 && !polItem.isBar) {
+    if (polItem.diferencia > 0 && !polItem.isBar && polItem.mesa>0 && polItem.mesaName.length>0) {
       this.pendingCommands.push(polItem);
     }
   }
 
   updatePosOrderLine(order_id: any, product_id: any, qty: any) {
-    this.posOrderService.updatePosOrderLineDelivered(this.storedObject.id, this.storedObject.string, order_id, product_id, qty).subscribe({
+    this.posOrderService.updatePosOrderLineDelivered(environment.i, environment.p, order_id, product_id, qty).subscribe({
       next: response => {
         console.log('updatePosOrderLineDelivered response:', response.result);
-        this.retrieveAllData();
       },
       error: error => console.error('Error:', error),
       complete: () => {}
@@ -164,10 +150,9 @@ export class SchedulePage {
   }
 
   getMesas() {
-    this.tableService.getTables(this.storedObject.id, this.storedObject.string).subscribe({
+    this.tableService.getTables(environment.i, environment.p).subscribe({
       next: response => {
         this.mesas = response.result;
-        //this.getLast24HoursPosOrderLines();
       },
       error: error => console.error('Error:', error),
       complete: () => {}

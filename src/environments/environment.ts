@@ -6,9 +6,11 @@
 export const environment = {
   production: false,
   //apiHost: 'http://0.0.0.0:55774/jsonrpc'
-  apiHost: 'https://chrisantemogourmet.com/jsonrpc',
-  //apiHost: '/jsonrpc',
-  db:'cst'
+  //apiHost: 'https://cst-test.mikrobots.com/jsonrpc',
+  apiHost: '/jsonrpc',
+  db:'cst',
+  i:2,
+  p:'LAfacil123-.-'
 };
 
 /*

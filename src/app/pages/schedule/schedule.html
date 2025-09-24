@@ -40,7 +40,42 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content fullscreen="true">
+
+<ion-content>
+
+  <!-- <pre>{{bebidasList | json}}</pre> -->
+  <!-- <h2>hello</h2>
+
+  <div>
+    <div *ngFor="let p of bebidas">
+      <h6>1</h6>
+    </div>
+  </div> -->
+  <ion-grid>
+    <ion-row>
+      <ion-col
+        size="6"
+        size-md="4"
+        size-lg="3"
+        *ngFor="let p of bebidasList"
+      >
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>{{ p.name }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <!-- <p><strong>Precio:</strong> {{ p.list_price | currency:'COP':'symbol-narrow' }}</p> -->
+            <!-- <p><strong>Categoría:</strong> {{ p.categ_id[1] }}</p> -->
+            <p><strong>Stock:</strong> {{ p.qty_available }}</p> 
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<!-- <ion-content fullscreen="true">
   <ion-item>
     <ion-header collapse="condense">
       <ion-toolbar>
@@ -104,4 +139,4 @@
       </ion-row>
     </ion-grid>
   </ion-item>
-</ion-content>
+</ion-content> -->

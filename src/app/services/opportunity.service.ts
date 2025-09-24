@@ -55,15 +55,42 @@ export class OpportunityService {
           "search_read",
           [
             [
-              ["type", "=", "product"],
-              // ["pos_categ_ids", "=", 1],
+              // ["type", "=", "product"],
+              ["pos_categ_ids", "=", 4],
             ],
-            ["id"]
+            // ["id","name","qty_available","","create_date"]
+            ["id","name","qty_available","create_date"]
           ],
           {}
         ]
       }
     };
+    return this.http.post<any>(this.API_URL, body);
+  }
+
+
+   public getPosCategories(id:number,password:string): Observable<any> {
+    const body = {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+          environment.db,
+          id,
+          password,
+          "pos.category",
+          "search_read",
+          [
+            [],
+            ["id", "name", "parent_id"]
+          ]
+        ]
+      }
+    };
+    console.log('url',environment.apiHost);
+    console.log('peticion body',body);
     return this.http.post<any>(this.API_URL, body);
   }
 

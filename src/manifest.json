@@ -1,6 +1,6 @@
 {
-  "name": "Gpharma",
-  "short_name": "Gpharma",
+  "name": "app",
+  "short_name": "app",
   "start_url": "index.html",
   "display": "standalone",
   "icons": [
