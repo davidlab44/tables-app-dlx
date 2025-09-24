@@ -49,61 +49,6 @@ const routes: Routes = [
         ]
       },
       {
-        path: 'tags',
-        children: [
-          {
-            path: '',
-            loadChildren: () => import('../tags/tags.module').then(m => m.TagsModule)
-          }
-        ]
-      },
-      {
-        path: 'pick',
-        children: [
-          {
-            path: '',
-            loadChildren: () => import('../pick/pick.module').then(m => m.PickModule)
-          }
-        ]
-      },
-      {
-        path: 'prod',
-        children: [
-          {
-            path: '',
-            loadChildren: () => import('../prod/prod.module').then(m => m.ProdModule)
-          }
-        ]
-      },
-      {
-        path: 'production',
-        children: [
-          {
-            path: '',
-            loadChildren: () => import('../production/production.module').then(m => m.ProductionModule)
-          }
-        ]
-      },
-
-      {
-        path: 'kitchen',
-        children: [
-          {
-            path: '',
-            loadChildren: () => import('../kitchen/kitchen.module').then(m => m.KitchenModule)
-          }
-        ]
-      },
-      {
-        path: 'bar',
-        children: [
-          {
-            path: '',
-            loadChildren: () => import('../bar/bar.module').then(m => m.BarModule)
-          }
-        ]
-      },
-      {
         path: 'about',
         children: [
           {

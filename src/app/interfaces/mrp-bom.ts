@@ -1,4 +1,4 @@
-import { Vehicle } from "./vehicle";
+
 
 export interface MrpBom {
     id: number;
