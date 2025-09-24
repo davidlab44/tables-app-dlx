@@ -7,6 +7,7 @@ import { OpportunityService } from '../../services/opportunity.service';
 import { PosOrderService } from '../../services/pos-order.service';
 import { TableService } from '../../services/table.service';
 import { environment } from '../../../environments/environment';
+import { ActivatedRoute } from '@angular/router'
 
 @Component({
   selector: 'page-schedule',
@@ -25,7 +26,8 @@ export class SchedulePage {
   posOrderLineList: any[] = [];
   pendingCommands: any[] = [];
   deliveredList: any[] = [];
-  bebidasList: any[] = [];
+  productList: any[] = [];
+  filteredProductList: any[] = [];
   maxQtyDeliveredItems: any[] = [];
   queryText:any
   mesas: any[] = [];
@@ -41,19 +43,43 @@ export class SchedulePage {
     public config: Config,
     private opportunityService: OpportunityService,
     private posOrderService: PosOrderService,
-    private tableService: TableService
+    private tableService: TableService,
+    private route: ActivatedRoute
   ) {}
 
-  updateSchedule(){}
-
-  ionViewDidEnter() {
-    this.getDrinks();
+  hash:string='';
+  ngOnInit() {
+    this.route.queryParams.subscribe(params => {
+      const id = params['id'];
+      console.log('ID categoría recibida:', id);
+      if(Number(id)>0){
+        this.getProductByCat(Number(id));
+      }else{
+        this.getProductByCat(2);
+      }
+    });
+    console.log("ngOnInit")
   }
 
-  getDrinks() {
-    this.opportunityService.getDrinks(environment.i, environment.p).subscribe({
+  updateSchedule(){
+    this.filteredProductList = this.searchProducts(this.queryText, this.productList);
+    console.log("filtered",this.productList);
+    if(this.filteredProductList && this.filteredProductList.length && this.filteredProductList.length==0){
+      this.filteredProductList=this.productList
+    }
+  }
+
+  ionViewDidEnter() {
+    console.log("ionViewDidEnter")
+  }
+
+  getProductByCat(categId:number) {
+    console.log('getProductByCategory checking')
+    this.opportunityService.getProductsByCat(environment.i, environment.p,categId).subscribe({
       next: response => {
-        this.bebidasList = response.result;
+    console.log('getProductByCat',response)
+        this.productList = response.result;
+        this.filteredProductList = response.result;
         //this.getPosOrderLineDeliveredList();
       },
       error: error => console.error('Error:', error),
@@ -61,9 +87,12 @@ export class SchedulePage {
     });
   }
 
- 
-
-
+  searchProducts(hash: string, productList: any[]): any[] {
+    if (!hash || hash=='') return productList;
+    return productList.filter(product =>
+      product.name.toLowerCase().includes(hash.toLowerCase())
+    );
+  }
 
 
   getLast24HoursPosOrders() {
@@ -81,14 +110,12 @@ export class SchedulePage {
     this.posOrderService.getLast24HoursPosOrderLines(environment.i, environment.p).subscribe({
       next: response => {
         this.posOrderLineList = response.result;
-        this.getDrinks();
       },
       error: error => console.error('Error:', error),
       complete: () => {}
     });
   }
 
-  
 
   getPosOrderLineDeliveredList() {
     this.posOrderService.getPosOrderLineDeliveredList(environment.i, environment.p).subscribe({
@@ -105,7 +132,7 @@ export class SchedulePage {
     this.pendingCommands = [];
     
     this.posOrderLineList.forEach(polItem => {
-      polItem.isBar = !!this.bebidasList.find(beer => beer.id === polItem.product_id[0]);
+      polItem.isBar = !!this.productList.find(beer => beer.id === polItem.product_id[0]);
       
       const order = this.posOrders.find(item => item.id === polItem.order_id[0]);
       polItem.mesa = order?.table_id[0] || null;

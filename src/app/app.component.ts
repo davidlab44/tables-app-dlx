@@ -108,17 +108,19 @@ appPages=[];
     this.getPosCategories();
   }
 
+
   getPosCategories() {
     this.opportunityService.getPosCategories(environment.i, environment.p).subscribe({
       next: response => {
         this.posCategories = response.result;
-        console.log("response", response);
-        console.log("pos category", this.posCategories);
+        // console.log("response", response);
+        // console.log("pos category", this.posCategories);
 
         if (this.posCategories?.length) {
           this.appPages = this.posCategories.map((cat: any) => ({
             title: cat.name,
-            url: '/app/tabs/map',
+            url: '/app/tabs/schedule',     
+            queryParams: { id: cat.id },  
             icon: 'log-in',
             id: cat.id
           }));
@@ -128,6 +130,52 @@ appPages=[];
       complete: () => {}
     });
   }
+
+
+
+  // getPosCategories() {
+  //   this.opportunityService.getPosCategories(environment.i, environment.p).subscribe({
+  //     next: response => {
+  //       this.posCategories = response.result;
+  //       console.log("response", response);
+  //       console.log("pos category", this.posCategories);
+
+  //       if (this.posCategories?.length) {
+  //         this.appPages = this.posCategories.map((cat: any) => ({
+  //           title: cat.name,
+  //           url: `/app/tabs/map?id=${cat.id}`,  // ✅ id como query param
+  //           icon: 'log-in',
+  //           id: cat.id
+  //         }));
+  //       }
+  //     },
+  //     error: error => console.error('Error:', error),
+  //     complete: () => {}
+  //   });
+  // }
+
+
+
+  // getPosCategories() {
+  //   this.opportunityService.getPosCategories(environment.i, environment.p).subscribe({
+  //     next: response => {
+  //       this.posCategories = response.result;
+  //       console.log("response", response);
+  //       console.log("pos category", this.posCategories);
+
+  //       if (this.posCategories?.length) {
+  //         this.appPages = this.posCategories.map((cat: any) => ({
+  //           title: cat.name,
+  //           url: '/app/tabs/map',
+  //           icon: 'log-in',
+  //           id: cat.id
+  //         }));
+  //       }
+  //     },
+  //     error: error => console.error('Error:', error),
+  //     complete: () => {}
+  //   });
+  // }
 
 
 

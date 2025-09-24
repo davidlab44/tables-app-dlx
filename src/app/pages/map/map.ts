@@ -7,7 +7,7 @@ import { darkStyle } from './map-dark-style';
 import { SaleOrderService } from '../../services/sale-order.service';
 import { Router } from '@angular/router';
 import { AlertController, IonList, IonRouterOutlet, LoadingController, ModalController, ToastController, Config } from '@ionic/angular';
-
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'page-map',
@@ -22,12 +22,19 @@ export class MapPage implements ViewDidEnter,AfterViewInit {
   ios=false
     
   constructor(private saleOrderService:SaleOrderService, public router: Router,
-    public routerOutlet: IonRouterOutlet
+    public routerOutlet: IonRouterOutlet,private route: ActivatedRoute
     ){}
 
-  ngOnInit() {
-    this.setSesion();
-  }
+    ngOnInit() {
+      this.route.queryParams.subscribe(params => {
+        const id = params['id'];
+        console.log('ID categoría recibida:', id);
+      });
+    }
+
+  // ngOnInit() {
+  //   this.setSesion();
+  // }
 
   ionViewDidEnter() {
     this.setSesion();

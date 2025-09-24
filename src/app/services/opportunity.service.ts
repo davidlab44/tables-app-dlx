@@ -39,8 +39,9 @@ export class OpportunityService {
     return this.http.post<any>(this.API_URL, body);
   }
 
-
-  public getDrinks(id:number,password:string): Observable<any> {
+  public getProductsByCat(id:number,password:string,categId:number): Observable<any> {
+    console.log('getProductByCategory checking categ',categId)
+    
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
@@ -56,7 +57,7 @@ export class OpportunityService {
           [
             [
               // ["type", "=", "product"],
-              ["pos_categ_ids", "=", 4],
+              ["pos_categ_ids", "=", categId],
             ],
             // ["id","name","qty_available","","create_date"]
             ["id","name","qty_available","create_date"]
@@ -65,11 +66,12 @@ export class OpportunityService {
         ]
       }
     };
+    //console.log("peticion",body)
     return this.http.post<any>(this.API_URL, body);
   }
 
 
-   public getPosCategories(id:number,password:string): Observable<any> {
+   public getPosCategories(id:number,password:string,): Observable<any> {
     const body = {
       "jsonrpc": "2.0",
       "method": "call",
