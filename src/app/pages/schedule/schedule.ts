@@ -9,6 +9,7 @@ import { TableService } from '../../services/table.service';
 import { environment } from '../../../environments/environment';
 import { ActivatedRoute } from '@angular/router'
 import { Session } from '../../interfaces/session';
+import { SessionService } from '../../services/session.service';
 
 @Component({
   selector: 'page-schedule',
@@ -47,7 +48,8 @@ export class SchedulePage {
     private opportunityService: OpportunityService,
     private posOrderService: PosOrderService,
     private tableService: TableService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private sessionService:SessionService
   ) {}
 
   hash:string='';
@@ -93,24 +95,51 @@ export class SchedulePage {
   }
 
 
-  session:any;
+  session: any;
   getActiveSession() {
-    this.opportunityService.getActiveSession(environment.i, environment.p).subscribe({
-      next: (session: Session | null) =>  {
-        console.log('getActiveSession',session)
+    this.sessionService.getActiveSession(environment.i, environment.p).subscribe({
+      next: (session: Session | null) => {
+        console.log('getActiveSession', session);
+
         if (session) {
           this.activeSession = session;
-          this.sessionId = session.id; // 👈 guardamos el id en la variable de clase
+          this.sessionId = session.id;
+
           console.log('ID de la sesión:', this.sessionId);
+
+          // 👉 Guardamos en localStorage
+          localStorage.setItem('current_pos_session', JSON.stringify(session));
         } else {
           console.log('No hay sesión activa');
+          // 👉 Borramos la clave si no hay sesión
+          localStorage.removeItem('current_pos_session');
         }
-
       },
       error: error => console.error('Error:', error),
       complete: () => {}
     });
   }
+
+
+
+  // session:any;
+  // getActiveSession() {
+  //   this.opportunityService.getActiveSession(environment.i, environment.p).subscribe({
+  //     next: (session: Session | null) =>  {
+  //       console.log('getActiveSession',session)
+  //       if (session) {
+  //         this.activeSession = session;
+  //         this.sessionId = session.id; // 👈 guardamos el id en la variable de clase
+  //         console.log('ID de la sesión:', this.sessionId);
+  //       } else {
+  //         console.log('No hay sesión activa');
+  //       }
+
+  //     },
+  //     error: error => console.error('Error:', error),
+  //     complete: () => {}
+  //   });
+  // }
 
 
   searchProducts(hash: string, productList: any[]): any[] {
@@ -130,13 +159,10 @@ export class SchedulePage {
 
   addToOrder(product: any) {
   const availableQuantity = product.qty_available;
-
   // Traer la lista actual del carrito
   let order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
-
   // Buscar si el producto ya existe en la orden
   const existing = order.find(item => item.id === product.id);
-
   if (existing) {
     if (existing.cant + 1 <= availableQuantity) {
       existing.cant += 1;
@@ -157,12 +183,131 @@ export class SchedulePage {
       return;
     }
   }
-
-  // Guardar en localStorage
   localStorage.setItem('order', JSON.stringify(order));
 }
 
 
+
+
+
+enviarOrder() {
+  // Leer carrito
+  const order = JSON.parse(localStorage.getItem('order') || '[]');
+
+  if (!order.length) {
+    alert("El pedido está vacío");
+    return;
+  }
+
+  // Calcular subtotal
+  const subtotal: number = order.reduce(
+    (sum: number, item: any) => sum + (item.price * item.cant),
+    0
+  );
+
+  // Calcular taxes (10%)
+  const taxes: number = +(subtotal * 0.10).toFixed(2);
+
+  // Calcular total
+  const total: number = subtotal + taxes;
+
+  // Recuperar session_id desde localStorage
+  const sessionData = localStorage.getItem("current_pos_session");
+  if (!sessionData) {
+    alert("No hay sesión POS activa");
+    return;
+  }
+  const session = JSON.parse(sessionData);
+  const currentPosSessionId = session.id;
+
+  console.log("subtotal:", subtotal, "taxes:", taxes, "total:", total);
+  console.log("currentPosSessionId:", currentPosSessionId);
+
+  this.opportunityService
+    .createPosOrder(environment.i, environment.p, order, subtotal, taxes, total, currentPosSessionId)
+    .subscribe({
+      next: (res) => {
+        console.log("Orden creada en Odoo:", res);
+        alert("Orden enviada con éxito ✅");
+        localStorage.removeItem("order"); // Vaciar carrito
+      },
+      error: (err) => {
+        console.error("Error al enviar orden:", err);
+        alert("Error al enviar la orden ❌");
+      },
+    });
+}
+
+
+
+
+
+// enviarOrder() {
+//   // Leer carrito
+//   const order = JSON.parse(localStorage.getItem('order') || '[]');
+
+//   if (!order.length) {
+//     alert("El pedido está vacío");
+//     return;
+//   }
+
+//   // Calcular subtotal
+//   const subtotal: number = order.reduce(
+//     (sum: number, item: any) => sum + (item.price * item.cant),
+//     0
+//   );
+
+//   // Calcular taxes (10%)
+//   const taxes: number = +(subtotal * 0.10).toFixed(2);
+
+//   // Calcular total
+//   const total: number = subtotal + taxes;
+
+//   console.log("subtotal:", subtotal, "taxes:", taxes, "total:", total);
+
+//   this.opportunityService
+//     .createPosOrder(environment.i, environment.p, order, subtotal, taxes, total)
+//     .subscribe({
+//       next: (res) => {
+//         console.log("Orden creada en Odoo:", res);
+//         alert("Orden enviada con éxito ✅");
+//         localStorage.removeItem("order"); // Vaciar carrito
+//       },
+//       error: (err) => {
+//         console.error("Error al enviar orden:", err);
+//         alert("Error al enviar la orden ❌");
+//       },
+//     });
+// }
+
+
+
+//  enviarOrder() {
+//   // Leer carrito
+//   const order = JSON.parse(localStorage.getItem('order') || '[]');
+
+//   if (!order.length) {
+//     alert("El pedido está vacío");
+//     return;
+//   }
+
+//   ///chatgpt aqui computar ,subtotal,taxes,total
+  
+//   this.opportunityService.createPosOrder(environment.i, environment.p,subtotal,taxes,total)
+//     .subscribe({
+//       next: (res) => {
+//         console.log("Orden creada en Odoo:", res);
+//         alert("Orden enviada con éxito ✅");
+
+//         // Vaciar carrito
+//         localStorage.removeItem('order');
+//       },
+//       error: (err) => {
+//         console.error("Error al enviar orden:", err);
+//         alert("Error al enviar la orden ❌");
+//       }
+//     });
+//   }
 
 
   // addToOrder(product: any, cant: number) {
@@ -201,30 +346,7 @@ export class SchedulePage {
   //   localStorage.setItem('order', JSON.stringify(order));
   // }
 
- enviarOrder() {
-  // Leer carrito
-  const order = JSON.parse(localStorage.getItem('order') || '[]');
-
-  if (!order.length) {
-    alert("El pedido está vacío");
-    return;
-  }
-
-  this.opportunityService.createPosOrder(environment.i, environment.p)
-    .subscribe({
-      next: (res) => {
-        console.log("Orden creada en Odoo:", res);
-        alert("Orden enviada con éxito ✅");
-
-        // Vaciar carrito
-        localStorage.removeItem('order');
-      },
-      error: (err) => {
-        console.error("Error al enviar orden:", err);
-        alert("Error al enviar la orden ❌");
-      }
-    });
-}
+ 
 
 
   getLast24HoursPosOrders() {
