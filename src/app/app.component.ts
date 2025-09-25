@@ -8,7 +8,7 @@ import { Storage } from '@ionic/storage-angular';
 import { UserData } from './providers/user-data';
 import { OpportunityService } from './services/opportunity.service';
 import { environment } from '../environments/environment';
-import { Category } from './interfaces/vehicle';
+import { Category } from './interfaces/category';
 
 @Component({
   selector: 'app-root',

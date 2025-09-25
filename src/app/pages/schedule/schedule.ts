@@ -8,6 +8,7 @@ import { PosOrderService } from '../../services/pos-order.service';
 import { TableService } from '../../services/table.service';
 import { environment } from '../../../environments/environment';
 import { ActivatedRoute } from '@angular/router'
+import { Session } from '../../interfaces/session';
 
 @Component({
   selector: 'page-schedule',
@@ -31,6 +32,8 @@ export class SchedulePage {
   maxQtyDeliveredItems: any[] = [];
   queryText:any
   mesas: any[] = [];
+  activeSession: Session | null = null;
+  sessionId: number | null = null;
 
   constructor(
     public alertCtrl: AlertController,
@@ -49,6 +52,7 @@ export class SchedulePage {
 
   hash:string='';
   ngOnInit() {
+    this.getActiveSession();
     this.route.queryParams.subscribe(params => {
       const id = params['id'];
       console.log('ID categoría recibida:', id);
@@ -63,7 +67,8 @@ export class SchedulePage {
 
   updateSchedule(){
     this.filteredProductList = this.searchProducts(this.queryText, this.productList);
-    console.log("filtered",this.productList);
+    console.log("sin filtrar",this.productList);
+    console.log("filtered",this.filteredProductList);
     if(this.filteredProductList && this.filteredProductList.length && this.filteredProductList.length==0){
       this.filteredProductList=this.productList
     }
@@ -74,7 +79,7 @@ export class SchedulePage {
   }
 
   getProductByCat(categId:number) {
-    console.log('getProductByCategory checking')
+    //console.log('getProductByCategory checking')
     this.opportunityService.getProductsByCat(environment.i, environment.p,categId).subscribe({
       next: response => {
     console.log('getProductByCat',response)
@@ -87,12 +92,139 @@ export class SchedulePage {
     });
   }
 
+
+  session:any;
+  getActiveSession() {
+    this.opportunityService.getActiveSession(environment.i, environment.p).subscribe({
+      next: (session: Session | null) =>  {
+        console.log('getActiveSession',session)
+        if (session) {
+          this.activeSession = session;
+          this.sessionId = session.id; // 👈 guardamos el id en la variable de clase
+          console.log('ID de la sesión:', this.sessionId);
+        } else {
+          console.log('No hay sesión activa');
+        }
+
+      },
+      error: error => console.error('Error:', error),
+      complete: () => {}
+    });
+  }
+
+
   searchProducts(hash: string, productList: any[]): any[] {
-    if (!hash || hash=='') return productList;
+    if (!hash || hash.trim() === '') return productList;
     return productList.filter(product =>
       product.name.toLowerCase().includes(hash.toLowerCase())
     );
   }
+  // searchProducts(hash: string, productList: any[]): any[] {
+  //   if (!hash || hash=='') return productList;
+  //   return productList.filter(product =>
+  //     product.name.toLowerCase().includes(hash.toLowerCase())
+  //   );
+  // }
+
+
+
+  addToOrder(product: any) {
+  const availableQuantity = product.qty_available;
+
+  // Traer la lista actual del carrito
+  let order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
+
+  // Buscar si el producto ya existe en la orden
+  const existing = order.find(item => item.id === product.id);
+
+  if (existing) {
+    if (existing.cant + 1 <= availableQuantity) {
+      existing.cant += 1;
+    } else {
+      alert(`No puedes agregar más de ${availableQuantity} unidades de ${product.display_name || product.name}`);
+      return;
+    }
+  } else {
+    if (availableQuantity >= 1) {
+      order.push({
+        id: product.id,
+        name: product.display_name || product.name,
+        price: product.list_price,
+        cant: 1
+      });
+    } else {
+      alert(`Stock insuficiente para ${product.display_name || product.name}`);
+      return;
+    }
+  }
+
+  // Guardar en localStorage
+  localStorage.setItem('order', JSON.stringify(order));
+}
+
+
+
+
+  // addToOrder(product: any, cant: number) {
+  //   // cantidad disponible en inventario
+  //   const availableQuantity = product.qty_available;
+
+  //   // Traer la lista actual del carrito
+  //   let order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
+
+  //   // Buscar si el producto ya existe en la orden
+  //   const existing = order.find(item => item.id === product.id);
+
+  //   if (existing) {
+  //     // Verificar que no supere el stock
+  //     if (existing.cant + cant <= availableQuantity) {
+  //       existing.cant += cant;
+  //     } else {
+  //       alert(`No puedes agregar más de ${availableQuantity} unidades de ${product.display_name || product.name}`);
+  //       return;
+  //     }
+  //   } else {
+  //     // Verificar stock al agregar la primera vez
+  //     if (cant <= availableQuantity) {
+  //       order.push({
+  //         id: product.id,
+  //         name: product.display_name || product.name,
+  //         price: product.list_price,
+  //         cant: cant
+  //       });
+  //     } else {
+  //       alert(`Stock insuficiente, solo hay ${availableQuantity} unidades de ${product.display_name || product.name}`);
+  //       return;
+  //     }
+  //   }
+  //   // Guardar de nuevo en localStorage
+  //   localStorage.setItem('order', JSON.stringify(order));
+  // }
+
+ enviarOrder() {
+  // Leer carrito
+  const order = JSON.parse(localStorage.getItem('order') || '[]');
+
+  if (!order.length) {
+    alert("El pedido está vacío");
+    return;
+  }
+
+  this.opportunityService.createPosOrder(environment.i, environment.p)
+    .subscribe({
+      next: (res) => {
+        console.log("Orden creada en Odoo:", res);
+        alert("Orden enviada con éxito ✅");
+
+        // Vaciar carrito
+        localStorage.removeItem('order');
+      },
+      error: (err) => {
+        console.error("Error al enviar orden:", err);
+        alert("Error al enviar la orden ❌");
+      }
+    });
+}
 
 
   getLast24HoursPosOrders() {

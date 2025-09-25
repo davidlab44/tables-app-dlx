@@ -9,8 +9,8 @@ export const environment = {
   //apiHost: 'https://cst-test.mikrobots.com/jsonrpc',
   apiHost: '/jsonrpc',
   db:'cst',
-  i:2,
-  p:'LAfacil123-.-'
+  i:38,
+  p:'restaurante6296'
 };
 
 /*

@@ -42,7 +42,9 @@
 
 
 <ion-content>
-
+  <div>
+    <button (click)="enviarOrder()">Enviar Pedido</button>
+  </div>
   <!-- <pre>{{bebidasList | json}}</pre> -->
   <!-- <h2>hello</h2>
 
@@ -59,12 +61,13 @@
         size-lg="3"
         *ngFor="let p of filteredProductList"
       >
-        <ion-card>
+        <ion-card (click)="addToOrder(p)">
           <ion-card-header>
-            <ion-card-title>{{ p.name }}</ion-card-title>
+            <ion-card-title>{{ p.display_name }}</ion-card-title>
           </ion-card-header>
 
           <ion-card-content>
+            <p><strong>Precio:</strong> {{ p.list_price | currency:'COP':'symbol-narrow':'1.0-0' }}</p>
             <!-- <p><strong>Precio:</strong> {{ p.list_price | currency:'COP':'symbol-narrow' }}</p> -->
             <!-- <p><strong>Categoría:</strong> {{ p.categ_id[1] }}</p> -->
             <p><strong>Stock:</strong> {{ p.qty_available }}</p> 
