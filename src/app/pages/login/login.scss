@@ -1,19 +1,20 @@
-.login-logo {
-  min-height: 200px;
+ion-content {
+  --background: #f8f9fa; /* Fondo suave */
+}
 
-  padding: 20px 0;
-
+.bottom-button {
+  position: fixed;
+  bottom: 20px;
+  left: 10px;
+  right: 10px;
   text-align: center;
 }
 
-.login-logo img {
-  max-width: 150px;
-}
-
-.login-form {
-  padding: 16px;
-}
-
-ion-input {
-  margin-bottom: 10px;
+ion-button {
+  --background: linear-gradient(45deg, #3880ff, #4c8dff);
+  --border-radius: 12px;
+  --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  font-size: 18px;
+  font-weight: bold;
+  height: 56px;
 }

@@ -3,19 +3,8 @@
     <ion-buttons *ngIf="!showSearchbar" slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <!-- <ion-segment *ngIf="ios" [(ngModel)]="segment" (ionChange)="updateSchedule()">
-      <ion-segment-button value="all">
-        Mezclas
-      </ion-segment-button>
-      <ion-segment-button value="favorites">
-        Mezclas
-      </ion-segment-button>
-    </ion-segment> -->
     <ion-searchbar  [(ngModel)]="queryText" (ionInput)="updateSchedule()" (ionCancel)="showSearchbar = false" placeholder="Search"></ion-searchbar>
     <ion-buttons slot="end">
-      <!-- <ion-button (click)="showSearchbar = true">
-        <ion-icon slot="icon-only" name="search"></ion-icon>
-      </ion-button> -->
       <ion-button *ngIf="!showSearchbar" (click)="presentFilter()">
         <span *ngIf="ios">Filter</span>
         <span *ngIf="!ios">
@@ -24,35 +13,37 @@
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
-  <!-- <ion-toolbar *ngIf="!ios">
-    <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
-      <ion-segment-button value="all">
-        Pendientes ({{pendingCommands.length}}) 
-      </ion-segment-button>
-    </ion-segment>
-  </ion-toolbar>
-  <ion-toolbar *ngIf="ios">
-    <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
-      <ion-segment-button>
-        Medicamentos base
-      </ion-segment-button>
-    </ion-segment>
-  </ion-toolbar> -->
 </ion-header>
 
 
-<ion-content>
-  <div>
-    <button (click)="enviarOrder()">Enviar Pedido</button>
-  </div>
-  <!-- <pre>{{bebidasList | json}}</pre> -->
-  <!-- <h2>hello</h2>
 
-  <div>
-    <div *ngFor="let p of bebidas">
-      <h6>1</h6>
-    </div>
-  </div> -->
+
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col
+        size="6"
+        size-md="4"
+        size-lg="3"
+        *ngFor="let p of filteredProductList">
+        <ion-card button (click)="addToOrder(p)" class="product-card">
+          <ion-card-content>
+            <p class="title">{{ p.display_name }}</p>
+            <p>
+              {{ p.list_price | currency:'COP':'symbol-narrow':'1.0-0' }}
+            </p>
+            <p class="stock">
+              disponible: {{ p.qty_available }} 
+            </p> 
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+<!-- 
+<ion-content>
   <ion-grid>
     <ion-row>
       <ion-col
@@ -61,15 +52,40 @@
         size-lg="3"
         *ngFor="let p of filteredProductList"
       >
+        <ion-card button (click)="addToOrder(p)" class="product-card">
+          <ion-card-header>
+            <ion-card-title>{{ p.display_name }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p class="price">
+              {{ p.list_price | currency:'COP':'symbol-narrow':'1.0-0' }}
+            </p>
+            <p class="stock">
+              Stock: {{ p.qty_available }}
+            </p> 
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content> -->
+
+
+
+<!-- <ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col
+        size="6"
+        size-md="4"
+        size-lg="3"
+        *ngFor="let p of filteredProductList">
         <ion-card (click)="addToOrder(p)">
           <ion-card-header>
             <ion-card-title>{{ p.display_name }}</ion-card-title>
           </ion-card-header>
-
           <ion-card-content>
             <p><strong>Precio:</strong> {{ p.list_price | currency:'COP':'symbol-narrow':'1.0-0' }}</p>
-            <!-- <p><strong>Precio:</strong> {{ p.list_price | currency:'COP':'symbol-narrow' }}</p> -->
-            <!-- <p><strong>Categoría:</strong> {{ p.categ_id[1] }}</p> -->
             <p><strong>Stock:</strong> {{ p.qty_available }}</p> 
           </ion-card-content>
         </ion-card>
@@ -77,69 +93,4 @@
     </ion-row>
   </ion-grid>
 </ion-content>
-
-<!-- <ion-content fullscreen="true">
-  <ion-item>
-    <ion-header collapse="condense">
-      <ion-toolbar>
-        <ion-title size="large">cocina</ion-title>
-      </ion-toolbar>
-      <ion-toolbar>
-        <ion-searchbar [(ngModel)]="queryText" (ionInput)="updateSchedule()" placeholder="Search"></ion-searchbar>
-      </ion-toolbar>
-    </ion-header>
-    <ion-grid>
-      <ion-row>
-        <ion-col size="12">
-          <ion-list>
-            <ion-item-group>
-              <ion-item-sliding>
-                <div class="draft-container">
-                  <ion-row class="draft-body">
-                    <ion-col size="12">
-                      <table class="order-table">
-                        <thead>
-                          <tr>
-                            <th>Ct</th>
-                            <th>Producto</th>
-                            <th>Mesa</th>
-                            <th>Nota</th>
-                            <th>Ok</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr *ngFor="let sol of pendingCommands">
-                            <td>
-                              <b *ngIf="sol.diferencia > 0">{{ sol.diferencia }}</b>
-                              <b *ngIf="sol.diferencia == 0">{{ sol.qty }}</b>
-                            </td>
-                            <td>
-                              <b>{{ sol.product_id[1] }}</b>
-                            </td>
-                            <td>{{sol.mesaName}}</td>
-                            <td>{{ sol.note }}</td>
-                            <td>
-                              <ion-checkbox class="custom-checkbox" (ionChange)="markAsDispatched($event, sol)"></ion-checkbox>
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </ion-col>
-                  </ion-row>
-                </div>
-                <ion-item-options>
-                  <ion-item-option color="favorite">
-                    Favorite
-                  </ion-item-option>
-                  <ion-item-option color="danger">
-                    Remove
-                  </ion-item-option>
-                </ion-item-options>
-              </ion-item-sliding>
-            </ion-item-group>
-          </ion-list>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
-  </ion-item>
-</ion-content> -->
+ -->

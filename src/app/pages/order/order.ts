@@ -54,12 +54,79 @@ export class OrderPage {
     private utilService:UtilService
   ) {}
 
+  groupedOrder: any = {};
   hash:string='';
   ngOnInit() {
+    // Recuperar session_id desde localStorage
+    const mesa_id = localStorage.getItem("mesa_id");
+    if (!mesa_id || !Number(mesa_id)) {
+      this.utilService.presentToast("No hay mesa activa, reiniciar app", 'danger',1000);
+    }else{
+      console.log("mesa",mesa_id)
+    }
     this.getActiveSession();
     this.getPosCategories();
     console.log("ngOnInit")
+    this.groupedOrder = this.getGroupedOrder();
   }
+
+
+
+
+  getGroupedOrder() {
+    const order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
+    //console.log("orden",order)
+    const grouped: { [key: number]: any[] } = {};
+    order.forEach((product) => {
+      const categId = product.posCategId || 0;
+      if (!grouped[categId]) {
+        grouped[categId] = [];
+      }
+      grouped[categId].push(product);
+    });
+    const result = Object.keys(grouped).map((categId) => {
+      const cat = this.posCategories.find((c: any) => c.id === +categId);
+      const categoryName = cat ? cat.name : "Sin categoría";
+      return {
+        id: +categId,
+        name: categoryName,
+        products: grouped[+categId],
+      };
+    });
+    return result;
+  }
+
+
+  clearOrder() {
+     this.router.navigateByUrl('/login?table=33', { replaceUrl: true });
+    // localStorage.removeItem("order");
+    // localStorage.removeItem("current_order_uid");
+    // this.utilService.presentToast("Orden de pueba eliminada 🗑️", "warning", 1000);
+  }
+
+
+
+
+
+  // getGroupedOrder() {
+  //   const order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
+
+  //   // Agrupar por categoría POS
+  //   const grouped: { [key: string]: any[] } = {};
+
+  //   order.forEach((product) => {
+  //     const categoryName = product.categ_id ? product.categ_id[1] : "Sin categoría";
+
+  //     if (!grouped[categoryName]) {
+  //       grouped[categoryName] = [];
+  //     }
+
+  //     grouped[categoryName].push(product);
+  //   });
+
+  //   return grouped;
+  // }
+
 
 
 
@@ -68,7 +135,7 @@ export class OrderPage {
     this.opportunityService.getPosCategories(environment.i, environment.p).subscribe({
       next: response => {
         this.posCategories = response.result;
-        // console.log("response", response);
+        console.log("posCategories", this.posCategories);
         // console.log("pos category", this.posCategories);
 
         // if (this.posCategories?.length) {
@@ -102,19 +169,6 @@ export class OrderPage {
     console.log("ionViewDidEnter")
   }
 
-  getProductByCat(categId:number) {
-    //console.log('getProductByCategory checking')
-    this.opportunityService.getProductsByCat(environment.i, environment.p,categId).subscribe({
-      next: response => {
-    console.log('getProductByCat',response)
-        this.productList = response.result;
-        this.filteredProductList = response.result;
-        //this.getPosOrderLineDeliveredList();
-      },
-      error: error => console.error('Error:', error),
-      complete: () => {}
-    });
-  }
 
 
   session: any;
@@ -144,73 +198,13 @@ export class OrderPage {
 
 
 
-  // session:any;
-  // getActiveSession() {
-  //   this.opportunityService.getActiveSession(environment.i, environment.p).subscribe({
-  //     next: (session: Session | null) =>  {
-  //       console.log('getActiveSession',session)
-  //       if (session) {
-  //         this.activeSession = session;
-  //         this.sessionId = session.id; // 👈 guardamos el id en la variable de clase
-  //         console.log('ID de la sesión:', this.sessionId);
-  //       } else {
-  //         console.log('No hay sesión activa');
-  //       }
-
-  //     },
-  //     error: error => console.error('Error:', error),
-  //     complete: () => {}
-  //   });
-  // }
-
-
   searchProducts(hash: string, productList: any[]): any[] {
     if (!hash || hash.trim() === '') return productList;
     return productList.filter(product =>
       product.name.toLowerCase().includes(hash.toLowerCase())
     );
   }
-  // searchProducts(hash: string, productList: any[]): any[] {
-  //   if (!hash || hash=='') return productList;
-  //   return productList.filter(product =>
-  //     product.name.toLowerCase().includes(hash.toLowerCase())
-  //   );
-  // }
-
-
-
-  addToOrder(product: any) {
-  const availableQuantity = product.qty_available;
-  // Traer la lista actual del carrito
-  let order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
-  // Buscar si el producto ya existe en la orden
-  const existing = order.find(item => item.id === product.id);
-  if (existing) {
-    if (existing.cant + 1 <= availableQuantity) {
-      existing.cant += 1;
-    } else {
-      alert(`No puedes agregar más de ${availableQuantity} unidades de ${product.display_name || product.name}`);
-      return;
-    }
-  } else {
-    if (availableQuantity >= 1) {
-      order.push({
-        id: product.id,
-        name: product.display_name || product.name,
-        price: product.list_price,
-        cant: 1
-      });
-      this.utilService.presentToast('agregado','success',800);
-    } else {
-      this.utilService.presentToast(`Stock insuficiente para ${product.display_name || product.name}`,'danger',800);
-      return;
-    }
-  }
-  localStorage.setItem('order', JSON.stringify(order));
-}
-
-
-
+ 
 
 
 enviarOrder() {
@@ -218,7 +212,7 @@ enviarOrder() {
   const order = JSON.parse(localStorage.getItem('order') || '[]');
 
   if (!order.length) {
-    alert("El pedido está vacío");
+    this.utilService.presentToast("El pedido está vacío",'danger',1000);
     return;
   }
 
@@ -235,19 +229,29 @@ enviarOrder() {
   const total: number = subtotal + taxes;
 
   // Recuperar session_id desde localStorage
-  const sessionData = localStorage.getItem("current_pos_session");
-  if (!sessionData) {
-    alert("No hay sesión POS activa");
+  const mesa_id = localStorage.getItem("mesa_id");
+  if (!mesa_id || !Number(mesa_id)) {
+    this.utilService.presentToast("No hay mesa activa, reiniciar app", 'danger',1000);
     return;
   }
+
+  const sessionData = localStorage.getItem("current_pos_session");
+  if (!sessionData) {
+    this.utilService.presentToast("No hay POS session activa, reiniciar app", 'danger',1000);
+    return;
+  }
+
+
   const session = JSON.parse(sessionData);
   const currentPosSessionId = session.id;
 
   console.log("subtotal:", subtotal, "taxes:", taxes, "total:", total);
   console.log("currentPosSessionId:", currentPosSessionId);
 
+  const uid = localStorage.getItem('current_order_uid');
+
   this.opportunityService
-    .createPosOrder(environment.i, environment.p, order, subtotal, taxes, total, currentPosSessionId)
+    .createPosOrder(environment.i, environment.p, order, subtotal, taxes, total, currentPosSessionId,uid,mesa_id)
     .subscribe({
       next: (res) => {
         console.log("Orden creada en Odoo:", res);

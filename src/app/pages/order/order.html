@@ -18,12 +18,76 @@
 
 <ion-content>
  
-  <ion-grid>
+
+
+
+
+  <!-- Botón para vaciar carrito -->
+<div class="actions">
+  <button (click)="clearOrder()">🗑️ Vaciar carrito</button>
+</div>
+
+<!-- Listado agrupado por categoría -->
+<div *ngFor="let group of getGroupedOrder()">
+  <h3>{{ group.name }}</h3>
+  <ul>
+    <li *ngFor="let product of group.products">
+      {{ product.name }} - Cant: {{ product.cant }} - ${{ product.price }}
+    </li>
+  </ul>
+</div>
+
+
+
+
+
+
+
+  <!-- <div *ngFor="let group of getGroupedOrder()">
+
+  <h3>{{ group.name }}</h3>
+
+  <ul>
+    <li *ngFor="let product of group.products">
+      {{ product.name }} - Cant: {{ product.cant }} - ${{ product.price }}
+    </li>
+  </ul>
+</div>
+ -->
+
+
+<!-- 
+  <div *ngFor="let group of getGroupedOrder()">
+
+    <h3>{{ group.name }}</h3>
+
+
+    <ul>
+      <li *ngFor="let product of group.products">
+        {{ product.name }} - Cant: {{ product.cant }} - ${{ product.price }}
+      </li>
+    </ul>
+  </div>
+ -->
+
+
+
+<!-- 
+  <div *ngFor="let category of groupedOrder | keyvalue">
+    <h3>{{ category.key }}</h3>
+    <ul>
+      <li *ngFor="let product of category.value">
+        {{ product.name }} - {{ product.cant }} x {{ product.price | currency }}
+      </li>
+    </ul>
+  </div> -->
+
+  <!-- <ion-grid>
     <ion-row>
       <ion-col
-        size="6"
-        size-md="4"
-        size-lg="3"
+        size="12"
+        size-md="1"
+        size-lg="1"
         *ngFor="let p of posCategories"
       >
         <ion-card (click)="addToOrder(p)">
@@ -33,11 +97,12 @@
 
           <ion-card-content>
             <p><strong>id category:</strong> {{ p.id }}</p> 
+
           </ion-card-content>
         </ion-card>
       </ion-col>
     </ion-row>
-  </ion-grid>
+  </ion-grid> -->
 
    <div>
     <button (click)="enviarOrder()">Enviar Pedido</button>

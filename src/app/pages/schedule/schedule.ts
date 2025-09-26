@@ -55,11 +55,14 @@ export class SchedulePage {
   ) {}
 
   hash:string='';
+  table:any
   ngOnInit() {
     this.getActiveSession();
     this.route.queryParams.subscribe(params => {
       const id = params['id'];
+      //this.table = params['table'];
       console.log('ID categoría recibida:', id);
+      //console.log('table recibida:', this.table);
       if(Number(id)>0){
         this.getProductByCat(Number(id));
       }else{
@@ -71,22 +74,21 @@ export class SchedulePage {
 
   updateSchedule(){
     this.filteredProductList = this.searchProducts(this.queryText, this.productList);
-    console.log("sin filtrar",this.productList);
-    console.log("filtered",this.filteredProductList);
+    //console.log("sin filtrar",this.productList);
+    //console.log("filtered",this.filteredProductList);
     if(this.filteredProductList && this.filteredProductList.length && this.filteredProductList.length==0){
       this.filteredProductList=this.productList
     }
   }
 
-  ionViewDidEnter() {
-    console.log("ionViewDidEnter")
-  }
+  ionViewDidEnter() {}
 
+  posCategId:number=0
   getProductByCat(categId:number) {
-    //console.log('getProductByCategory checking')
+    this.posCategId=categId;
     this.opportunityService.getProductsByCat(environment.i, environment.p,categId).subscribe({
       next: response => {
-    console.log('getProductByCat',response)
+      //console.log('products By Cat',response.result)
         this.productList = response.result;
         this.filteredProductList = response.result;
         //this.getPosOrderLineDeliveredList();
@@ -96,24 +98,20 @@ export class SchedulePage {
     });
   }
 
-
   session: any;
   getActiveSession() {
     this.sessionService.getActiveSession(environment.i, environment.p).subscribe({
       next: (session: Session | null) => {
-        console.log('getActiveSession', session);
-
+        //console.log('getActiveSession', session);
         if (session) {
           this.activeSession = session;
           this.sessionId = session.id;
-
-          console.log('ID de la sesión:', this.sessionId);
-
-          // 👉 Guardamos en localStorage
+          //console.log('ID de la sesión:', this.sessionId);
+          // Guardamos en localStorage
           localStorage.setItem('current_pos_session', JSON.stringify(session));
         } else {
           console.log('No hay sesión activa');
-          // 👉 Borramos la clave si no hay sesión
+          //Borramos la clave si no hay sesión
           localStorage.removeItem('current_pos_session');
         }
       },
@@ -123,234 +121,155 @@ export class SchedulePage {
   }
 
 
-
-  // session:any;
-  // getActiveSession() {
-  //   this.opportunityService.getActiveSession(environment.i, environment.p).subscribe({
-  //     next: (session: Session | null) =>  {
-  //       console.log('getActiveSession',session)
-  //       if (session) {
-  //         this.activeSession = session;
-  //         this.sessionId = session.id; // 👈 guardamos el id en la variable de clase
-  //         console.log('ID de la sesión:', this.sessionId);
-  //       } else {
-  //         console.log('No hay sesión activa');
-  //       }
-
-  //     },
-  //     error: error => console.error('Error:', error),
-  //     complete: () => {}
-  //   });
-  // }
-
-
   searchProducts(hash: string, productList: any[]): any[] {
     if (!hash || hash.trim() === '') return productList;
     return productList.filter(product =>
       product.name.toLowerCase().includes(hash.toLowerCase())
     );
   }
-  // searchProducts(hash: string, productList: any[]): any[] {
-  //   if (!hash || hash=='') return productList;
-  //   return productList.filter(product =>
-  //     product.name.toLowerCase().includes(hash.toLowerCase())
-  //   );
-  // }
 
 
-
-  addToOrder(product: any) {
-  const availableQuantity = product.qty_available;
-  // Traer la lista actual del carrito
-  let order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
-  // Buscar si el producto ya existe en la orden
-  const existing = order.find(item => item.id === product.id);
-  if (existing) {
-    if (existing.cant + 1 <= availableQuantity) {
-      existing.cant += 1;
-    } else {
-      alert(`No puedes agregar más de ${availableQuantity} unidades de ${product.display_name || product.name}`);
-      return;
-    }
-  } else {
-    if (availableQuantity >= 1) {
-      order.push({
-        id: product.id,
-        name: product.display_name || product.name,
-        price: product.list_price,
-        cant: 1
-      });
-      this.utilService.presentToast('agregado','success',800);
-    } else {
-      this.utilService.presentToast(`Stock insuficiente para ${product.display_name || product.name}`,'danger',800);
-      return;
-    }
-  }
-  localStorage.setItem('order', JSON.stringify(order));
-}
-
-
-
-
-
-enviarOrder() {
-  // Leer carrito
-  const order = JSON.parse(localStorage.getItem('order') || '[]');
-
-  if (!order.length) {
-    alert("El pedido está vacío");
-    return;
-  }
-
-  // Calcular subtotal
-  const subtotal: number = order.reduce(
-    (sum: number, item: any) => sum + (item.price * item.cant),
-    0
-  );
-
-  // Calcular taxes (10%)
-  const taxes: number = +(subtotal * 0.10).toFixed(2);
-
-  // Calcular total
-  const total: number = subtotal + taxes;
-
-  // Recuperar session_id desde localStorage
-  const sessionData = localStorage.getItem("current_pos_session");
-  if (!sessionData) {
-    alert("No hay sesión POS activa");
-    return;
-  }
-  const session = JSON.parse(sessionData);
-  const currentPosSessionId = session.id;
-
-  console.log("subtotal:", subtotal, "taxes:", taxes, "total:", total);
-  console.log("currentPosSessionId:", currentPosSessionId);
-
-  this.opportunityService
-    .createPosOrder(environment.i, environment.p, order, subtotal, taxes, total, currentPosSessionId)
-    .subscribe({
-      next: (res) => {
-        console.log("Orden creada en Odoo:", res);
-        alert("Orden enviada con éxito ✅");
-        localStorage.removeItem("order"); // Vaciar carrito
-      },
-      error: (err) => {
-        console.error("Error al enviar orden:", err);
-        alert("Error al enviar la orden ❌");
-      },
-    });
-}
-
-
-
-
-
-// enviarOrder() {
-//   // Leer carrito
-//   const order = JSON.parse(localStorage.getItem('order') || '[]');
-
-//   if (!order.length) {
-//     alert("El pedido está vacío");
-//     return;
+  
+//   addToOrder(product: any) {
+//   const availableQuantity = product.qty_available;
+//   // Traer la lista actual del carrito
+//   let order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
+//   // Buscar si el producto ya existe en la orden
+//   const existing = order.find(item => item.id === product.id);
+//   if (existing) {
+//     if (existing.cant + 1 <= availableQuantity) {
+//       existing.cant += 1;
+//     } else {
+//       alert(`No puedes agregar más de ${availableQuantity} unidades de ${product.display_name || product.name}`);
+//       return;
+//     }
+//   } else {
+//     if (availableQuantity >= 1) {
+//       order.push({
+//         id: product.id,
+//         name: product.display_name || product.name,
+//         price: product.list_price,
+//         cant: 1
+//       });
+//       this.utilService.presentToast('agregado','success',800);
+//     } else {
+//       this.utilService.presentToast(`Stock insuficiente para ${product.display_name || product.name}`,'danger',800);
+//       return;
+//     }
 //   }
-
-//   // Calcular subtotal
-//   const subtotal: number = order.reduce(
-//     (sum: number, item: any) => sum + (item.price * item.cant),
-//     0
-//   );
-
-//   // Calcular taxes (10%)
-//   const taxes: number = +(subtotal * 0.10).toFixed(2);
-
-//   // Calcular total
-//   const total: number = subtotal + taxes;
-
-//   console.log("subtotal:", subtotal, "taxes:", taxes, "total:", total);
-
-//   this.opportunityService
-//     .createPosOrder(environment.i, environment.p, order, subtotal, taxes, total)
-//     .subscribe({
-//       next: (res) => {
-//         console.log("Orden creada en Odoo:", res);
-//         alert("Orden enviada con éxito ✅");
-//         localStorage.removeItem("order"); // Vaciar carrito
-//       },
-//       error: (err) => {
-//         console.error("Error al enviar orden:", err);
-//         alert("Error al enviar la orden ❌");
-//       },
-//     });
+//   localStorage.setItem('order', JSON.stringify(order));
 // }
 
 
 
-//  enviarOrder() {
-//   // Leer carrito
-//   const order = JSON.parse(localStorage.getItem('order') || '[]');
+  addToOrder(product: any) {
+    const availableQuantity = product.qty_available;
 
-//   if (!order.length) {
-//     alert("El pedido está vacío");
-//     return;
-//   }
+    // 🔑 1. Recuperar o crear el UID de la orden
+    let currentUid = localStorage.getItem('current_order_uid');
+    if (!currentUid) {
+      currentUid = Date.now().toString();
+      localStorage.setItem('current_order_uid', currentUid);
+      console.log("Nuevo UID creado:", currentUid);
+    }
 
-//   ///chatgpt aqui computar ,subtotal,taxes,total
-  
-//   this.opportunityService.createPosOrder(environment.i, environment.p,subtotal,taxes,total)
-//     .subscribe({
-//       next: (res) => {
-//         console.log("Orden creada en Odoo:", res);
-//         alert("Orden enviada con éxito ✅");
-
-//         // Vaciar carrito
-//         localStorage.removeItem('order');
-//       },
-//       error: (err) => {
-//         console.error("Error al enviar orden:", err);
-//         alert("Error al enviar la orden ❌");
-//       }
-//     });
-//   }
-
-
-  // addToOrder(product: any, cant: number) {
-  //   // cantidad disponible en inventario
-  //   const availableQuantity = product.qty_available;
-
-  //   // Traer la lista actual del carrito
-  //   let order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
-
-  //   // Buscar si el producto ya existe en la orden
-  //   const existing = order.find(item => item.id === product.id);
-
-  //   if (existing) {
-  //     // Verificar que no supere el stock
-  //     if (existing.cant + cant <= availableQuantity) {
-  //       existing.cant += cant;
-  //     } else {
-  //       alert(`No puedes agregar más de ${availableQuantity} unidades de ${product.display_name || product.name}`);
-  //       return;
-  //     }
-  //   } else {
-  //     // Verificar stock al agregar la primera vez
-  //     if (cant <= availableQuantity) {
-  //       order.push({
-  //         id: product.id,
-  //         name: product.display_name || product.name,
-  //         price: product.list_price,
-  //         cant: cant
-  //       });
-  //     } else {
-  //       alert(`Stock insuficiente, solo hay ${availableQuantity} unidades de ${product.display_name || product.name}`);
-  //       return;
-  //     }
-  //   }
-  //   // Guardar de nuevo en localStorage
-  //   localStorage.setItem('order', JSON.stringify(order));
-  // }
 
  
 
+
+    // 🔑 2. Recuperar carrito actual
+    let order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
+
+    // 🔑 3. Buscar si el producto ya existe en la orden
+    const existing = order.find(item => item.id === product.id);
+
+    if (existing) {
+      if (existing.cant + 1 <= availableQuantity) {
+        existing.cant += 1;
+      } else {
+        this.utilService.presentToast(
+          `No puedes agregar más de ${availableQuantity} unidades de ${product.display_name || product.name}`,
+          'danger',
+          800
+        );
+        return;
+      }
+    } else {
+      if (availableQuantity >= 1) {
+        order.push({
+          id: product.id,
+          name: product.display_name || product.name,
+          price: product.list_price,
+          cant: 1,
+          posCategId: product.categ_id ? product.categ_id[0] : null, // 👈 se almacena el id de la categoría POS
+        });
+        this.utilService.presentToast('Producto agregado ✅', 'success', 800);
+      } else {
+        this.utilService.presentToast(
+          `Stock insuficiente para ${product.display_name || product.name}`,
+          'danger',
+          800
+        );
+        return;
+      }
+    }
+
+    // 🔑 4. Guardar carrito actualizado en localStorage
+    localStorage.setItem('order', JSON.stringify(order));
+  }
+
+
+
+
+
+//   addToOrder(product: any) {
+//   const availableQuantity = product.qty_available;
+
+//   // 🔑 1. Recuperar o crear el UID de la orden
+//   let currentUid = localStorage.getItem('current_order_uid');
+//   if (!currentUid) {
+//     currentUid = Date.now().toString();
+//     localStorage.setItem('current_order_uid', currentUid);
+//     console.log("Nuevo UID creado:", currentUid);
+//   }
+
+//   // 🔑 2. Recuperar carrito actual
+//   let order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
+
+//   // 🔑 3. Buscar si el producto ya existe en la orden
+//   const existing = order.find(item => item.id === product.id);
+
+//   if (existing) {
+//     if (existing.cant + 1 <= availableQuantity) {
+//       existing.cant += 1;
+//     } else {
+//       this.utilService.presentToast(
+//         `No puedes agregar más de ${availableQuantity} unidades de ${product.display_name || product.name}`,
+//         'danger',
+//         800
+//       );
+//       return;
+//     }
+//   } else {
+//     if (availableQuantity >= 1) {
+//       order.push({
+//         id: product.id,
+//         name: product.display_name || product.name,
+//         price: product.list_price,
+//         cant: 1,
+//       });
+//       this.utilService.presentToast('Producto agregado ✅', 'success', 800);
+//     } else {
+//       this.utilService.presentToast(
+//         `Stock insuficiente para ${product.display_name || product.name}`,
+//         'danger',
+//         800
+//       );
+//       return;
+//     }
+//   }
+//   localStorage.setItem('order', JSON.stringify(order));
+// }
 
   getLast24HoursPosOrders() {
     this.posOrderService.getLast24HoursPosOrders(environment.i, environment.p).subscribe({

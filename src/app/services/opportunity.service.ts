@@ -27,9 +27,10 @@ export class OpportunityService {
     subtotal: number,
     taxes: number,
     total: number,
-    currentPosSessionId: number
+    currentPosSessionId: number,
+    uid:string,mesa_id
   ): Observable<any> {
-    const uid = Date.now().toString();
+    //const uid = Date.now().toString();
     const dateStr = new Date().toISOString().slice(0, 19).replace("T", " ");
 
     const body = {
@@ -63,6 +64,8 @@ export class OpportunityService {
                   amount_tax: taxes,
                   amount_paid: total,
                   amount_return: 0,
+                  state: "draft",
+                  table_id:mesa_id,
                   lines: order.map((item: any) => [
                     0,
                     0,
@@ -294,7 +297,9 @@ export class OpportunityService {
             [
               ["pos_categ_ids", "=", categId],
               ["active", "=", true],
-              ["available_in_pos", "=", true]
+              ["available_in_pos", "=", true],
+              ["type", "=", "product"],
+              ["qty_available", ">", 0],
             ],
             ["id","display_name","name","qty_available","list_price","create_uid","create_date"]
           ],
