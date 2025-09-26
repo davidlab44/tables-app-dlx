@@ -18,8 +18,6 @@ export class OpportunityService {
 
 
 
-
-
   public createPosOrder(
     id: number,
     password: string,
@@ -28,10 +26,11 @@ export class OpportunityService {
     taxes: number,
     total: number,
     currentPosSessionId: number,
-    uid:string,mesa_id
+    uid: string,
+    mesa_id: any
   ): Observable<any> {
-    //const uid = Date.now().toString();
     const dateStr = new Date().toISOString().slice(0, 19).replace("T", " ");
+
 
     const body = {
       jsonrpc: "2.0",
@@ -44,55 +43,36 @@ export class OpportunityService {
           id,
           password,
           "pos.order",
-          "create_from_ui",
+          "create",
           [
-            [
-              {
-                id: uid,
-                to_invoice: false,
-                data: {
-                  uid: uid,
-                  name: `Order ${uid}`,
-                  sequence_number: 1,
-                  date_order: dateStr,
-                  pos_session_id: currentPosSessionId,
-                  user_id: 2,
-                  partner_id: false,
-                  pricelist_id: 1,
-                  fiscal_position_id: false,
-                  amount_total: total,
-                  amount_tax: taxes,
-                  amount_paid: total,
-                  amount_return: 0,
-                  state: "draft",
-                  table_id:mesa_id,
-                  lines: order.map((item: any) => [
-                    0,
-                    0,
-                    {
-                      product_id: item.id,
-                      qty: item.cant,
-                      price_unit: item.price,
-                      discount: 0,
-                      tax_ids: [],
-                      price_subtotal: item.price * item.cant,
-                      price_subtotal_incl: (item.price * item.cant) * 1.10,
-                    },
-                  ]),
-                  statement_ids: [
-                    [
-                      0,
-                      0,
-                      {
-                        payment_method_id: 39, //  ID del método de pago en tu POS hardcodeado
-                        amount: total,
-                        name: dateStr,
-                      },
-                    ],
-                  ],
+            {
+              name: `Order ${uid}`,
+              pos_reference: `Order ${uid}`,   // 👈 agregado aquí
+              session_id: currentPosSessionId,
+              user_id: 2,
+              partner_id: false,
+              pricelist_id: 1,
+              amount_total: total,
+              amount_tax: taxes,
+              amount_paid: 0,
+              amount_return: 0,
+              state: "draft",
+              table_id: mesa_id,
+              date_order: dateStr,
+              lines: order.map((item: any) => [
+                0,
+                0,
+                {
+                  product_id: item.id,
+                  qty: item.cant,
+                  price_unit: item.price,
+                  discount: 0,
+                  tax_ids: [],
+                  price_subtotal: item.price * item.cant,
+                  price_subtotal_incl: item.price * item.cant,
                 },
-              },
-            ],
+              ]),
+            },
           ],
         ],
       },
@@ -102,6 +82,355 @@ export class OpportunityService {
     console.log("peticion", body);
     return this.http.post<any>(this.API_URL, body);
   }
+
+
+
+
+  // public createPosOrder(
+  //   id: number,
+  //   password: string,
+  //   order: any[],
+  //   subtotal: number,
+  //   taxes: number,
+  //   total: number,
+  //   currentPosSessionId: number,
+  //   uid: string,
+  //   mesa_id: number
+  // ): Observable<any> {
+  //   const dateStr = new Date().toISOString().slice(0, 19).replace("T", " ");
+
+  //   const body = {
+  //     jsonrpc: "2.0",
+  //     method: "call",
+  //     params: {
+  //       service: "object",
+  //       method: "execute_kw",
+  //       args: [
+  //         environment.db,
+  //         id,
+  //         password,
+  //         "pos.order",
+  //         "create",
+  //         [
+  //           {
+  //             name: `Order ${uid}`,
+  //             pos_reference: `Order ${uid}`,   // 👈 agregado aquí
+  //             session_id: currentPosSessionId,
+  //             user_id: 2,
+  //             partner_id: false,
+  //             pricelist_id: 1,
+  //             amount_total: total,
+  //             amount_tax: taxes,
+  //             amount_paid: 0,
+  //             amount_return: 0,
+  //             state: "draft",
+  //             table_id: mesa_id,
+  //             date_order: dateStr,
+  //             lines: order.map((item: any) => [
+  //               0,
+  //               0,
+  //               {
+  //                 product_id: item.id,
+  //                 qty: item.cant,
+  //                 price_unit: item.price,
+  //                 discount: 0,
+  //                 tax_ids: [],
+  //                 price_subtotal: item.price * item.cant,
+  //                 price_subtotal_incl: item.price * item.cant,
+  //               },
+  //             ]),
+  //           },
+  //         ],
+  //       ],
+  //     },
+  //     id: 1,
+  //   };
+
+  //   console.log("peticion", body);
+  //   return this.http.post<any>(this.API_URL, body);
+  // }
+
+
+
+
+
+
+//   public createPosOrder(
+//   id: number,
+//   password: string,
+//   order: any[],
+//   subtotal: number,
+//   taxes: number,
+//   total: number,
+//   currentPosSessionId: number,
+//   uid: string,
+//   mesa_id: any
+// ): Observable<any> {
+//   const dateStr = new Date().toISOString().slice(0, 19).replace("T", " ");
+
+//   const body = {
+//     jsonrpc: "2.0",
+//     method: "call",
+//     params: {
+//       service: "object",
+//       method: "execute_kw",
+//       args: [
+//         environment.db,
+//         id,
+//         password,
+//         "pos.order",
+//         "create",
+//         [
+//           {
+//             name: `Order ${uid}`,
+//             session_id: currentPosSessionId,
+//             user_id: 2,
+//             partner_id: false,
+//             pricelist_id: 1,
+//             amount_total: total,
+//             amount_tax: taxes,
+//             amount_paid: 0,       // 👈 obligatorio
+//             amount_return: 0,     // 👈 obligatorio
+//             state: "draft",
+//             table_id: mesa_id,
+//             date_order: dateStr,
+//             lines: order.map((item: any) => [
+//               0,
+//               0,
+//               {
+//                 product_id: item.id,
+//                 qty: item.cant,
+//                 price_unit: item.price,
+//                 discount: 0,
+//                 tax_ids: [],
+//                 price_subtotal: item.price * item.cant,           // 👈 agregado
+//                 price_subtotal_incl: item.price * item.cant,     // 👈 agregado (si tienes impuestos aplica aquí)
+//               },
+//             ]),
+//           },
+//         ],
+//       ],
+//     },
+//     id: 1,
+//   };
+
+//   console.log("peticion", body);
+//   return this.http.post<any>(this.API_URL, body);
+// }
+
+
+
+
+
+// public createPosOrder(
+//   id: number,
+//   password: string,
+//   order: any[],
+//   subtotal: number,
+//   taxes: number,
+//   total: number,
+//   currentPosSessionId: number,
+//   uid: string,
+//   mesa_id: any
+// ): Observable<any> {
+//   const dateStr = new Date().toISOString().slice(0, 19).replace("T", " ");
+
+//   const body = {
+//     jsonrpc: "2.0",
+//     method: "call",
+//     params: {
+//       service: "object",
+//       method: "execute_kw",
+//       args: [
+//         environment.db,
+//         id,
+//         password,
+//         "pos.order",
+//         "create",
+//         [
+//           {
+//             name: `Order ${uid}`,
+//             session_id: currentPosSessionId,
+//             user_id: 2,
+//             partner_id: false,
+//             pricelist_id: 1,
+//             amount_total: total,
+//             amount_tax: taxes,
+//             amount_paid: 0,       // 👈 obligatorio
+//             amount_return: 0,     // 👈 obligatorio
+//             state: "draft",
+//             table_id: mesa_id,
+//             date_order: dateStr,  // 👈 opcional pero recomendado
+//             lines: order.map((item: any) => [
+//               0,
+//               0,
+//               {
+//                 product_id: item.id,
+//                 qty: item.cant,
+//                 price_unit: item.price,
+//                 discount: 0,
+//                 tax_ids: [],
+//               },
+//             ]),
+//           },
+//         ],
+//       ],
+//     },
+//     id: 1,
+//   };
+
+//   console.log("peticion", body);
+//   return this.http.post<any>(this.API_URL, body);
+// }
+
+
+  // public createPosOrder(
+  //   id: number,
+  //   password: string,
+  //   order: any[],
+  //   subtotal: number,
+  //   taxes: number,
+  //   total: number,
+  //   currentPosSessionId: number,
+  //   uid:string,mesa_id
+  // ): Observable<any> {
+  //   //const uid = Date.now().toString();
+  //   const dateStr = new Date().toISOString().slice(0, 19).replace("T", " ");
+
+  //   const body = {
+  //     jsonrpc: "2.0",
+  //     method: "call",
+  //     params: {
+  //       service: "object",
+  //       method: "execute_kw",
+  //       args: [
+  //         environment.db,
+  //         id,
+  //         password,
+  //         "pos.order",
+  //         "create",
+  //         [
+  //           {
+  //             name: `Order ${uid}`,
+  //             session_id: currentPosSessionId,
+  //             user_id: 2,
+  //             partner_id: false,
+  //             pricelist_id: 1,
+  //             amount_total: total,
+  //             amount_tax: taxes,
+  //             state: "draft",
+  //             table_id: mesa_id,
+  //             lines: order.map((item: any) => [
+  //               0,
+  //               0,
+  //               {
+  //                 product_id: item.id,
+  //                 qty: item.cant,
+  //                 price_unit: item.price,
+  //                 discount: 0,
+  //                 tax_ids: [],
+  //               },
+  //             ]),
+  //           },
+  //         ],
+  //       ],
+  //     },
+  //     id: 1,
+  //   };
+
+  //   console.log("peticion", body);
+  //   return this.http.post<any>(this.API_URL, body);
+  // }
+
+
+
+
+
+
+
+
+  // public createPosOrder(
+  //   id: number,
+  //   password: string,
+  //   order: any[],
+  //   subtotal: number,
+  //   taxes: number,
+  //   total: number,
+  //   currentPosSessionId: number,
+  //   uid:string,mesa_id
+  // ): Observable<any> {
+  //   //const uid = Date.now().toString();
+  //   const dateStr = new Date().toISOString().slice(0, 19).replace("T", " ");
+
+  //   const body = {
+  //     jsonrpc: "2.0",
+  //     method: "call",
+  //     params: {
+  //       service: "object",
+  //       method: "execute_kw",
+  //       args: [
+  //         environment.db,
+  //         id,
+  //         password,
+  //         "pos.order",
+  //         "create_from_ui",
+  //         [
+  //           [
+  //             {
+  //               id: uid,
+  //               to_invoice: false,
+  //               data: {
+  //                 uid: uid,
+  //                 name: `Order ${uid}`,
+  //                 sequence_number: 1,
+  //                 date_order: dateStr,
+  //                 pos_session_id: currentPosSessionId,
+  //                 user_id: 2,
+  //                 partner_id: false,
+  //                 pricelist_id: 1,
+  //                 fiscal_position_id: false,
+  //                 amount_total: total,
+  //                 amount_tax: taxes,
+  //                 amount_paid: total,
+  //                 amount_return: 0,
+  //                 state: "draft",
+  //                 table_id:mesa_id,
+  //                 lines: order.map((item: any) => [
+  //                   0,
+  //                   0,
+  //                   {
+  //                     product_id: item.id,
+  //                     qty: item.cant,
+  //                     price_unit: item.price,
+  //                     discount: 0,
+  //                     tax_ids: [],
+  //                     price_subtotal: item.price * item.cant,
+  //                     price_subtotal_incl: (item.price * item.cant) * 1.10,
+  //                   },
+  //                 ]),
+  //                 statement_ids: [
+  //                   [
+  //                     0,
+  //                     0,
+  //                     {
+  //                       payment_method_id: 39, //  ID del método de pago en tu POS hardcodeado
+  //                       amount: total,
+  //                       name: dateStr,
+  //                     },
+  //                   ],
+  //                 ],
+  //               },
+  //             },
+  //           ],
+  //         ],
+  //       ],
+  //     },
+  //     id: 1,
+  //   };
+
+  //   console.log("peticion", body);
+  //   return this.http.post<any>(this.API_URL, body);
+  // }
 
 
 

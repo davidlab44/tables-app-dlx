@@ -99,35 +99,7 @@ export class OrderPage {
 
   clearOrder() {
      this.router.navigateByUrl('/login?table=33', { replaceUrl: true });
-    // localStorage.removeItem("order");
-    // localStorage.removeItem("current_order_uid");
-    // this.utilService.presentToast("Orden de pueba eliminada 🗑️", "warning", 1000);
   }
-
-
-
-
-
-  // getGroupedOrder() {
-  //   const order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
-
-  //   // Agrupar por categoría POS
-  //   const grouped: { [key: string]: any[] } = {};
-
-  //   order.forEach((product) => {
-  //     const categoryName = product.categ_id ? product.categ_id[1] : "Sin categoría";
-
-  //     if (!grouped[categoryName]) {
-  //       grouped[categoryName] = [];
-  //     }
-
-  //     grouped[categoryName].push(product);
-  //   });
-
-  //   return grouped;
-  // }
-
-
 
 
   posCategories: any[] = [];
@@ -136,17 +108,6 @@ export class OrderPage {
       next: response => {
         this.posCategories = response.result;
         console.log("posCategories", this.posCategories);
-        // console.log("pos category", this.posCategories);
-
-        // if (this.posCategories?.length) {
-        //   this.appPages = this.posCategories.map((cat: any) => ({
-        //     title: cat.name,
-        //     url: '/app/tabs/schedule',     
-        //     queryParams: { id: cat.id },  
-        //     icon: 'log-in',
-        //     id: cat.id
-        //   }));
-        // }
       },
       error: error => console.error('Error:', error),
       complete: () => {}
@@ -207,63 +168,63 @@ export class OrderPage {
  
 
 
-enviarOrder() {
-  // Leer carrito
-  const order = JSON.parse(localStorage.getItem('order') || '[]');
+  enviarOrder() {
+    // Leer carrito
+    const order = JSON.parse(localStorage.getItem('order') || '[]');
 
-  if (!order.length) {
-    this.utilService.presentToast("El pedido está vacío",'danger',1000);
-    return;
+    if (!order.length) {
+      this.utilService.presentToast("El pedido está vacío",'danger',1000);
+      return;
+    }
+
+    // Calcular subtotal
+    const subtotal: number = order.reduce(
+      (sum: number, item: any) => sum + (item.price * item.cant),
+      0
+    );
+
+    // Calcular taxes (10%)
+    const taxes: number = +(subtotal * 0.10).toFixed(2);
+
+    // Calcular total
+    const total: number = subtotal + taxes;
+
+    // Recuperar session_id desde localStorage
+    const mesa_id = localStorage.getItem("mesa_id");
+    if (!mesa_id || !Number(mesa_id)) {
+      this.utilService.presentToast("No hay mesa activa, reiniciar app", 'danger',1000);
+      return;
+    }
+
+    const sessionData = localStorage.getItem("current_pos_session");
+    if (!sessionData) {
+      this.utilService.presentToast("No hay POS session activa, reiniciar app", 'danger',1000);
+      return;
+    }
+
+
+    const session = JSON.parse(sessionData);
+    const currentPosSessionId = session.id;
+
+    console.log("subtotal:", subtotal, "taxes:", taxes, "total:", total);
+    console.log("currentPosSessionId:", currentPosSessionId);
+
+    const uid = localStorage.getItem('current_order_uid');
+
+    this.opportunityService
+      .createPosOrder(environment.i, environment.p, order, subtotal, taxes, total, currentPosSessionId,uid,mesa_id)
+      .subscribe({
+        next: (res) => {
+          console.log("Orden creada en Odoo:", res);
+          alert("Orden enviada con éxito ✅");
+          localStorage.removeItem("order"); // Vaciar carrito
+        },
+        error: (err) => {
+          console.error("Error al enviar orden:", err);
+          alert("Error al enviar la orden ❌");
+        },
+      });
   }
-
-  // Calcular subtotal
-  const subtotal: number = order.reduce(
-    (sum: number, item: any) => sum + (item.price * item.cant),
-    0
-  );
-
-  // Calcular taxes (10%)
-  const taxes: number = +(subtotal * 0.10).toFixed(2);
-
-  // Calcular total
-  const total: number = subtotal + taxes;
-
-  // Recuperar session_id desde localStorage
-  const mesa_id = localStorage.getItem("mesa_id");
-  if (!mesa_id || !Number(mesa_id)) {
-    this.utilService.presentToast("No hay mesa activa, reiniciar app", 'danger',1000);
-    return;
-  }
-
-  const sessionData = localStorage.getItem("current_pos_session");
-  if (!sessionData) {
-    this.utilService.presentToast("No hay POS session activa, reiniciar app", 'danger',1000);
-    return;
-  }
-
-
-  const session = JSON.parse(sessionData);
-  const currentPosSessionId = session.id;
-
-  console.log("subtotal:", subtotal, "taxes:", taxes, "total:", total);
-  console.log("currentPosSessionId:", currentPosSessionId);
-
-  const uid = localStorage.getItem('current_order_uid');
-
-  this.opportunityService
-    .createPosOrder(environment.i, environment.p, order, subtotal, taxes, total, currentPosSessionId,uid,mesa_id)
-    .subscribe({
-      next: (res) => {
-        console.log("Orden creada en Odoo:", res);
-        alert("Orden enviada con éxito ✅");
-        localStorage.removeItem("order"); // Vaciar carrito
-      },
-      error: (err) => {
-        console.error("Error al enviar orden:", err);
-        alert("Error al enviar la orden ❌");
-      },
-    });
-}
 
 
 
