@@ -86,6 +86,7 @@ export class SchedulePage {
   posCategId:number=0
   getProductByCat(categId:number) {
     this.posCategId=categId;
+    console.log("cat en metod init",this.posCategId)
     this.opportunityService.getProductsByCat(environment.i, environment.p,categId).subscribe({
       next: response => {
       //console.log('products By Cat',response.result)
@@ -129,36 +130,36 @@ export class SchedulePage {
   }
 
 
-  
-//   addToOrder(product: any) {
-//   const availableQuantity = product.qty_available;
-//   // Traer la lista actual del carrito
-//   let order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
-//   // Buscar si el producto ya existe en la orden
-//   const existing = order.find(item => item.id === product.id);
-//   if (existing) {
-//     if (existing.cant + 1 <= availableQuantity) {
-//       existing.cant += 1;
-//     } else {
-//       alert(`No puedes agregar más de ${availableQuantity} unidades de ${product.display_name || product.name}`);
-//       return;
-//     }
-//   } else {
-//     if (availableQuantity >= 1) {
-//       order.push({
-//         id: product.id,
-//         name: product.display_name || product.name,
-//         price: product.list_price,
-//         cant: 1
-//       });
-//       this.utilService.presentToast('agregado','success',800);
-//     } else {
-//       this.utilService.presentToast(`Stock insuficiente para ${product.display_name || product.name}`,'danger',800);
-//       return;
-//     }
-//   }
-//   localStorage.setItem('order', JSON.stringify(order));
-// }
+    
+  //   addToOrder(product: any) {
+  //   const availableQuantity = product.qty_available;
+  //   // Traer la lista actual del carrito
+  //   let order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
+  //   // Buscar si el producto ya existe en la orden
+  //   const existing = order.find(item => item.id === product.id);
+  //   if (existing) {
+  //     if (existing.cant + 1 <= availableQuantity) {
+  //       existing.cant += 1;
+  //     } else {
+  //       alert(`No puedes agregar más de ${availableQuantity} unidades de ${product.display_name || product.name}`);
+  //       return;
+  //     }
+  //   } else {
+  //     if (availableQuantity >= 1) {
+  //       order.push({
+  //         id: product.id,
+  //         name: product.display_name || product.name,
+  //         price: product.list_price,
+  //         cant: 1
+  //       });
+  //       this.utilService.presentToast('agregado','success',800);
+  //     } else {
+  //       this.utilService.presentToast(`Stock insuficiente para ${product.display_name || product.name}`,'danger',800);
+  //       return;
+  //     }
+  //   }
+  //   localStorage.setItem('order', JSON.stringify(order));
+  // }
 
 
 
@@ -172,10 +173,6 @@ export class SchedulePage {
       localStorage.setItem('current_order_uid', currentUid);
       console.log("Nuevo UID creado:", currentUid);
     }
-
-
- 
-
 
     // 🔑 2. Recuperar carrito actual
     let order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
@@ -201,7 +198,8 @@ export class SchedulePage {
           name: product.display_name || product.name,
           price: product.list_price,
           cant: 1,
-          posCategId: product.categ_id ? product.categ_id[0] : null, // 👈 se almacena el id de la categoría POS
+          //posCategId: product.categ_id ? product.categ_id[0] : null, // 👈 se almacena el id de la categoría POS
+          posCategId: this.posCategId,
         });
         this.utilService.presentToast('Producto agregado ✅', 'success', 800);
       } else {
