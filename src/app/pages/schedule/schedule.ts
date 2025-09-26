@@ -10,6 +10,7 @@ import { environment } from '../../../environments/environment';
 import { ActivatedRoute } from '@angular/router'
 import { Session } from '../../interfaces/session';
 import { SessionService } from '../../services/session.service';
+import { UtilService } from '../../services/util.service';
 
 @Component({
   selector: 'page-schedule',
@@ -49,7 +50,8 @@ export class SchedulePage {
     private posOrderService: PosOrderService,
     private tableService: TableService,
     private route: ActivatedRoute,
-    private sessionService:SessionService
+    private sessionService:SessionService,
+    private utilService:UtilService
   ) {}
 
   hash:string='';
@@ -178,8 +180,9 @@ export class SchedulePage {
         price: product.list_price,
         cant: 1
       });
+      this.utilService.presentToast('agregado','success',800);
     } else {
-      alert(`Stock insuficiente para ${product.display_name || product.name}`);
+      this.utilService.presentToast(`Stock insuficiente para ${product.display_name || product.name}`,'danger',800);
       return;
     }
   }

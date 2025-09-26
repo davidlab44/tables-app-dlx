@@ -58,6 +58,15 @@ const routes: Routes = [
         ]
       },
       {
+        path: 'order',
+        children: [
+          {
+            path: '',
+            loadChildren: () => import('../order/order.module').then(m => m.OrderModule)
+          }
+        ]
+      },
+      {
         path: '',
         redirectTo: '/app/tabs/schedule',
         pathMatch: 'full'

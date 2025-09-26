@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { GranService } from './gran.service';
+import { GranService } from './util.service';
 
 describe('GranService', () => {
   let service: GranService;
