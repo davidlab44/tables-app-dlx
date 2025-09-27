@@ -78,7 +78,7 @@ appPages=[];
   }
 
   async ngOnInit() {
-    console.log('hittttttttttttttttman')
+    //console.log('hittttttttttttttttman')
     //await this.storage.create();
 
     //this.checkLoginStatus();

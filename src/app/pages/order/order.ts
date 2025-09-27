@@ -75,7 +75,7 @@ export class OrderPage {
 
   getGroupedOrder() {
     const order: any[] = JSON.parse(localStorage.getItem('order') || '[]');
-    console.log("orden",order)
+    //console.log("orden",order)
     const grouped: { [key: number]: any[] } = {};
     order.forEach((product) => {
       const categId = product.posCategId || 0;

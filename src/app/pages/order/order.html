@@ -16,95 +16,55 @@
 </ion-header>
 
 
+
+
 <ion-content>
- 
+  <div class="actions">
+    <button class="danger-button" (click)="clearOrder()">🗑️ Eliminar mi pedido y volver a empezar</button>
+  </div>
+
+  <div *ngFor="let group of getGroupedOrder()" class="category-block">
+    <h3 class="category-title">{{ group.name }}</h3>
+    <ul class="product-list">
+      <li *ngFor="let product of group.products" class="product-item">
+        <span class="product-name">{{ product.name }}</span>
+        <span class="product-info">Cant: {{ product.cant }}</span>
+        <span class="product-price">${{ product.price }}</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="bottom-button">
+    <ion-button expand="block" shape="round" (click)="enviarOrder()">
+      <ion-icon name="cart-outline" slot="start"></ion-icon>
+      Enviar Pedido
+    </ion-button>
+  </div>
+</ion-content>
 
 
 
 
-  <!-- Botón para vaciar carrito -->
-<div class="actions">
-  <button (click)="clearOrder()">🗑️ Vaciar carrito</button>
-</div>
+<!-- <ion-content>
 
-<!-- Listado agrupado por categoría -->
-<div *ngFor="let group of getGroupedOrder()">
-  <h3>{{ group.name }}</h3>
-  <ul>
-    <li *ngFor="let product of group.products">
-      {{ product.name }} - Cant: {{ product.cant }} - ${{ product.price }}
-    </li>
-  </ul>
-</div>
+  <div class="actions">
+    <button (click)="clearOrder()">🗑️ Vaciar carrito</button>
+  </div>
 
-
-
-
-
-
-
-  <!-- <div *ngFor="let group of getGroupedOrder()">
-
-  <h3>{{ group.name }}</h3>
-
-  <ul>
-    <li *ngFor="let product of group.products">
-      {{ product.name }} - Cant: {{ product.cant }} - ${{ product.price }}
-    </li>
-  </ul>
-</div>
- -->
-
-
-<!-- 
   <div *ngFor="let group of getGroupedOrder()">
-
     <h3>{{ group.name }}</h3>
-
-
     <ul>
       <li *ngFor="let product of group.products">
         {{ product.name }} - Cant: {{ product.cant }} - ${{ product.price }}
       </li>
     </ul>
   </div>
- -->
 
-
-
-<!-- 
-  <div *ngFor="let category of groupedOrder | keyvalue">
-    <h3>{{ category.key }}</h3>
-    <ul>
-      <li *ngFor="let product of category.value">
-        {{ product.name }} - {{ product.cant }} x {{ product.price | currency }}
-      </li>
-    </ul>
-  </div> -->
-
-  <!-- <ion-grid>
-    <ion-row>
-      <ion-col
-        size="12"
-        size-md="1"
-        size-lg="1"
-        *ngFor="let p of posCategories"
-      >
-        <ion-card (click)="addToOrder(p)">
-          <ion-card-header>
-            <ion-card-title>{{ p.name }}</ion-card-title>
-          </ion-card-header>
-
-          <ion-card-content>
-            <p><strong>id category:</strong> {{ p.id }}</p> 
-
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-  </ion-grid> -->
-
-   <div>
-    <button (click)="enviarOrder()">Enviar Pedido</button>
+  <div class="bottom-button">
+    <ion-button expand="block" shape="round" (click)="enviarOrder()">
+      <ion-icon name="cart-outline" slot="start"></ion-icon>
+      Enviar Pedido
+    </ion-button>
   </div>
-</ion-content>
+
+</ion-content> -->

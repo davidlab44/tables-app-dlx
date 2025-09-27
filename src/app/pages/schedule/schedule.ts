@@ -86,10 +86,10 @@ export class SchedulePage {
   posCategId:number=0
   getProductByCat(categId:number) {
     this.posCategId=categId;
-    console.log("cat en metod init",this.posCategId)
+    //console.log("cat en metod init",this.posCategId)
     this.opportunityService.getProductsByCat(environment.i, environment.p,categId).subscribe({
       next: response => {
-      //console.log('products By Cat',response.result)
+        console.log('products By Cat',response.result)
         this.productList = response.result;
         this.filteredProductList = response.result;
         //this.getPosOrderLineDeliveredList();
